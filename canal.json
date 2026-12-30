@@ -122,9 +122,20 @@
   }
  },
  "fogueira": {
-  "versao": "2.1.1",
-  "notas": "A nuvem está ligada",
+  "versao": "2.2",
+  "notas": "Entrar com o Google num clique",
   "novidades": [
+   {
+    "versao": "2.2",
+    "data": "30/12/2026",
+    "titulo": "Entrar com o Google num clique",
+    "itens": [
+     "Botão Entrar no alto de todas as telas. O Google abre no navegador, você escolhe a conta e aceita.",
+     "A Fogueira lembra da conta nas próximas vezes.",
+     "O dono liga o Google com um passo a passo dentro do app, sem procurar nada. O botão aparece para todo mundo depois disso.",
+     "Na aba Troféus de um jogo, o resumo de troféus do canto direito some, porque a lista completa já está aberta."
+    ]
+   },
    {
     "versao": "2.1.1",
     "data": "30/12/2026",
@@ -151,14 +162,14 @@
   ],
   "partes": [
    {
-    "arquivo": "app/2.1.1/fogueira.zip.001",
-    "sha256": "1d1a5e26efdc90d4ed95c47714951863f987d4c70ffd68998b9315aac4468250",
+    "arquivo": "app/2.2/fogueira.zip.001",
+    "sha256": "68993762f8cc3a6b49b866b128a9292a34bc0b684097b02c96d3d80decb46400",
     "tamanho": 41943040
    },
    {
-    "arquivo": "app/2.1.1/fogueira.zip.002",
-    "sha256": "a417df81f1dd54cba8a03ce92089847022b2b6b0d0cc74664b7c8eed7f825a6e",
-    "tamanho": 4770127
+    "arquivo": "app/2.2/fogueira.zip.002",
+    "sha256": "59f75ae013313eb0e7645a481d65e5eb767c5f63936ec669f0fc2f566784a08e",
+    "tamanho": 4772949
    }
   ]
  }
