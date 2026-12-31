@@ -122,9 +122,21 @@
   }
  },
  "fogueira": {
-  "versao": "2.2.1",
-  "notas": "O botão Entrar chegou para todo mundo",
+  "versao": "2.3",
+  "notas": "Menu do botão direito e aprovação mais fácil",
   "novidades": [
+   {
+    "versao": "2.3",
+    "data": "31/12/2026",
+    "titulo": "Menu do botão direito e aprovação mais fácil",
+    "itens": [
+     "Clique com o botão direito num jogo: jogar, favoritos, abrir a pasta, ajustes, desinstalar e remover da biblioteca. Remover pergunta antes se você tem certeza.",
+     "Adm: o arquivo que o autor mandou aparece sozinho assim que é baixado, com capa, nome e versão. Também dá para arrastar para a janela.",
+     "Adm: botão JOGAR grande para testar antes de aprovar.",
+     "Quem envia um jogo agora vê o passo a passo para mandar o arquivo ao adm.",
+     "Corrigido: o convite para entrar com o Google impedia a Fogueira de se atualizar naquela abertura."
+    ]
+   },
    {
     "versao": "2.2.1",
     "data": "30/12/2026",
@@ -171,14 +183,14 @@
   ],
   "partes": [
    {
-    "arquivo": "app/2.2.1/fogueira.zip.001",
-    "sha256": "d1d52280e98fe647536f774b484434f5da4a74b54a80997dcc8e08a9232bdbbd",
+    "arquivo": "app/2.3/fogueira.zip.001",
+    "sha256": "deb8ea7ec86ec48f6975ba31ba882cd9488030b0b3a3fb06c825ea8fe72ffed4",
     "tamanho": 41943040
    },
    {
-    "arquivo": "app/2.2.1/fogueira.zip.002",
-    "sha256": "7a415675f88eaa01783cf510647a23846c68635e312834b7d4cf8ac105a7a2b3",
-    "tamanho": 4773299
+    "arquivo": "app/2.3/fogueira.zip.002",
+    "sha256": "9a00290583662ca00003ef037301c908da6cc3d74c8577e4de822283595cb577",
+    "tamanho": 4779051
    }
   ]
  }
