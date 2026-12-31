@@ -3,63 +3,78 @@
   "4c9b815885ab46f3850d7959ba42820bac1059d9b0b35f0741295565d00f0c37"
  ],
  "fogueira": {
-  "notas": "Enviar um jogo direto para o adm",
+  "versao": "2.5",
+  "notas": "Perfil dos amigos e duelo de troféus",
   "novidades": [
    {
+    "versao": "2.5",
     "data": "31/12/2026",
+    "titulo": "Perfil dos amigos e duelo de troféus",
+    "itens": [
+     "Clique em um amigo para ver o perfil completo dele: nível, tempo, jogos e troféus.",
+     "Compare troféus: quem tem mais, o que só você tem, o que só ele tem e o que falta para os dois.",
+     "23 troféus novos da própria Fogueira. O que você já merecia entra na hora.",
+     "Para quem faz jogos: ensine a sua IA uma vez e depois é só pedir \"manda pra Fogueira\". Ela envia sozinha para o adm aprovar.",
+     "Adm: quando a chave do GitHub não funciona, a Fogueira diz exatamente o motivo."
+    ]
+   },
+   {
+    "versao": "2.4",
+    "data": "31/12/2026",
+    "titulo": "Enviar um jogo direto para o adm",
     "itens": [
      "Clique em Enviar para o adm e o jogo vai direto para a lista dele. Não precisa mais mandar arquivo nem link.",
      "Se a internet cair no meio, o envio continua de onde parou.",
      "Adm: ligue a caixa de entrada na aba Adm, uma vez só. Os jogos chegam sozinhos, prontos para jogar e aprovar.",
      "Adm: jogo recusado sai da lista."
-    ],
-    "titulo": "Enviar um jogo direto para o adm",
-    "versao": "2.4"
+    ]
    },
    {
+    "versao": "2.3",
     "data": "31/12/2026",
+    "titulo": "Menu do botão direito e aprovação mais fácil",
     "itens": [
      "Clique com o botão direito num jogo: jogar, favoritos, abrir a pasta, ajustes, desinstalar e remover da biblioteca. Remover pergunta antes se você tem certeza.",
      "Adm: o arquivo que o autor mandou aparece sozinho assim que é baixado, com capa, nome e versão. Também dá para arrastar para a janela.",
      "Adm: botão JOGAR grande para testar antes de aprovar.",
      "Quem envia um jogo agora vê o passo a passo para mandar o arquivo ao adm.",
      "Corrigido: o convite para entrar com o Google impedia a Fogueira de se atualizar naquela abertura."
-    ],
-    "titulo": "Menu do botão direito e aprovação mais fácil",
-    "versao": "2.3"
+    ]
    },
    {
+    "versao": "2.2.1",
     "data": "30/12/2026",
+    "titulo": "O botão Entrar chegou para todo mundo",
     "itens": [
      "Clique em Entrar, no alto da tela, e use a sua conta do Google.",
      "Progresso, troféus, tempo jogado e amigos ficam guardados na nuvem, mesmo se você trocar de PC ou desinstalar o jogo."
-    ],
-    "titulo": "O botão Entrar chegou para todo mundo",
-    "versao": "2.2.1"
+    ]
    },
    {
+    "versao": "2.2",
     "data": "30/12/2026",
+    "titulo": "Entrar com o Google num clique",
     "itens": [
      "Botão Entrar no alto de todas as telas. O Google abre no navegador, você escolhe a conta e aceita.",
      "A Fogueira lembra da conta nas próximas vezes.",
      "O dono liga o Google com um passo a passo dentro do app, sem procurar nada. O botão aparece para todo mundo depois disso.",
      "Na aba Troféus de um jogo, o resumo de troféus do canto direito some, porque a lista completa já está aberta."
-    ],
-    "titulo": "Entrar com o Google num clique",
-    "versao": "2.2"
+    ]
    },
    {
+    "versao": "2.1.1",
     "data": "30/12/2026",
+    "titulo": "A nuvem está ligada",
     "itens": [
      "A Fogueira já vem com o endereço da loja: não precisa configurar nada.",
      "A Fogueira se atualiza sozinha quando você abre com internet. Dá para desligar em Ajustes.",
      "Aviso na tela quando sai versão nova de um jogo seu. É só clicar em Atualizar."
-    ],
-    "titulo": "A nuvem está ligada",
-    "versao": "2.1.1"
+    ]
    },
    {
+    "versao": "2.1",
     "data": "30/12/2026",
+    "titulo": "Loja, amigos e nuvem",
     "itens": [
      "Loja com os jogos da Fogueira.",
      "Botão Enviar um jogo: confere a pasta, mostra o que falta e cria o pacote. O jogo só entra na loja depois que o adm aprova.",
@@ -67,96 +82,47 @@
      "Perfil novo, com fotos liberadas pelos jogos.",
      "Entrar com o Google para guardar o progresso na nuvem.",
      "Só uma Fogueira aberta por vez."
-    ],
-    "titulo": "Loja, amigos e nuvem",
-    "versao": "2.1"
+    ]
    }
   ],
   "partes": [
    {
-    "arquivo": "app/2.4/fogueira.zip.001",
-    "sha256": "588f83f863daa717e24a1afe25a30e0ce12f9ad32acfd50c36063962e8d4389b",
-    "tamanho": 41943040.0
+    "arquivo": "app/2.5/fogueira.zip.001",
+    "sha256": "a726ff65946e08efab8a80b1f6e2412f7443da94c32bdc685cc56e5d9e505052",
+    "tamanho": 41943040
    },
    {
-    "arquivo": "app/2.4/fogueira.zip.002",
-    "sha256": "c6a251a8fa9b70b86a319b785101802fd0c884a2cbc38b8513a3915fef72f439",
-    "tamanho": 4790621.0
+    "arquivo": "app/2.5/fogueira.zip.002",
+    "sha256": "4b1199db28b5ff1e7ab9dc7b8d20a6cb6655ab8d2a908dc3a389536c357feb71",
+    "tamanho": 4809731
    }
-  ],
-  "versao": "2.4"
+  ]
  },
  "loja": {
   "atlas": {
-   "completo": [
-    {
-     "arquivo": "loja/atlas/24/atlas.zip.001",
-     "sha256": "83d85d61b8cd21f488fca68347e977a638250256016d3740483a2e09f9c58d02",
-     "tamanho": 41943040.0
-    },
-    {
-     "arquivo": "loja/atlas/24/atlas.zip.002",
-     "sha256": "b9667d517eca211cc36ae90ff1e199ba4278d29d5704f21e9f749fa18db43c7c",
-     "tamanho": 41943040.0
-    },
-    {
-     "arquivo": "loja/atlas/24/atlas.zip.003",
-     "sha256": "79347e7adfdb9443dae1a996969350be04fb460ab769c04977feca60ad32b095",
-     "tamanho": 41943040.0
-    },
-    {
-     "arquivo": "loja/atlas/24/atlas.zip.004",
-     "sha256": "68609acd7fcc2364b8b1f5947701fa2942f28f1a9f699dc79996a5dfba064f50",
-     "tamanho": 41943040.0
-    },
-    {
-     "arquivo": "loja/atlas/24/atlas.zip.005",
-     "sha256": "7f6992ff278d255a9c562f6d4b85a91b91e9c74cf34060ccd8a82598cb37bef9",
-     "tamanho": 41943040.0
-    },
-    {
-     "arquivo": "loja/atlas/24/atlas.zip.006",
-     "sha256": "0354f644258ec6f581d3eba979c366c2d4f6642b168a4e7cbf2e0f188d2d5c49",
-     "tamanho": 41943040.0
-    },
-    {
-     "arquivo": "loja/atlas/24/atlas.zip.007",
-     "sha256": "a1cf0d45785263f6d5b8b08f96d3ea8ed4a80a67f4b07e6667b736510d8a3d72",
-     "tamanho": 41943040.0
-    },
-    {
-     "arquivo": "loja/atlas/24/atlas.zip.008",
-     "sha256": "741777fee92698c12296577c21898b427f0a992179b1a428891b2d7e05d06028",
-     "tamanho": 41943040.0
-    },
-    {
-     "arquivo": "loja/atlas/24/atlas.zip.009",
-     "sha256": "b25cf6f494f6055f253401423485a2b9150e0613cfb659cae7f6de351f829825",
-     "tamanho": 41943040.0
-    },
-    {
-     "arquivo": "loja/atlas/24/atlas.zip.010",
-     "sha256": "02cec14306f959e2f1bc1168254e38f901cceb0a505ec1869f6bbea1a517b85b",
-     "tamanho": 41943040.0
-    },
-    {
-     "arquivo": "loja/atlas/24/atlas.zip.011",
-     "sha256": "d06009082b9890dbcc5f31986cf51a0fa8d11d5cdc267f99481a462f9422997c",
-     "tamanho": 41785844.0
-    }
-   ],
-   "de": {
-    "23": [
-     {
-      "arquivo": "loja/atlas/24/de_23.zip",
-      "sha256": "7e9b88480a147500fd37b6ac93424edfb41bd319ca9b7fbfb4952d46a0730941",
-      "tamanho": 4838271.0
-     }
-    ]
-   },
+   "versao": 25,
+   "resumo": "Elites de caveira e hipopótamo novo",
    "notas": [
     {
+     "versao": 25,
+     "data": "31/12/2026",
+     "titulo": "Elites de caveira e hipopótamo novo",
+     "itens": [
+      "Elites: a barra laranja agora só aparece em monstro de elite, com uma pequena caveira em cima. São raros no começo e ficam comuns do meio para o fim. A cor da barra não muda mais a vida do monstro.",
+      "Hipopótamo: ataca mais rápido e só de perto. Golpe novo: ele se joga em uma área e fica 2,5 segundos deitado, sem reagir. Só a versão elite atira de longe, junto com os golpes de perto.",
+      "As fases demoram 60% mais para passar.",
+      "2B: a Estrela Cadente (R) termina em 2,4 segundos, reduz 85% do dano recebido e, se ela estiver sem escudo, enche o escudo inteiro.",
+      "Cuspidores atacam mais devagar e se revezam, sem cobrir a área toda quando são vários.",
+      "Baús e cápsulas apagam a luz depois de abertos.",
+      "Itens que melhoram um tipo de dano, como sangramento, só aparecem se o seu personagem tiver esse dano ou já tiver pegado algo que dá ele.",
+      "Seiva Carniceira sem a parte de trás transparente.",
+      "Para jogar junto, os dois precisam estar na 25."
+     ]
+    },
+    {
+     "versao": 24,
      "data": "30/12/2026",
+     "titulo": "O jogo agora se chama Atlas",
      "itens": [
       "Nome novo, símbolo novo e tela inicial nova. O seu progresso continua o mesmo.",
       "Deserto de Sangue sem protetor: depois de vencer o Rei de Sangue e pegar esse final, o céu fica vermelho para sempre, com trovões e símbolos gigantes lançando raios de sangue no chão. Os queimados rezam em volta e os monstros de lá ficam mais fortes.",
@@ -167,45 +133,107 @@
       "PC que abria o jogo sem personagens nem itens: agora ele confere os arquivos sozinho e prepara de novo o que faltar.",
       "F12 tira uma captura, e a Fogueira mostra seus troféus com data, o tempo jogado e onde você está.",
       "Quem está na 23 e quem está na 24 não consegue jogar junto: atualizem os dois."
-     ],
-     "titulo": "O jogo agora se chama Atlas",
-     "versao": 24.0
+     ]
     },
     {
+     "versao": 23,
      "data": "",
+     "titulo": "Montanhas em teia e o teleporte",
      "itens": [
       "Mar das Mil Ilhas e Mata do Sussurro com montanhas enormes em arco por cima do mapa.",
       "Desafio novo: conserte o satélite da Atlas enquanto as hordas tentam destruí-lo.",
       "Teleporte na estação, liberado com 5 finais: escolha para qual planeta viajar.",
       "Cada viagem soma 7 milhões de nanites na sua dívida com a Atlas."
-     ],
-     "titulo": "Montanhas em teia e o teleporte",
-     "versao": 23.0
+     ]
     },
     {
+     "versao": 22,
      "data": "",
+     "titulo": "Seiva Carniceira",
      "itens": [
       "A Soberana do Véu virou uma flor gigante: anda com cipós, chicoteia e, na segunda fase, abre e mostra os dentes.",
       "Sala da espada na estação: a Criança da Lua acorda sem ela e precisa ir buscar.",
       "Criaturas antigas refeitas, com corpo inteiriço e escama, couro ou pelo.",
       "O soco melhorado do Rex ganhou nome: Chamas do Vazio."
-     ],
-     "titulo": "Seiva Carniceira",
-     "versao": 22.0
+     ]
     },
     {
+     "versao": 21,
      "data": "",
+     "titulo": "A Dívida Divina",
      "itens": [
       "Depois de zerar uma vez, uma cratera roxa pode aparecer no mundo. Vença o chefe dela e ganhe um poder novo.",
       "Cada personagem tem a própria cena e o próprio poder da dívida.",
       "Vila do Topo do Mundo refeita, com tempestade de neve até acima das nuvens."
-     ],
-     "titulo": "A Dívida Divina",
-     "versao": 21.0
+     ]
     }
    ],
-   "resumo": "O jogo agora se chama Atlas",
-   "versao": 24.0
+   "completo": [
+    {
+     "arquivo": "loja/atlas/25/atlas.zip.001",
+     "sha256": "df7cdf035bc68e48e01dbf3358cf6ca32ada197eaf6b988246f0dc1df477ba6f",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/25/atlas.zip.002",
+     "sha256": "02ef56fbbab95793c0a66e52ac5a1e942cbcd16aa3fd412e93dd35056ed921e8",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/25/atlas.zip.003",
+     "sha256": "0ac7146c10c4b9e51424998fac2aee66f085e4a482f2860c100caea0cf7f5100",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/25/atlas.zip.004",
+     "sha256": "9079b8679c80b39f2144346dc0e2abf477726b1dc77b955d9232850ce699c27a",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/25/atlas.zip.005",
+     "sha256": "018596824b1b42dd4e034483ed18042f6690dc6581789c2134498cfbc507d19a",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/25/atlas.zip.006",
+     "sha256": "de05af99edaaa23fc10e9570eff1588a5d16037982e005fbd31076cd232a35ab",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/25/atlas.zip.007",
+     "sha256": "88fba53792ad755f3bb6e9044a4c719574520fd41ee7ceb056351d4261b42dcf",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/25/atlas.zip.008",
+     "sha256": "d827dc7bc242e21bdf9d4d9662e3b89e1840055246837aa00d036c03c7b3e544",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/25/atlas.zip.009",
+     "sha256": "c8711cd2f3cde3a110fb2783b1862a1f0d13bff5f0488fc4ae3725fcaae36914",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/25/atlas.zip.010",
+     "sha256": "bed9fe21360386a187dba281496861a1f7cdc1008a91cb9989f6bd612d8d4010",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/25/atlas.zip.011",
+     "sha256": "a2a44fe65ab9715919c1d135c3f7df91233c70ac73466f28f744c83ac974331c",
+     "tamanho": 41802144
+    }
+   ],
+   "de": {
+    "24": [
+     {
+      "arquivo": "loja/atlas/25/de_24.zip",
+      "sha256": "adb715631604d380f92ed4a52383d6e1fc803525542ba51d3045252d89531f85",
+      "tamanho": 2095952
+     }
+    ]
+   }
   },
   "the-broken-heart": {
    "autor": "eclipse group",
