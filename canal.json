@@ -100,9 +100,31 @@
  },
  "loja": {
   "atlas": {
-   "versao": 27,
-   "resumo": "Corredor da estação arrumado",
+   "versao": 28,
+   "resumo": "Terra, Mutante Apex e o Protetor da Paz",
    "notas": [
+    {
+     "versao": 28,
+     "data": "31/12/2026",
+     "titulo": "Terra, Mutante Apex e o Protetor da Paz",
+     "itens": [
+      "Mundo novo: Terra. O planeta onde os humanos viviam há 30 mil anos, partido ao meio, com lava indo para o espaço e voltando. Aparece inteiro na janela da estação.",
+      "Na Terra: céu vermelho com meteoros no fundo, trovões, grama queimada, árvores mortas, ruas rachadas, carros destruídos, prédios caídos e 7 construções gigantes (a torre de ferro, a mulher da tocha, a torre do relógio e outras).",
+      "Monstro novo: Carniceiro. Vem com um braço, dois, quatro ou três olhos, só ataca de perto e explode em sangue: a explosão machuca e a poça fica 10 segundos.",
+      "Monstro novo: Farejador. Sem olhos, anda em paz pelo mundo. Só ataca se apanhar ou se outros monstros já estiverem brigando com você.",
+      "Monstro novo: Mutante Beta. Invisível: dá para achar pelas pegadas e pelo grunhido. Só o Protetor da Paz enxerga o calor dele.",
+      "Chefe novo: Mutante Apex, com três fases. Ele se regenera, desvia de tiro forte olhando para quem atirou, dobra de tamanho e, no fim, se divide em dois. Dica: no meio de um golpe ele não consegue desviar.",
+      "Item novo: Mutagênico X. +30% de vida, dano, escudo e regeneração. Vem do Apex, junto com a conquista dele.",
+      "Personagem novo: Protetor da Paz. Canhão de 1 tiro por segundo muito forte, soco-foguete em área, voo de até 10 segundos que enche em 4, e a cápsula do Defensor K-9.",
+      "Defensor K-9: a cápsula cai do céu, você entra e ela se transforma peça por peça num mecha do tamanho de um chefe. Tem canhão e um sniper de 400% do dano. Dura 1 minuto, tem metade da vida de um chefe e, no fim, explode e devolve você com a vida cheia. Recarga de 5 minutos.",
+      "Como liberar: em cada mundo (menos no último) há 10% de chance de achar um Protetor quebrado. Só o pet Satélite ou o R34 conserta, em 2 minutos, com os monstros vindo. Consertar libera o personagem e o mundo Terra.",
+      "Depois do conserto, o robô vira seu aliado até o fim da partida: luta, reanima você e pode ser reanimado. O que ele mata conta para o grupo todo.",
+      "11 equipamentos do Protetor na Estação de Mutagênicos, do nível 5 ao 55: Tanque Duplo, Canhão Perfurante, Torreta de Ombro, Punho Sísmico, Rajada Tripla, Nanorreparo, Blindagem Reativa, Soco Magnético, Bombas de Voo, Sentinela e Arsenal K-9.",
+      "LOG: registros novos da Terra e do Protetor da Paz, com notas de cada personagem. A lista agora rola.",
+      "Galeria: Protetor, Defensor K-9, os mutantes, o robô quebrado, a cápsula e as construções da Terra.",
+      "Para jogar junto, os dois precisam estar na 28."
+     ]
+    },
     {
      "versao": 27,
      "data": "31/12/2026",
@@ -202,79 +224,86 @@
    ],
    "completo": [
     {
-     "arquivo": "loja/atlas/27/atlas.zip.001",
-     "sha256": "1a9519e2695a1f213b9d8d8633662a7ce7a877338898e01667178ee0017afe30",
+     "arquivo": "loja/atlas/28/atlas.zip.001",
+     "sha256": "d3d258a6aebaedb8bd182ffff74f621bd1ac08cdc081dff94e8c06af581606f4",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/27/atlas.zip.002",
-     "sha256": "6b31e4a8f45a923fa94cbe09359ef06467f42ab12f9400ad38f717040600c949",
+     "arquivo": "loja/atlas/28/atlas.zip.002",
+     "sha256": "6e8af22f7e71462271b48abfcdb328a810663f455275f61a94a7565039798f0d",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/27/atlas.zip.003",
-     "sha256": "9164a9be5bdf6753f031d8ffcfcd4cda19daf368caa24472e0ee6da1695b05cb",
+     "arquivo": "loja/atlas/28/atlas.zip.003",
+     "sha256": "dc539cdb0d7ed57f1d3b7298b33bc9b6a6504fbc755b10c864bd3b983ba076d1",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/27/atlas.zip.004",
-     "sha256": "8faa598680ec5e0adf606aaae77fc67832991a09c2b1c618a569d83ef0b0d7be",
+     "arquivo": "loja/atlas/28/atlas.zip.004",
+     "sha256": "fab30e6c6a838540be6ec4f6aaedbebb1e5e52453e50460f1919af5df459c73a",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/27/atlas.zip.005",
-     "sha256": "02a0d3614de68d7bd3a4e58eefd3c51e74109406ec98e990d3416ba4ac0c8c9a",
+     "arquivo": "loja/atlas/28/atlas.zip.005",
+     "sha256": "c9a309b403fb490cc557370e7f274fc7adde9c928fb6c1aa606e57098c4faf0a",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/27/atlas.zip.006",
-     "sha256": "b795e616d6546386e5b5b5632f1c8508487b246bb26dd88a9dd31c8429f46559",
+     "arquivo": "loja/atlas/28/atlas.zip.006",
+     "sha256": "54eb655ca351405ae49e96156d5cb00efbb606e4fd9c46ca7e104fd302d0f1f3",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/27/atlas.zip.007",
-     "sha256": "35b1a579235af493e6e6e17829991abeddab99b514ca703a7b436f07cae43bc0",
+     "arquivo": "loja/atlas/28/atlas.zip.007",
+     "sha256": "46f231e1a557517f79676f7a02cbde97168907194d8392907bb8ee580317de04",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/27/atlas.zip.008",
-     "sha256": "38568a4b8e38d4eead1a3aa61ae1723b08b57f6f94e1f1ea34da52b8536d7a21",
+     "arquivo": "loja/atlas/28/atlas.zip.008",
+     "sha256": "7356c7152573a5b794cfb57ab3b530951af6172ec676d9af8045c576f6164a68",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/27/atlas.zip.009",
-     "sha256": "08010990895e93513ecadf137802d7f9f2aa6a91f5a7ce04851a8f7051f643d4",
+     "arquivo": "loja/atlas/28/atlas.zip.009",
+     "sha256": "b8dae1d410393e6dfb83fbd7a9729cc1dfff8cb3f5f7b6d2dfb17ae667ba0322",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/27/atlas.zip.010",
-     "sha256": "486b7e894ca35a8090bf96b9e02efd4c0ce4766c7dededa56255978a115e74b0",
+     "arquivo": "loja/atlas/28/atlas.zip.010",
+     "sha256": "80eb398142dda18bcf7fdbd8413f9bb5e640bc8415cac4f5b69a269cc5f4b9ba",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/27/atlas.zip.011",
-     "sha256": "52c72ae15d9d6e0c5d71698e35c48afd156ad9615ec08cf4a4f063094b044c16",
+     "arquivo": "loja/atlas/28/atlas.zip.011",
+     "sha256": "8c5c0a4b15be360e3528f24c92f76cbd5fe3951a60902284307f8f247a2633cc",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/27/atlas.zip.012",
-     "sha256": "0a99d8ee4bbefe5b82ab765f4f15eff6f440421beffe0b8e4a5848798a4f44dd",
-     "tamanho": 10505455
+     "arquivo": "loja/atlas/28/atlas.zip.012",
+     "sha256": "effef1ec1d56b3a3bd735a3d0bdb7b9307d185eccb01cf9f62339f13032c7b77",
+     "tamanho": 37129568
     }
    ],
    "de": {
-    "26": [
+    "27": [
      {
-      "arquivo": "loja/atlas/27/de_26.zip",
-      "sha256": "bb532db85389cc8c70e221ba84acb1d74d7e99ca8077c2b88ed72f1c0006bc30",
-      "tamanho": 3283119
+      "arquivo": "loja/atlas/28/de_27.zip",
+      "sha256": "4f0d31c58c3916f1a48aba42980f4911dd838f96a1a0a7dfbebc4fb38376c683",
+      "tamanho": 40924482
      }
     ],
     "25": [
      {
-      "arquivo": "loja/atlas/27/de_25.zip",
-      "sha256": "305a44798b025d5ef09c7cf121783cddaf2cc5b671b42d561a3f28dabd1c55f9",
-      "tamanho": 11190205
+      "arquivo": "loja/atlas/28/de_25.zip",
+      "sha256": "6d71d1296bf2dbcfa5b91797a16c57b5fea3fe71398747ad6aa576ff7d964133",
+      "tamanho": 48405215
+     }
+    ],
+    "26": [
+     {
+      "arquivo": "loja/atlas/28/de_26.zip",
+      "sha256": "6d3c708804ee30f1f0599e8e20563caee13bdfc67a55992476eb94a6f88421bd",
+      "tamanho": 44170163
      }
     ]
    }
