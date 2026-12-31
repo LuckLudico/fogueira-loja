@@ -122,9 +122,18 @@
   }
  },
  "fogueira": {
-  "versao": "2.2",
-  "notas": "Entrar com o Google num clique",
+  "versao": "2.2.1",
+  "notas": "O botão Entrar chegou para todo mundo",
   "novidades": [
+   {
+    "versao": "2.2.1",
+    "data": "30/12/2026",
+    "titulo": "O botão Entrar chegou para todo mundo",
+    "itens": [
+     "Clique em Entrar, no alto da tela, e use a sua conta do Google.",
+     "Progresso, troféus, tempo jogado e amigos ficam guardados na nuvem, mesmo se você trocar de PC ou desinstalar o jogo."
+    ]
+   },
    {
     "versao": "2.2",
     "data": "30/12/2026",
@@ -162,14 +171,14 @@
   ],
   "partes": [
    {
-    "arquivo": "app/2.2/fogueira.zip.001",
-    "sha256": "68993762f8cc3a6b49b866b128a9292a34bc0b684097b02c96d3d80decb46400",
+    "arquivo": "app/2.2.1/fogueira.zip.001",
+    "sha256": "d1d52280e98fe647536f774b484434f5da4a74b54a80997dcc8e08a9232bdbbd",
     "tamanho": 41943040
    },
    {
-    "arquivo": "app/2.2/fogueira.zip.002",
-    "sha256": "59f75ae013313eb0e7645a481d65e5eb767c5f63936ec669f0fc2f566784a08e",
-    "tamanho": 4772949
+    "arquivo": "app/2.2.1/fogueira.zip.002",
+    "sha256": "7a415675f88eaa01783cf510647a23846c68635e312834b7d4cf8ac105a7a2b3",
+    "tamanho": 4773299
    }
   ]
  }
