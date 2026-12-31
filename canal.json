@@ -122,9 +122,20 @@
   }
  },
  "fogueira": {
-  "versao": "2.3",
-  "notas": "Menu do botão direito e aprovação mais fácil",
+  "versao": "2.4",
+  "notas": "Enviar um jogo direto para o adm",
   "novidades": [
+   {
+    "versao": "2.4",
+    "data": "31/12/2026",
+    "titulo": "Enviar um jogo direto para o adm",
+    "itens": [
+     "Clique em Enviar para o adm e o jogo vai direto para a lista dele. Não precisa mais mandar arquivo nem link.",
+     "Se a internet cair no meio, o envio continua de onde parou.",
+     "Adm: ligue a caixa de entrada na aba Adm, uma vez só. Os jogos chegam sozinhos, prontos para jogar e aprovar.",
+     "Adm: jogo recusado sai da lista."
+    ]
+   },
    {
     "versao": "2.3",
     "data": "31/12/2026",
@@ -183,14 +194,14 @@
   ],
   "partes": [
    {
-    "arquivo": "app/2.3/fogueira.zip.001",
-    "sha256": "deb8ea7ec86ec48f6975ba31ba882cd9488030b0b3a3fb06c825ea8fe72ffed4",
+    "arquivo": "app/2.4/fogueira.zip.001",
+    "sha256": "588f83f863daa717e24a1afe25a30e0ce12f9ad32acfd50c36063962e8d4389b",
     "tamanho": 41943040
    },
    {
-    "arquivo": "app/2.3/fogueira.zip.002",
-    "sha256": "9a00290583662ca00003ef037301c908da6cc3d74c8577e4de822283595cb577",
-    "tamanho": 4779051
+    "arquivo": "app/2.4/fogueira.zip.002",
+    "sha256": "c6a251a8fa9b70b86a319b785101802fd0c884a2cbc38b8513a3915fef72f439",
+    "tamanho": 4790621
    }
   ]
  }
