@@ -100,9 +100,28 @@
  },
  "loja": {
   "atlas": {
-   "versao": 28,
-   "resumo": "Terra, Mutante Apex e o Protetor da Paz",
+   "versao": 29,
+   "resumo": "Protetor da Paz e Mutagênicos rebalanceados",
    "notas": [
+    {
+     "versao": 29,
+     "data": "01/01/2027",
+     "titulo": "Protetor da Paz e Mutagênicos rebalanceados",
+     "itens": [
+      "Protetor da Paz: +100% de dano elétrico, +25% em todo escudo, voo 30% mais rápido que a corrida. A água tira 1 de vida por segundo.",
+      "Jetpack: espera 0,5 s para começar a encher. No chão enche em 4 s, no ar em 6 s. Religar no ar gasta combustível, então não dá mais para voar sem parar só com toques.",
+      "Penitência no Protetor: jetpack infinito com gás roxo, tiro roxo com +20% de dano e soco com +30%.",
+      "Defensor K-9: metade da vida e 33% menos dano no canhão e no sniper. Chefe derrubado por ele dá 2 itens de chefe.",
+      "Protetor: morte nova (trava em pé, leva choque e cai duro), sons de robô no lugar da voz, neve queimada onde ele decola e aviso de insetos no sistema fora da borda.",
+      "Nanorreparo: 8% da vida por segundo fora de combate.",
+      "Fio de Seiva no Rex e no Protetor: uma explosão de 150% do dano base no ponto de partida, no lugar do rastro.",
+      "Estação de Mutagênicos: o dobro de níveis em quase todo atributo, com passos menores. No Protetor, cada ponto de especial tira 12 s da cápsula.",
+      "Estação espacial: salas sempre carregadas, sem ver o espaço por trás da porta trancada. Todos viram de costas ao entrar na cápsula, sem pulo. Os pés não afundam mais na máquina de mutagênicos.",
+      "Terra sem bichinhos mansos. No mapa final, o rio de sangue agora desce.",
+      "Ainda vem: modelo novo do Protetor, cápsulas novas, Terra, Apex e mutantes refeitos.",
+      "Para jogar junto, todos precisam estar na 29."
+     ]
+    },
     {
      "versao": 28,
      "data": "31/12/2026",
@@ -224,86 +243,79 @@
    ],
    "completo": [
     {
-     "arquivo": "loja/atlas/28/atlas.zip.001",
-     "sha256": "d3d258a6aebaedb8bd182ffff74f621bd1ac08cdc081dff94e8c06af581606f4",
+     "arquivo": "loja/atlas/29/atlas.zip.001",
+     "sha256": "dd6b5bab65cde32f736675e2597dd84022ce4d212df7b09c0cd8e36c9911c8da",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/28/atlas.zip.002",
-     "sha256": "6e8af22f7e71462271b48abfcdb328a810663f455275f61a94a7565039798f0d",
+     "arquivo": "loja/atlas/29/atlas.zip.002",
+     "sha256": "c34a823f52bd73d07e6c678ea6a096ebe55e9cf596cb451cb5921db8ae297df1",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/28/atlas.zip.003",
-     "sha256": "dc539cdb0d7ed57f1d3b7298b33bc9b6a6504fbc755b10c864bd3b983ba076d1",
+     "arquivo": "loja/atlas/29/atlas.zip.003",
+     "sha256": "2200340a7d975f248a1480b34b2a70506d5dfde7d8457afcdbc0f670fbcda598",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/28/atlas.zip.004",
-     "sha256": "fab30e6c6a838540be6ec4f6aaedbebb1e5e52453e50460f1919af5df459c73a",
+     "arquivo": "loja/atlas/29/atlas.zip.004",
+     "sha256": "7b00c411929d56acf84cf6d4214b99fdb6e77dfb17a7191e7e9892c12a6a120b",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/28/atlas.zip.005",
-     "sha256": "c9a309b403fb490cc557370e7f274fc7adde9c928fb6c1aa606e57098c4faf0a",
+     "arquivo": "loja/atlas/29/atlas.zip.005",
+     "sha256": "6e5564928122b98c6095c7adcbed09807f43a720eadb5a43c4b8c2ee7c8f7fe7",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/28/atlas.zip.006",
-     "sha256": "54eb655ca351405ae49e96156d5cb00efbb606e4fd9c46ca7e104fd302d0f1f3",
+     "arquivo": "loja/atlas/29/atlas.zip.006",
+     "sha256": "a58af7b0eb799d08983e69eb3012dc7dcb88e5b4f84158d7617094565a2100b4",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/28/atlas.zip.007",
-     "sha256": "46f231e1a557517f79676f7a02cbde97168907194d8392907bb8ee580317de04",
+     "arquivo": "loja/atlas/29/atlas.zip.007",
+     "sha256": "fc3db0cf3e7415b07f6a7243901e5603f59e5b68225f13cac480bb16ab8882dd",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/28/atlas.zip.008",
-     "sha256": "7356c7152573a5b794cfb57ab3b530951af6172ec676d9af8045c576f6164a68",
+     "arquivo": "loja/atlas/29/atlas.zip.008",
+     "sha256": "0ce990b3e3ebd18959c0f038ce3a9b40d696e41cf3821b06997972fac2878217",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/28/atlas.zip.009",
-     "sha256": "b8dae1d410393e6dfb83fbd7a9729cc1dfff8cb3f5f7b6d2dfb17ae667ba0322",
+     "arquivo": "loja/atlas/29/atlas.zip.009",
+     "sha256": "40e3f278811b1fa1a7328ad9400e7861639b64d74664d13434a78201a48531fa",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/28/atlas.zip.010",
-     "sha256": "80eb398142dda18bcf7fdbd8413f9bb5e640bc8415cac4f5b69a269cc5f4b9ba",
+     "arquivo": "loja/atlas/29/atlas.zip.010",
+     "sha256": "620dd37fa9ad1ca7d6e3b9d49b4c9ccb64f89504257360d57b1466f3515d617f",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/28/atlas.zip.011",
-     "sha256": "8c5c0a4b15be360e3528f24c92f76cbd5fe3951a60902284307f8f247a2633cc",
+     "arquivo": "loja/atlas/29/atlas.zip.011",
+     "sha256": "d074ceea86a5485cb6c2de5ae7587382f0269c0e83a226610b14ac8b1a91439d",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/28/atlas.zip.012",
-     "sha256": "effef1ec1d56b3a3bd735a3d0bdb7b9307d185eccb01cf9f62339f13032c7b77",
-     "tamanho": 37129568
+     "arquivo": "loja/atlas/29/atlas.zip.012",
+     "sha256": "ed70857ce8031feca5f491ba5d57454c3048f2a6cbd49eef81cfd58b5c246a4f",
+     "tamanho": 37131650
     }
    ],
    "de": {
+    "28": [
+     {
+      "arquivo": "loja/atlas/29/de_28.zip",
+      "sha256": "0865f0f81133f3f02654467bcf7244d95bbf2026899055f02d9d3b1c23d0d0be",
+      "tamanho": 162614
+     }
+    ],
     "27": [
      {
-      "arquivo": "loja/atlas/28/de_27.zip",
-      "sha256": "4f0d31c58c3916f1a48aba42980f4911dd838f96a1a0a7dfbebc4fb38376c683",
-      "tamanho": 40924482
-     }
-    ],
-    "25": [
-     {
-      "arquivo": "loja/atlas/28/de_25.zip",
-      "sha256": "6d71d1296bf2dbcfa5b91797a16c57b5fea3fe71398747ad6aa576ff7d964133",
-      "tamanho": 48405215
-     }
-    ],
-    "26": [
-     {
-      "arquivo": "loja/atlas/28/de_26.zip",
-      "sha256": "6d3c708804ee30f1f0599e8e20563caee13bdfc67a55992476eb94a6f88421bd",
-      "tamanho": 44170163
+      "arquivo": "loja/atlas/29/de_27.zip",
+      "sha256": "b08d612bf2d469613cd52cdfb1a15c9c397f45135d216031c29e94e7be7abaa8",
+      "tamanho": 40927398
      }
     ]
    }
