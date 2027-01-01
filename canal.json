@@ -100,9 +100,22 @@
  },
  "loja": {
   "atlas": {
-   "versao": 35,
-   "resumo": "Terra: os mutantes renasceram",
+   "versao": 36,
+   "resumo": "Pedras rachadas, carros novos e o Machado (35.1)",
    "notas": [
+    {
+     "versao": 36,
+     "data": "01/01/2027",
+     "titulo": "Pedras rachadas, carros novos e o Machado (35.1)",
+     "itens": [
+      "Pedras do mapa refeitas em todos os mundos: fendas fundas de verdade, contorno quebrado e rachas finas.",
+      "Terra: sedãs, picape, furgão e ônibus remodelados, com bancos, volante, vidros quebrados, pneus murchos e ferrugem.",
+      "Terra: casas e prédios com tijolo, reboco caído e concreto rachado. As construções gigantes dos outros mundos também ganharam pedra rachada.",
+      "Item épico novo: Machado de Lenhador, +25% de dano. Libera derrubando 100 árvores em um só mundo.",
+      "Versão de teste das texturas novas. Não testado: chefes, dupla na mesma tela e jogo online, nem cada construção gigante uma por uma.",
+      "Para jogar junto, todos precisam estar na 36."
+     ]
+    },
     {
      "versao": 35,
      "data": "01/01/2027",
@@ -339,98 +352,82 @@
    ],
    "completo": [
     {
-     "arquivo": "loja/atlas/35/atlas.zip.001",
-     "sha256": "da60fb43179a1f96d5b4976c1c21a4ec84ff06c81b16f25e8005754f780ee524",
+     "arquivo": "loja/atlas/36/atlas.zip.001",
+     "sha256": "d529085337b1be1b8d0e564266cb6abaf28dd154f8b499ec5f165a0e6d43f063",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/35/atlas.zip.002",
-     "sha256": "51ca9cd78a7d65254355c1f6a37a83164d5b5c7e9c954cfef9f2885dc3a51012",
+     "arquivo": "loja/atlas/36/atlas.zip.002",
+     "sha256": "120b3d57d72664f00d54b835d98646cdb72863704c6672e6499353bb99dda938",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/35/atlas.zip.003",
-     "sha256": "75bd88e922976e8fa104316bc547e49fceff2aa997f0aa36911078f7cb3b7d8c",
+     "arquivo": "loja/atlas/36/atlas.zip.003",
+     "sha256": "4549516f750ee3d4c54c9a039cc2ebe4b1ba217582e36f8c90d3bf2d2b152df6",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/35/atlas.zip.004",
-     "sha256": "2e8c70a1d9fa3209c7013b6d3699d67055af58219a5dfd7092c54b6965fe75f5",
+     "arquivo": "loja/atlas/36/atlas.zip.004",
+     "sha256": "4fc57501e836e77a264a73a9059dbe8b56b9a3605a458192935536094bd71a55",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/35/atlas.zip.005",
-     "sha256": "73656925ebb2c4f7ae6f79d1904b65c75b25277f28288c6715d3b39d8a1cadd8",
+     "arquivo": "loja/atlas/36/atlas.zip.005",
+     "sha256": "9d9c656ddc926b0f14772f0e15da38f32148589e603bc42cdfd8dd84fcf94bc1",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/35/atlas.zip.006",
-     "sha256": "9546c139de5ee9783e14bf6808db254bdc63265a30910174978e0bfb89949d15",
+     "arquivo": "loja/atlas/36/atlas.zip.006",
+     "sha256": "669eb052fc1683abffd80a5bd180d5a81c866a8ced5b0fcd38af07dd5f7e5b05",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/35/atlas.zip.007",
-     "sha256": "e434ad040c6ffc1d5ca19246d10d2d90581b516306efeadd66c6c5e1e8e89baf",
+     "arquivo": "loja/atlas/36/atlas.zip.007",
+     "sha256": "25b03dcb41614aae5c8b31246d032ae66d6209fe24063c9ca2906e6b00b1b085",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/35/atlas.zip.008",
-     "sha256": "6ebc1fbead80475358236a7292615f19995c6e18839e078816f7b2f29faae55c",
+     "arquivo": "loja/atlas/36/atlas.zip.008",
+     "sha256": "e82e4fcdcae9c907eff21c220efcbbaa35d07ca44f35bfd2b2ae0861bdb800d3",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/35/atlas.zip.009",
-     "sha256": "2cd75a6e4fa94836e707bb430bc0ccdb2450fcb3cac4368127f254a4afed3947",
+     "arquivo": "loja/atlas/36/atlas.zip.009",
+     "sha256": "2166677cf6a063f982b8efe5e4f7eb9958c878732300fa0020c85ad45b29b913",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/35/atlas.zip.010",
-     "sha256": "df9158b345e8426c3ec80450d3ff48e7de50e6367aeee66cd2c30f61741f6b27",
+     "arquivo": "loja/atlas/36/atlas.zip.010",
+     "sha256": "39bccf274b2491819d47ce684687277ed47eab744d2f3d057fa59f9dd8ca8a76",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/35/atlas.zip.011",
-     "sha256": "f1745f5d1f7a048fc5d87dfec6065789b7cf6f89e254405a393272fdc4b37a40",
+     "arquivo": "loja/atlas/36/atlas.zip.011",
+     "sha256": "d7aff186f2b9acb95790ae8cb4d65b3147c85b133de200c959caedc90f0e7bf0",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/35/atlas.zip.012",
-     "sha256": "890fbe8f3c8d1c2606c14933f526c67ccd8e9a19a3c526acab06c83dee9da815",
+     "arquivo": "loja/atlas/36/atlas.zip.012",
+     "sha256": "b0233edc38057ac42a0bedef73be30256cb3a7734cd5d893ef670c03a3baf55a",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/35/atlas.zip.013",
-     "sha256": "ec0b70b190a2ddaf8ad6f66beacfc05676e194c600ac2277083f5a41960d6d84",
-     "tamanho": 22663781
+     "arquivo": "loja/atlas/36/atlas.zip.013",
+     "sha256": "a8982c2b04e61cd5b8d8bfba4d1906446286ef5dac7110c79e0761935df0115a",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/36/atlas.zip.014",
+     "sha256": "6cfe9f7abf0374242ce5e2e5fa089614903e6f84406148a6adaded483acdecfa",
+     "tamanho": 1238961
     }
    ],
    "de": {
-    "34": [
+    "35": [
      {
-      "arquivo": "loja/atlas/35/de_34.zip",
-      "sha256": "5386a02eb2591e63aea5e39d9085047d72936c0ad6e83c42dd197de35ac7a8ed",
-      "tamanho": 8011161
-     }
-    ],
-    "33": [
-     {
-      "arquivo": "loja/atlas/35/de_33.zip",
-      "sha256": "850fce8ec37dc10e974580537a207378b8e4d23f5e814b2ac28e7e22f8f0510e",
-      "tamanho": 22781584
-     }
-    ],
-    "32": [
-     {
-      "arquivo": "loja/atlas/35/de_32.zip",
-      "sha256": "ec2dbf4dbfdd7a74c75d9bac7a7aef8bda9d7d9dfcb1bd640d5f1668dcaae8bf",
-      "tamanho": 39406536
-     }
-    ],
-    "31": [
-     {
-      "arquivo": "loja/atlas/35/de_31.zip",
-      "sha256": "2aa258a2f6883812e46778f10c3554fde89cf923e699b0ff2b326849891d6266",
-      "tamanho": 46035816
+      "arquivo": "loja/atlas/36/de_35.zip",
+      "sha256": "2001bd8b8addc3ec4fb573d2f6a69a0663a0453784f97fe094e6d95c7df78b8f",
+      "tamanho": 22127962
      }
     ]
    }
