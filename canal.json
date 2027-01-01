@@ -100,9 +100,25 @@
  },
  "loja": {
   "atlas": {
-   "versao": 29,
-   "resumo": "Protetor da Paz e Mutagênicos rebalanceados",
+   "versao": 30,
+   "resumo": "O novo corpo do Protetor da Paz",
    "notas": [
+    {
+     "versao": 30,
+     "data": "01/01/2027",
+     "titulo": "O novo corpo do Protetor da Paz",
+     "itens": [
+      "Modelo novo do Protetor da Paz, com o símbolo da Atlas no ombro direito e PEACE KEEPER nas costas.",
+      "Voo refeito: ele fica em pé quando paira, deita na direção em que voa, as pernas vão juntas e os propulsores giram para baixo.",
+      "Penitência com o Protetor tem cena própria: ele analisa a cratera, pula dentro, é jogado para fora, cai de cara e levanta. O visor fica roxo e um ômega aceso toma o lugar do símbolo.",
+      "Torreta de Ombro refeita: presa no ombro, gira, mira e atira pela boca do cano.",
+      "Nanorreparo: nove chips de perninhas andam pela armadura o tempo todo e correm quando estão curando.",
+      "Carapaça de Obsidiana do Rex: duas placas por ombro, com o símbolo da Atlas.",
+      "Punhos Sísmicos do Rex: manoplas novas, presas no pulso.",
+      "Ainda vem: cápsulas novas, Terra, Apex e mutantes refeitos.",
+      "Para jogar junto, todos precisam estar na 30."
+     ]
+    },
     {
      "versao": 29,
      "data": "01/01/2027",
@@ -243,79 +259,91 @@
    ],
    "completo": [
     {
-     "arquivo": "loja/atlas/29/atlas.zip.001",
-     "sha256": "dd6b5bab65cde32f736675e2597dd84022ce4d212df7b09c0cd8e36c9911c8da",
+     "arquivo": "loja/atlas/30/atlas.zip.001",
+     "sha256": "68354b6f1fc210f55a99c6dccff00d4d0b13554687ccc55aedda8d7321367955",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/29/atlas.zip.002",
-     "sha256": "c34a823f52bd73d07e6c678ea6a096ebe55e9cf596cb451cb5921db8ae297df1",
+     "arquivo": "loja/atlas/30/atlas.zip.002",
+     "sha256": "80a3ab011b5c37fcd27eddeeccfec3359df2b5d9ff32d105f94a7299bb802f27",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/29/atlas.zip.003",
-     "sha256": "2200340a7d975f248a1480b34b2a70506d5dfde7d8457afcdbc0f670fbcda598",
+     "arquivo": "loja/atlas/30/atlas.zip.003",
+     "sha256": "6d33518e921b0df1825d2547cb6038dc93fe512e8ecf0b2dac233297576ce5dc",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/29/atlas.zip.004",
-     "sha256": "7b00c411929d56acf84cf6d4214b99fdb6e77dfb17a7191e7e9892c12a6a120b",
+     "arquivo": "loja/atlas/30/atlas.zip.004",
+     "sha256": "6b8bbc72c8f77b05afb3e4736d31d48e0049468bc1f98e53846d9c2dc9e91de4",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/29/atlas.zip.005",
-     "sha256": "6e5564928122b98c6095c7adcbed09807f43a720eadb5a43c4b8c2ee7c8f7fe7",
+     "arquivo": "loja/atlas/30/atlas.zip.005",
+     "sha256": "63585fbd85d137ec60a1bf36e14006bd307a882511633fb99447042d881df729",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/29/atlas.zip.006",
-     "sha256": "a58af7b0eb799d08983e69eb3012dc7dcb88e5b4f84158d7617094565a2100b4",
+     "arquivo": "loja/atlas/30/atlas.zip.006",
+     "sha256": "66f235dce6c38b151286b108e66daa1cdad0858934206016f4d547f3671c87f4",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/29/atlas.zip.007",
-     "sha256": "fc3db0cf3e7415b07f6a7243901e5603f59e5b68225f13cac480bb16ab8882dd",
+     "arquivo": "loja/atlas/30/atlas.zip.007",
+     "sha256": "449740b06dd602bac8afcf3fc5a78b2987f91b299c3583ad2a6242881728b983",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/29/atlas.zip.008",
-     "sha256": "0ce990b3e3ebd18959c0f038ce3a9b40d696e41cf3821b06997972fac2878217",
+     "arquivo": "loja/atlas/30/atlas.zip.008",
+     "sha256": "dbc082b8b46513401818bd7a31cb23222947294f240ca82a0efa7338079ef472",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/29/atlas.zip.009",
-     "sha256": "40e3f278811b1fa1a7328ad9400e7861639b64d74664d13434a78201a48531fa",
+     "arquivo": "loja/atlas/30/atlas.zip.009",
+     "sha256": "93096e05cdc39d33ba3bc3306b20f6b746ba2fd831e66e06957c7d31175ae845",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/29/atlas.zip.010",
-     "sha256": "620dd37fa9ad1ca7d6e3b9d49b4c9ccb64f89504257360d57b1466f3515d617f",
+     "arquivo": "loja/atlas/30/atlas.zip.010",
+     "sha256": "ff0b114063a895facf1de1e4a5dffad4aba0bed5b9a6f772f7b70c8bd682b9b0",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/29/atlas.zip.011",
-     "sha256": "d074ceea86a5485cb6c2de5ae7587382f0269c0e83a226610b14ac8b1a91439d",
+     "arquivo": "loja/atlas/30/atlas.zip.011",
+     "sha256": "67f5a8ba68e95a6a0cd6c731b471582dab0615c3e591d9725d38dad64dd69334",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/29/atlas.zip.012",
-     "sha256": "ed70857ce8031feca5f491ba5d57454c3048f2a6cbd49eef81cfd58b5c246a4f",
-     "tamanho": 37131650
+     "arquivo": "loja/atlas/30/atlas.zip.012",
+     "sha256": "63815c37560d20e9ef3647ec0c5a840377d8f7b15bda844e3b9c52dcac2f4a70",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/30/atlas.zip.013",
+     "sha256": "7ac9bab8ee7f5cb5681bcfb56eca72864a87343ad200dd96c8ce8efff894842d",
+     "tamanho": 1374045
     }
    ],
    "de": {
+    "29": [
+     {
+      "arquivo": "loja/atlas/30/de_29.zip",
+      "sha256": "30a3d73a190e8b2735c6bd3c00594d78d2feefd5e97c9bc1a0dfe70a283c997d",
+      "tamanho": 10424488
+     }
+    ],
     "28": [
      {
-      "arquivo": "loja/atlas/29/de_28.zip",
-      "sha256": "0865f0f81133f3f02654467bcf7244d95bbf2026899055f02d9d3b1c23d0d0be",
-      "tamanho": 162614
+      "arquivo": "loja/atlas/30/de_28.zip",
+      "sha256": "742ecef8219fcc8e83af1abad9a96afcfb558e5cda5040f083de36b280f14cd1",
+      "tamanho": 10525288
      }
     ],
     "27": [
      {
-      "arquivo": "loja/atlas/29/de_27.zip",
-      "sha256": "b08d612bf2d469613cd52cdfb1a15c9c397f45135d216031c29e94e7be7abaa8",
-      "tamanho": 40927398
+      "arquivo": "loja/atlas/30/de_27.zip",
+      "sha256": "605557fdf33882b1c9082365fbe20c0d1dbf492e6d94f42d4e02c74325d9cd15",
+      "tamanho": 47165100
      }
     ]
    }
