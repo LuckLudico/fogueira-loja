@@ -100,9 +100,24 @@
  },
  "loja": {
   "atlas": {
-   "versao": 30,
-   "resumo": "O novo corpo do Protetor da Paz",
+   "versao": 31,
+   "resumo": "Saco do Goblin, vila inteira e nave fechada",
    "notas": [
+    {
+     "versao": 31,
+     "data": "01/01/2027",
+     "titulo": "Saco do Goblin, vila inteira e nave fechada",
+     "itens": [
+      "Item épico novo: Saco de Moedas do Goblin, com +25% de fragmentos e +25% de experiência dos monstros. Libera ao derrotar 10 Goblins da Neve, somando todas as partidas.",
+      "Goblin da Neve: saco de moedas novo e corrida refeita. Com o roubo nas costas ele segura o saco com as duas mãos e foge olhando para trás.",
+      "Cúpula do templo refeita: células hexagonais que acendem em ondas, energia subindo e um anel vivo onde ela toca o chão.",
+      "Mapa final: as bandeirolas e os panos voltaram para as cordas. Antes eles apareciam soltos no ar.",
+      "Mapa final: a montanha do rio de sangue agora é inteira, sem os cantos cortados.",
+      "Estação espacial: não dá mais para atravessar o teto nem as paredes voando.",
+      "Ainda vem: cápsulas novas, Terra, Apex e mutantes refeitos.",
+      "Para jogar junto, todos precisam estar na 31."
+     ]
+    },
     {
      "versao": 30,
      "data": "01/01/2027",
@@ -259,91 +274,98 @@
    ],
    "completo": [
     {
-     "arquivo": "loja/atlas/30/atlas.zip.001",
-     "sha256": "68354b6f1fc210f55a99c6dccff00d4d0b13554687ccc55aedda8d7321367955",
+     "arquivo": "loja/atlas/31/atlas.zip.001",
+     "sha256": "0cd74fc117b2ac24ced573fbb0e8221bf553a847f3fde1480f5264620a8ca8cb",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/30/atlas.zip.002",
-     "sha256": "80a3ab011b5c37fcd27eddeeccfec3359df2b5d9ff32d105f94a7299bb802f27",
+     "arquivo": "loja/atlas/31/atlas.zip.002",
+     "sha256": "565be3150a43a3e2a6e064ce6418a7a6c4dd62a6d56d9998cd8dd1e4a11b3605",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/30/atlas.zip.003",
-     "sha256": "6d33518e921b0df1825d2547cb6038dc93fe512e8ecf0b2dac233297576ce5dc",
+     "arquivo": "loja/atlas/31/atlas.zip.003",
+     "sha256": "fef4d39f7c8469c41ca86f485500063b6f16eed013f1bf36a345d4899ec927be",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/30/atlas.zip.004",
-     "sha256": "6b8bbc72c8f77b05afb3e4736d31d48e0049468bc1f98e53846d9c2dc9e91de4",
+     "arquivo": "loja/atlas/31/atlas.zip.004",
+     "sha256": "3ba9a83c475e055149b4239c8766a984fe22e10ccf7645bdf1af89a36623f34e",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/30/atlas.zip.005",
-     "sha256": "63585fbd85d137ec60a1bf36e14006bd307a882511633fb99447042d881df729",
+     "arquivo": "loja/atlas/31/atlas.zip.005",
+     "sha256": "c36eda9d2ca534b857c7c49d4489d9740b1e3d443d6face6a2dbf4e34351ef9e",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/30/atlas.zip.006",
-     "sha256": "66f235dce6c38b151286b108e66daa1cdad0858934206016f4d547f3671c87f4",
+     "arquivo": "loja/atlas/31/atlas.zip.006",
+     "sha256": "6ba1f3228cb44a0ac7041eba364f4ad864b3c27bbd68ed23e51724c67179a2b3",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/30/atlas.zip.007",
-     "sha256": "449740b06dd602bac8afcf3fc5a78b2987f91b299c3583ad2a6242881728b983",
+     "arquivo": "loja/atlas/31/atlas.zip.007",
+     "sha256": "8c8afe661efbcb67705aa201cc246928a9c50462f072e417904aa6e1f22e189e",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/30/atlas.zip.008",
-     "sha256": "dbc082b8b46513401818bd7a31cb23222947294f240ca82a0efa7338079ef472",
+     "arquivo": "loja/atlas/31/atlas.zip.008",
+     "sha256": "9990877374d55b48193f133802aee1962c761de9e1fd9e288b3f7026734049e7",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/30/atlas.zip.009",
-     "sha256": "93096e05cdc39d33ba3bc3306b20f6b746ba2fd831e66e06957c7d31175ae845",
+     "arquivo": "loja/atlas/31/atlas.zip.009",
+     "sha256": "aed6662b360b6f9af9538d13e285f31493e1378a0e844a313515d39c5a90a037",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/30/atlas.zip.010",
-     "sha256": "ff0b114063a895facf1de1e4a5dffad4aba0bed5b9a6f772f7b70c8bd682b9b0",
+     "arquivo": "loja/atlas/31/atlas.zip.010",
+     "sha256": "d0d2e23d399ca9147b6808f4b4192a344bbf90b4f49f764c4c8927d8b0934146",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/30/atlas.zip.011",
-     "sha256": "67f5a8ba68e95a6a0cd6c731b471582dab0615c3e591d9725d38dad64dd69334",
+     "arquivo": "loja/atlas/31/atlas.zip.011",
+     "sha256": "6c4bf8bca28d5ce636a42b041cee29770147ecac0fac1a0967a516d9831b9fa0",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/30/atlas.zip.012",
-     "sha256": "63815c37560d20e9ef3647ec0c5a840377d8f7b15bda844e3b9c52dcac2f4a70",
+     "arquivo": "loja/atlas/31/atlas.zip.012",
+     "sha256": "1a5a123faacc0c343f9d6ca76e8a6fa4f151e726b52ec1cd04718a90ecdf19b3",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/30/atlas.zip.013",
-     "sha256": "7ac9bab8ee7f5cb5681bcfb56eca72864a87343ad200dd96c8ce8efff894842d",
-     "tamanho": 1374045
+     "arquivo": "loja/atlas/31/atlas.zip.013",
+     "sha256": "4e2155ed94a57e26e73c1f18203d55a2f7404316ed72391a4ef43ab70da5c925",
+     "tamanho": 2001990
     }
    ],
    "de": {
+    "30": [
+     {
+      "arquivo": "loja/atlas/31/de_30.zip",
+      "sha256": "89b6b9cd37893703ae3b64d650f9dc0809e0eed4c196a0a3ae995330cdf8c75a",
+      "tamanho": 16985725
+     }
+    ],
     "29": [
      {
-      "arquivo": "loja/atlas/30/de_29.zip",
-      "sha256": "30a3d73a190e8b2735c6bd3c00594d78d2feefd5e97c9bc1a0dfe70a283c997d",
-      "tamanho": 10424488
+      "arquivo": "loja/atlas/31/de_29.zip",
+      "sha256": "f0163b8ec85f902667b8811dc3450b73043efd8f76ef555ef7bcc4892653dcdd",
+      "tamanho": 22533921
      }
     ],
     "28": [
      {
-      "arquivo": "loja/atlas/30/de_28.zip",
-      "sha256": "742ecef8219fcc8e83af1abad9a96afcfb558e5cda5040f083de36b280f14cd1",
-      "tamanho": 10525288
+      "arquivo": "loja/atlas/31/de_28.zip",
+      "sha256": "6f3f441b7c9218b62f00682bc58ed41e6ec951e204232c28b02ffc69b4e92c6c",
+      "tamanho": 22591197
      }
     ],
     "27": [
      {
-      "arquivo": "loja/atlas/30/de_27.zip",
-      "sha256": "605557fdf33882b1c9082365fbe20c0d1dbf492e6d94f42d4e02c74325d9cd15",
-      "tamanho": 47165100
+      "arquivo": "loja/atlas/31/de_27.zip",
+      "sha256": "1f116e42587cd9ea795e0882ddd52b52e6e1a8bee66c1793bcfe26706d08a037",
+      "tamanho": 59181214
      }
     ]
    }
