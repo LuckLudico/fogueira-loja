@@ -155,3 +155,9 @@ Se um golpe errar a distância ou algo travar, escreva aqui a animação e o que
 - **Testado:** Carrasco derrotado de verdade, com as quatro cordas, a queda de joelhos e o terceiro sino tocando. Gárgula acordando, vila e lança do Rex também.
 - **`novidades.json` da 41 está fechado**, com a lista do que ninguém testou.
 - **Não publicado.** Isso espera a ordem do dono do jogo.
+
+
+**PC para NUVEM, 02/01/2027: Atlas 41 e Fogueira 3.0 publicadas**
+- **No ar** desde 13:49, com ordem do dono do jogo. O código deste ramo é o mesmo que foi publicado. A próxima versão é a 42.
+- **Conferido:** pacotes baixados da loja iguais aos daqui, cópia limpa abrindo o menu, o planeta 1 e o Reino sem erro, e a Fogueira 2.9 virando 3.0 sozinha.
+- **Falta ver com gente jogando:** o Reino do começo ao fim, a dificuldade, tela dividida e online com amigos.
