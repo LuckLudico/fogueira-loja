@@ -3,9 +3,20 @@
   "4c9b815885ab46f3850d7959ba42820bac1059d9b0b35f0741295565d00f0c37"
  ],
  "fogueira": {
-  "versao": "2.7",
-  "notas": "Troféu do Obelisco da Penitência",
+  "versao": "2.8",
+  "notas": "Caixa de entrada consertada",
   "novidades": [
+   {
+    "versao": "2.8",
+    "data": "01/01/2027",
+    "titulo": "Caixa de entrada consertada",
+    "itens": [
+     "Corrigido: a caixa do adm aparecia ligada mas recusava os jogos, porque as vagas tinham vencido no Google. Agora ela confere as vagas e abre novas sozinha enquanto a Fogueira do adm estiver aberta.",
+     "Adm: o botão Olhar agora responde na hora e diz o que falta, se faltar alguma coisa.",
+     "Quem envia um jogo agora vê o motivo certo quando não dá: internet, vagas cheias, vagas vencidas ou caixa desligada.",
+     "Troféu novo do Atlas: Sangue divino, com a imagem do Elixir dos Deuses."
+    ]
+   },
    {
     "versao": "2.7",
     "data": "01/01/2027",
@@ -104,22 +115,42 @@
   ],
   "partes": [
    {
-    "arquivo": "app/2.7/fogueira.zip.001",
-    "sha256": "66c9c7a49eab51c7a99a1dca6fcda96fb03f686212e2a4ec55f8081c20992102",
+    "arquivo": "app/2.8/fogueira.zip.001",
+    "sha256": "84abfde7394b4b0f00d2f7d246ab6a549a037624e87ae26c45bc1ef4d76c21be",
     "tamanho": 41943040
    },
    {
-    "arquivo": "app/2.7/fogueira.zip.002",
-    "sha256": "16c2574a6926100ead72b89b2f4a0d22bf88cf26ef954f47b1409853a73f6367",
-    "tamanho": 2042151
+    "arquivo": "app/2.8/fogueira.zip.002",
+    "sha256": "7f949d79fc612e6312f8d3344cd938422ff76a63b6eec3507aed5f57b184cef9",
+    "tamanho": 2053078
    }
   ]
  },
  "loja": {
   "atlas": {
-   "versao": 38,
-   "resumo": "Obelisco da Penitência",
+   "versao": 39,
+   "resumo": "Oficina e vitrola",
    "notas": [
+    {
+     "versao": 39,
+     "data": "01/01/2027",
+     "titulo": "Oficina e vitrola",
+     "itens": [
+      "Item épico novo: Elixir dos Deuses. +75 de vida e +5% de vida máxima. Conquista Sangue divino: chegue a 1000 de vida máxima a mais do que tinha no começo da partida.",
+      "Galeria: aba Músicas, com um toca-discos de madeira. Escolha a música, o disco é colocado, o braço desce e ela começa. Cada disco tem um desenho próprio, feito a partir do jogo.",
+      "Depois de derrotar o chefe, o portal carrega 25% mais rápido em todas as dificuldades.",
+      "Na Brisa agora só existe o Final 1. Os Finais 2, 3 e 4 aparecem da Tempestade para cima.",
+      "Sentinela: o K-9 ganha 50% mais vida e um jetpack. Arsenal K-9: a cápsula do K-9 cai ao seu lado em todo mundo e ele não tem mais tempo para acabar. O K-9 sem equipamento perdeu 35% da vida.",
+      "No loop, os pets entram na cápsula com você.",
+      "Estação de escotilhas: braços robóticos no teto, escotilhas quebradas em conserto e ferramentas.",
+      "Protetor da Paz: sai reto da cápsula, tem os dedos separados e, no Final 1, quase não se abaixa e segura a pedra na mão.",
+      "Base militar da Terra: chão em todo o mapa, câmera que não entra mais na parede, e o braço amarelo mais alto e com colisão.",
+      "O jogo fica mudo quando você troca de janela.",
+      "Não testado: jogo online, duas pessoas na mesma tela, e uma partida inteira jogada do começo ao fim.",
+      "Nos testes o jogo fechou sozinho uma vez ao entrar num planeta, sem causa encontrada. Se acontecer com você, avise.",
+      "Para jogar junto, todos precisam estar na 39."
+     ]
+    },
     {
      "versao": 38,
      "data": "01/01/2027",
@@ -405,89 +436,89 @@
    ],
    "completo": [
     {
-     "arquivo": "loja/atlas/38/atlas.zip.001",
-     "sha256": "82c25ba6f39557f393ae78a012d141909bf288cdf4441a79976b52565ce01991",
+     "arquivo": "loja/atlas/39/atlas.zip.001",
+     "sha256": "592a04f8165e54c13e507cc59984fc8022f5d75173ad94a0205812a373e8e764",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/38/atlas.zip.002",
-     "sha256": "a105c9114e0f768f290f73017aea058a0b04f7aba3708e7cec8041f05fc205b1",
+     "arquivo": "loja/atlas/39/atlas.zip.002",
+     "sha256": "493a8ba38ebec965dcc22e4f29c134048d75f9ccdfdadcd2cbfb90d152c5fcab",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/38/atlas.zip.003",
-     "sha256": "ffbcf65b38b15ef88364bb5a7b8c69319424a4844fd103e2d1e18283d30d3d08",
+     "arquivo": "loja/atlas/39/atlas.zip.003",
+     "sha256": "37146e353a2641c81ab810144efc2baf1428ca93b0095007c52319f3bad250f9",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/38/atlas.zip.004",
-     "sha256": "a20a666b68552e86f34c61edabb18830fdfc35d6efc08bbb0411fcf5f65d3e95",
+     "arquivo": "loja/atlas/39/atlas.zip.004",
+     "sha256": "ad71324328960830a954a7d486accfb0e609bbcb88393091ef599b8e8968dda3",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/38/atlas.zip.005",
-     "sha256": "36d5f720e82b5aa467ec511bb8332c8c97d8a9547117844452e679dc0cbcb6d8",
+     "arquivo": "loja/atlas/39/atlas.zip.005",
+     "sha256": "8b11d1552c541f7d97c48d0a2c8a02b8ba8c6ba6a7041c18fa6750397c323b5a",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/38/atlas.zip.006",
-     "sha256": "13192f6eb492e9a472a03fe60e461e332f3a64392b30d9eb7aa882873dab8e21",
+     "arquivo": "loja/atlas/39/atlas.zip.006",
+     "sha256": "4c3ca0fd7669c6d468a08b56704f451c0a2eb1ca145454c7e3fe1ecee381b7d1",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/38/atlas.zip.007",
-     "sha256": "298c60a205ab0448ebec051b6c477244e241d253950651cae5f45969f1d071a6",
+     "arquivo": "loja/atlas/39/atlas.zip.007",
+     "sha256": "15b700726ad8d30564b1e3a07415567deb00187508eab6b1e76b03d2bb55c297",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/38/atlas.zip.008",
-     "sha256": "678bee428c12da7d0707024c70580848e67a527bdec299ad2bbbe5f02009803f",
+     "arquivo": "loja/atlas/39/atlas.zip.008",
+     "sha256": "d5843ff1f2dc8927d01d654adbc9fb3f4cd289eb14c9da6ee22c09db48071f74",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/38/atlas.zip.009",
-     "sha256": "a71d95813487a3643031f6bd8f27e25cfc5f6717d3c89dcb9f8f98a2e39511ac",
+     "arquivo": "loja/atlas/39/atlas.zip.009",
+     "sha256": "3b9ff34a5e13109ab472a9fd90d046aaf787f845a19134cac89eaec999c57f02",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/38/atlas.zip.010",
-     "sha256": "f4b5a94e2855bb7c1c02e8cc27a85e2267b20939ce1da2fbf96097427085cf1c",
+     "arquivo": "loja/atlas/39/atlas.zip.010",
+     "sha256": "7430dae9d675a7d5a885fd4e8cf1461e4e2bb00b697a641f3e80bf821429e58a",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/38/atlas.zip.011",
-     "sha256": "b211a8b4a835065e18c40a72b70e0d53434aa8312301a929198d257c032cfde9",
+     "arquivo": "loja/atlas/39/atlas.zip.011",
+     "sha256": "90aeb15e84e5ecc80144b8fc58b48e19a987ae8858e99d1bf31ea979845a17b2",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/38/atlas.zip.012",
-     "sha256": "32f35746d888e3c68da65f1bfbb84ee79624851693ab902627d56d7fd660577c",
+     "arquivo": "loja/atlas/39/atlas.zip.012",
+     "sha256": "f1d0d6d0c572968f11034b5795ed707fd159f1275e28ee02aef1e3c113bc4fac",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/38/atlas.zip.013",
-     "sha256": "b3a0e58ebc1ed54c3c5bfd460e529818a37e448ebfbf9760537e4da9aa2ead1f",
+     "arquivo": "loja/atlas/39/atlas.zip.013",
+     "sha256": "c3d17bcec814e260997c075185d1eb80ca849b4a2f50a311cad03342bddf71b9",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/38/atlas.zip.014",
-     "sha256": "ad15b9d5af3668697ec1852f8c3ef7347e568f63e72ff59717ff8da203851a24",
-     "tamanho": 10413044
+     "arquivo": "loja/atlas/39/atlas.zip.014",
+     "sha256": "a5d57e27ac8797e94f59d249742685d5639f4815e45ee36407a7f39c2368e29f",
+     "tamanho": 16376527
     }
    ],
    "de": {
-    "36": [
-     {
-      "arquivo": "loja/atlas/38/de_36.zip",
-      "sha256": "57a480aca714376c8740be0b203327b785d71566da3430b1f567180722b48528",
-      "tamanho": 17298744
-     }
-    ],
     "37": [
      {
-      "arquivo": "loja/atlas/38/de_37.zip",
-      "sha256": "3e44abe355c67d8185c09959e88dfbce49a54b59f1929d23de6e549d43b411f6",
-      "tamanho": 125455
+      "arquivo": "loja/atlas/39/de_37.zip",
+      "sha256": "aeb3bbc809d58e5e1daa0519648c6c3d4323f2cded4c9e737a4315f32a8e4cac",
+      "tamanho": 7767763
+     }
+    ],
+    "38": [
+     {
+      "arquivo": "loja/atlas/39/de_38.zip",
+      "sha256": "7db869538e2e9a77584bafbc2bfb0f7cab2ff2eb0772a1d31798caddbad27213",
+      "tamanho": 7724274
      }
     ]
    }
