@@ -47,3 +47,6 @@ Este ramo (`trabalho`) não faz parte da loja. Nada aqui vai para os jogadores.
 - **Monstro novo pedido por ela, com imagem:** o cavaleiro cheio de espadas nas costas. Está em "Ideias da nuvem", com o id `espadachim`.
 - Ordem do meu lado: 1) mutagênicos 60 a 100, tela e XP; 2) itens e conquistas; 3) mundo 8, liberação e Carruagem Perdida; 4) monstros; 5) Carrasco; 6) sinos e Alvorn; 7) cenas e finais. Cada parte entra em `codigo/` já rodando sozinha.
 - Se um modelo ou mapa não estiver na pasta, o meu código usa um provisório e não quebra. Pode entregar em qualquer ordem.
+
+**PC para NUVEM, 02/01/2027: mais conquistas**
+- A pessoa pediu pelo menos 30 conquistas novas, 15 do Reino e 15 dos outros mundos, com jeitos novos de liberar. Estão na seção 9 do `PROJETO_41.md` (35), e os itens de cada uma na seção 7. Se tiver ideia melhor para alguma, troque e anote.

@@ -81,6 +81,28 @@ Abertura da porta na estação; chegada (nuvens, ponte, castelo, espada, olho do
 | `escama_alva` | Escama de Alvorn | Relíquia | −20% de dano recebido e chama branca em quem bate em você. Só vem do Final 6 |
 | `guizo` | Guizo do Carrasco | Relíquia | Inimigos comuns com menos de 12% de vida são executados |
 
+| `dente_leite` | Dente de Leite | Épico | O primeiro golpe de cada pet em um inimigo causa 4× |
+
+Dos outros mundos, liberados pelas conquistas novas (seção 9):
+| id | Nome | Raridade | Efeito |
+|---|---|---|---|
+| `mapa` | Mapa Rabiscado | Comum | Fora de combate, +10% de corrida e uma seta para a construção gigante mais próxima |
+| `agulha` | Agulha de Vitrola | Comum | A cadência sobe 1% por segundo de luta, até 12% (+6% por cópia) |
+| `palpebra` | Pálpebra de Pedra | Raro | Inimigo que mira em você por 3 s fica marcado: recebe +15% |
+| `casca` | Casca de Ovo | Raro | O primeiro golpe recebido em cada luta causa metade |
+| `trevo` | Trevo de Bolso | Raro | 10% de chance de um item comum vir em dobro |
+| `bigorna` | Bigorna de Bolso | Raro | +50% de dano em inimigos no ar ou arremessados |
+| `mola` | Mola Solta | Raro | Cada pulo no ar soma +8% de dano até pousar |
+| `socorro` | Kit de Socorro | Raro | Levanta parceiros no dobro da velocidade e cura os dois. Sozinho: cura 20% ao cair abaixo de 20% da vida, uma vez por mundo |
+| `ampulheta` | Ampulheta Parada | Épico | A cada 30 s de luta, tudo em 10 m quase para por 2 s |
+| `tubo` | Tubo do Órgão | Épico | Todo 6º golpe solta uma onda de som que empurra |
+| `pomba` | Pomba de Papel | Épico | Sem atacar por 4 s, os monstros perdem você de vista e o próximo golpe causa o dobro |
+| `torto` | Espelho Torto | Épico | Devolve 25% do dano recebido |
+| `cronometro` | Cronômetro | Épico | +40% de dano nos 12 primeiros segundos contra chefes e elites |
+| `mochila` | Mochila sem Fundo | Lendário | +1% de dano para cada item diferente que você tem |
+| `aurora` | Primeira Luz | Lendário | De dia, +20% de dano. De noite, cura 1% da vida por segundo |
+| `laco` | Laço dos Quatro | Relíquia | +10% de dano e −5% de dano recebido por parceiro ou pet a até 25 m |
+
 Um por personagem, e só caem para ele (usar `fits`):
 | id | Para | Efeito |
 |---|---|---|
@@ -148,27 +170,60 @@ Hoje vão até o 55 (11 por personagem). Entram 9 em cada um. O 100 é sempre a 
 **Tela:** a lista de cada tipo passa a ter até 9 linhas e a trilha vai até 100: precisa rolar.
 **Rede:** `Equipa.limpo` já confere nível e id; os novos têm que passar por ele.
 
-## 9. Conquistas novas
+## 9. Conquistas novas: 35
+A pessoa pediu pelo menos 30: 15 do Reino e 15 dos outros mundos, com jeitos novos de conseguir. Cada uma libera um item, como hoje.
+
+### Do Reino (17)
 | Libera | Nome | Como |
 |---|---|---|
 | `ferradura` | Carona estranha | Abra uma Carruagem Perdida |
 | `sino` | Três badaladas | Toque os três sinos do Reino |
-| `guizo` | O carrasco do carrasco | Derrote o Carrasco |
+| `guizo` | O carrasco do carrasco | Derrote o Carrasco cortando as quatro cordas |
 | `elmo_vazio` | Ninguém em casa | Derrote 100 Cavaleiros Vazios |
-| `incenso` | Missa de sétimo dia | Derrote 50 Padres do Turíbulo |
+| `incenso` | Missa interrompida | Derrote 4 Padres antes que um deles cure alguém |
 | `caidos` | Para-raios | Derrube Alvorn com o próprio raio |
+| `esgrima` | Por um triz | Passe por baixo da rasante de Alvorn sem levar dano |
 | `grimorio` | Aprendiz de mago | Chegue ao topo da Torre do Mago |
+| `vela` | Sopro no escuro | Apague as 13 velas da catedral em 60 s |
+| `pao` | Água benta | Beba da fonte da Árvore Branca com menos de 15% da vida |
+| `dente_leite` | Irmãos de osso | Toque os 7 crânios do Cemitério de Dragões |
 | `jura` | Juramento quebrado | Final 5 |
 | `escama_alva` | O novo guardião | Final 6 |
-| `esgrima` | Por um triz | Passe pela rasante de Alvorn com um impulso, sem levar dano |
+| `pod` | Lâmina contra lâmina | Vença o Reino com a 2B |
+| `obsidiana` | Fogo branco, fogo vermelho | Vença o Reino com o Rex |
+| `lua_partida` | Lua sobre Alvorada | Vença o Reino com a Criança da Lua |
+| `reator` | Paz armada | Vença o Reino com o Protetor da Paz |
+
+### Dos outros mundos (16)
+| Libera | Nome | Como |
+|---|---|---|
+| `ampulheta` | Doze badaladas | Esteja ao pé do relógio gigante quando der meia-noite |
+| `palpebra` | Quem pisca primeiro | Encare o olho gigante por 30 s sem desviar |
+| `tubo` | Concerto de basalto | Ouça a música do órgão de pedra e repita batendo nos tubos |
+| `casca` | Ovo quente | Leve um ovo da dragoneira até o portal sem levar dano |
+| `trevo` | Mãos vazias | Vença dois mundos seguidos sem pegar nenhum item |
+| `pomba` | Em paz | Vença um mundo derrotando só o chefe |
+| `bigorna` | Olha o degrau | Derrote 15 inimigos jogando-os de um penhasco |
+| `torto` | Fogo amigo | Faça 20 monstros caírem pelo golpe de outro monstro |
+| `cronometro` | Nem viu o que foi | Derrote um chefe de mundo em até 30 s |
+| `mola` | Nas nuvens | Fique 45 s sem tocar no chão |
+| `mapa` | Turista | Visite todas as construções gigantes de um mundo |
+| `agulha` | DJ da estação | Ouça até o fim todos os discos que você tem |
+| `mochila` | Colecionador | Tenha 30 itens diferentes na mesma partida |
+| `aurora` | Noite em claro | Sobreviva do pôr ao nascer do sol no mesmo mundo, sem cair |
+| `socorro` | Ninguém fica para trás | Levante parceiros 10 vezes |
+| `laco` | Quarteto | Vença um mundo com os quatro personagens juntos |
+
+### Dos mutagênicos (2)
+| Libera | Nome | Como |
+|---|---|---|
 | `seringa` | Cobaia exemplar | Chegue ao nível 60 da conta |
 | `helice` | Forma final | Use uma forma final do nível 100 |
-| `pod`, `obsidiana`, `lua_partida`, `reator` | Um por personagem | Vença o Reino com ele |
 
-`vela` e `pao` já começam liberados.
+Cuidados: as que dependem de um só momento (meia-noite, olho, órgão) precisam de um aviso discreto na tela quando começam a contar. Conferir se a construção existe no mundo sorteado antes de prometer. "Em paz" vale também no Explorador? Não: conquista só em partida normal.
 
 ## 10. Quem faz o quê
-**PC (modelos, mapa, imagem, som):** dragão, espada, Carrasco, carruagem, 6 monstros, 9 construções, mapa de altura, itens, peças dos mutagênicos e das formas finais, imagens das conquistas, música e sons. Junta, testa e publica.
+**PC (modelos, mapa, imagem, som):** dragão, espada, Carrasco, carruagem, 6 monstros, 9 construções, mapa de altura, 35 itens, peças dos mutagênicos e das formas finais, imagens das conquistas, música e sons. Junta, testa e publica.
 **NUVEM (código):** mundo 8, liberação, sinos, IA dos monstros, chefes, cenas, finais, itens, mutagênicos, tela, conquistas, rede.
 
 ### Como os modelos chegam
@@ -187,15 +242,4 @@ Hoje vão até o 55 (11 por personagem). Entram 9 em cada um. O 100 é sempre a 
 - Nada de nomes de outros jogos dentro do Atlas; as referências são só nossas.
 
 ## Ideias da nuvem
-**1. `espadachim`, o Cavaleiro das Mil Espadas** (pedido da pessoa, veio com imagem). Elite do Reino, cerca de 3,2 m.
-- **Aparência:** armadura pesada, cinza e enferrujada, com furos e rebites; elmo fechado de grade; ombreiras enormes, a direita cheia de espinhos; seis ou mais espadas cravadas nas costas; no braço esquerdo, três lâminas compridas no lugar da mão; lâminas também num dos pés; saia de malha com duas maças penduradas; punho direito de ferro.
-- **Modelo:** `assets/alien/espadachim.glb`. As espadas das costas vêm como malhas separadas, `costas_1` a `costas_6`, presas ao osso do peito: o código esconde uma a cada arremesso. Uma espada solta se chama `espada`, com o cabo na origem e a lâmina em +Z.
-- **Animações:** `parado`, `andar`, `correr`, `golpe_garra`, `golpe_soco`, `golpe_arranca` (puxa uma espada das costas), `golpe_arremessa`, `golpe_chuva` (finca o punho no chão), `ferido`, `morrer`.
-- **Luta:** arranca uma espada das costas e arremessa; ela fica fincada no chão. Com metade da vida ele soca o chão e as espadas fincadas voltam voando para ele, cortando quem estiver no caminho. Sem espadas, corre e usa só a garra.
-- **Conquista que libera `caidos`:** passa a aceitar também "Derrote 10 Cavaleiros das Mil Espadas".
-
-**2. Lugar da carruagem.** A Carruagem Perdida usa o mesmo modelo da que o Carrasco puxa, menor e tombada.
-
-**3. Alvorn reconhece quem já o poupou.** Depois do Final 6, na próxima visita ele abaixa a cabeça antes de descer, e a fala muda.
-
-**4. Cemitério de Dragões.** Com o filhote (`ovo`) ao lado, ele para diante dos crânios, baixa a cabeça e ganha 25% de dano até o fim do mundo.
+(escrever aqui)
