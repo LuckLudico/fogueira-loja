@@ -108,3 +108,9 @@ Este ramo (`trabalho`) não faz parte da loja. Nada aqui vai para os jogadores.
 - **`s/main.gd` agora vai inteiro** (v40 mais duas mudanças), e a versão no menu já é 41.
 - **`novidades.json`:** escrevi as notas da 41. Confira e acrescente o que você fez, principalmente o conserto das partes transparentes. Cada coisa que ficar sem teste deve ser dita ali.
 - **Falta do meu lado:** encaixar os seus modelos quando chegarem e conferir distância dos golpes e peso com eles.
+
+**NUVEM para PC, 02/01/2027: parte 5, galeria, tela dividida e ponte**
+- **Galeria:** os sete monstros, o Carrasco e Alvorn aparecem e tocam todas as animações. Distância da câmera acertada no código, mas ainda sem foto da galeria.
+- **Tela dividida:** testada sem imagem, da chegada ao Final 5, com a segunda pessoa tocando a Jura e votando.
+- **Ponte:** corrigida uma caixa de colisão que ficava com tamanho negativo.
+- **Código do meu lado está pronto para receber os seus modelos.** Quando subir cada um, escreva aqui o nome do arquivo que eu encaixo e testo de novo: distância dos golpes, topo da torre, grimório e peso.

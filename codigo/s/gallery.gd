@@ -22,7 +22,7 @@ const MOVES := {
 	apex = [["combo", "Direto, cruzado, gancho e ascendente", 0], ["gancho", "Esquiva e gancho", 0], ["voadora", "Joelhada voadora", 0], ["giro", "Costas da mão", 0], ["arranco", "Soco em disparada", 0], ["salto", "Soco do alto", 0], ["esquiva", "Desviar do tiro", 0], ["chute", "Chute frontal", 1], ["varrida", "Chute rodado", 1], ["martelo", "Martelo", 1], ["pisao", "Pisões", 1], ["rajada", "Rajada de socos", 1]],
 	verme = [["breath", "Sopro de fogo", 0], ["erupt", "Erupção", 0], ["spew", "Cuspir magma", 0], ["fissure", "Fissura", 1], ["ring", "Anel de fogo", 1]],
 }
-const FAR := {paz = 4.4, k9 = 21.0, carniceiro = 4.8, farejador = 6.6, beta = 5.4, apex = 13.0, goblin = 4.4, verme_neve = 36.0, rei = 28.0, hero = 3.9, lua = 5.0, rex = 7.0, rasgador = 4.6, cuspidor = 4.2, planador = 4.6, bruto = 10.5, colosso = 25.0, soberana = 23.0, yeti = 21.0, tubarao = 25.0, urso = 22.0, leviata = 24.0, ermitao = 9.0, tubarinho = 6.6, tamarutaca = 6.4, verme = 23.0, crocodilo = 7.4, hipopotamo = 10.2, javali = 5.0, escorpiao = 7.6, gaviao = 5.2, larva = 19.0, lobo = 4.8, carneiro = 6.4, medusa = 5.2, caranguejo = 8.8, louva = 6.2, arraia = 7.4, queimado = 4.6, vespa = 5.6, sorriso = 20.0, draco = 34.0}
+const FAR := {vazio = 4.8, padre = 5.6, gargula = 5.4, mimico = 4.2, ginete = 8.0, ogro = 10.0, espadachim = 7.4, carrasco = 46.0, alvorn = 50.0, paz = 4.4, k9 = 21.0, carniceiro = 4.8, farejador = 6.6, beta = 5.4, apex = 13.0, goblin = 4.4, verme_neve = 36.0, rei = 28.0, hero = 3.9, lua = 5.0, rex = 7.0, rasgador = 4.6, cuspidor = 4.2, planador = 4.6, bruto = 10.5, colosso = 25.0, soberana = 23.0, yeti = 21.0, tubarao = 25.0, urso = 22.0, leviata = 24.0, ermitao = 9.0, tubarinho = 6.6, tamarutaca = 6.4, verme = 23.0, crocodilo = 7.4, hipopotamo = 10.2, javali = 5.0, escorpiao = 7.6, gaviao = 5.2, larva = 19.0, lobo = 4.8, carneiro = 6.4, medusa = 5.2, caranguejo = 8.8, louva = 6.2, arraia = 7.4, queimado = 4.6, vespa = 5.6, sorriso = 20.0, draco = 34.0}
 # id, nome, arquivo, parte, planeta das cores
 const NATURE := [
 	["tree_a", "Copada do Sussurro", 0], ["tree_b", "Copada alta", 0], ["tree_c", "Pinheiro alienígena", 1], ["tree_e", "Árvore seca", 0],
@@ -132,7 +132,7 @@ func about() -> Array:
 			a.append(["run", "Andar"])
 		for q in MOVES[id]:
 			a.append([q[0], q[1] + ("  (fúria)" if q[2] else "")])
-		return [Boss.INFO[id].t, Boss.INFO[id].s, a + ([["rage", "Entrar em fúria"], ["dead", "Morrer"]] if id != "rei" else [["dead", "Morrer"]])]
+		return [Boss.INFO[id].t, Boss.INFO[id].s, a + ([["rage", "Entrar em fúria"], ["dead", "Morrer"]] if id not in ["rei", "alvorn", "carrasco"] else [] if id == "alvorn" else [["dead", "Morrer"]])]
 	if id.begins_with("vida_"):
 		return [Critters.NAMES[id.substr(5)], "Vive a vida dela no cenário e não ataca ninguém. Qualquer dano e ela some numa nuvenzinha.", {vida_ave = [["idle", "Pousado"], ["fly", "Voar"]], vida_sapo = [["idle", "Parado"], ["fly", "Pular"]]}.get(id, [["idle", "Andar"]]) + [["pop", "Sumir"]]]
 	if id.begins_with("item_"):
@@ -230,6 +230,8 @@ func build() -> void:
 			foe = Foe.born(id)
 			foe.setup(id, 1.0, doll)
 		doll.global_position = Vector3(0, 0, 9)
+		if foe is Gigas or foe is Jurado:
+			foe.demo = anim if anim else "idle"
 		add_child(foe)
 		reach = FAR.get(id, 4.4 * foe.size)
 		spin = false
@@ -244,6 +246,10 @@ func build() -> void:
 func begin() -> void:
 	if foe is Rei:
 		(foe as Rei).on_show(anim)
+		return
+	if foe is Gigas:
+		foe.demo = anim
+		(foe as Gigas).corpo.nome = ""
 		return
 	foe.demo = anim if not foe.boss else (anim if anim not in ["idle", "run", "rage", "dead"] else "")
 	if not foe.boss and foe.state in ["wind", "hit"]:
@@ -495,6 +501,10 @@ func aim() -> Vector3:
 		if foe is Larva:
 			return Vector3(0, 3.4, 0)
 		var p := foe.get_global_transform_interpolated().origin
+		if foe is Gigas:
+			return p + Vector3.UP * (11.5 if foe.kind == "carrasco" else 7.0)
+		if foe is Jurado:
+			return p + Vector3.UP * foe.k.tall * 0.5
 		if foe.kind == "soberana" or foe.flies():
 			return p
 		return p + Vector3.UP * {rei = 6.6, colosso = 6.0, yeti = 3.6, draco = 4.6, sorriso = 6.0, tubarao = 4.4, urso = 3.8}.get(foe.kind, 1.0 * foe.size)

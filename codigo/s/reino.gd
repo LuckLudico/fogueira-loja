@@ -262,8 +262,8 @@ func ponte() -> void:
 		caixa(Vector3(9.5, 1.8, 10.3), g, mat)
 		for x: float in [-4.6, 4.6]:
 			caixa(Vector3(0.7, 1.1, 10.3), g * Transform3D(Basis(), Vector3(x, 1.4, 0)), mat)
-		if i % 3 == 1:
-			var y := h(p.x, p.z) - 2
+		var y := h(p.x, p.z) - 2
+		if i % 3 == 1 and p.y - y > 1.5:
 			caixa(Vector3(6.0, p.y - y, 3.2), Transform3D(Basis(), Vector3(p.x, (p.y + y) / 2 - 0.8, p.z)), mat)
 
 
