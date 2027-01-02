@@ -1,0 +1,223 @@
+{
+ "alvorn": {
+  "escala": 1,
+  "altura": 14,
+  "comprimento": 52,
+  "olhos": {
+   "vira": 34,
+   "cabeca": 14,
+   "fecha": [
+    42,
+    19
+   ],
+   "pisca": [
+    3,
+    8
+   ],
+   "lento": 1.7,
+   "alcance": 420
+  },
+  "ossos": {
+   "boca": "mandibula",
+   "cabeca": "cabeca",
+   "peito": "peito"
+  },
+  "anim": {
+   "parado": {
+    "dur": 8.0,
+    "laco": true
+   },
+   "anda": {
+    "dur": 1.9,
+    "laco": true,
+    "vel": 4.28,
+    "passos": [
+     0.0,
+     1.42,
+     0.95,
+     0.47
+    ]
+   },
+   "ruge": {
+    "dur": 4.0,
+    "laco": false,
+    "ruge": [
+     1.0,
+     3.0
+    ]
+   },
+   "mordida": {
+    "dur": 1.7,
+    "laco": false,
+    "golpe": [
+     0.66,
+     0.84
+    ],
+    "osso": "mandibula",
+    "raio": 2.4
+   },
+   "pata_e": {
+    "dur": 1.7,
+    "laco": false,
+    "golpe": [
+     0.72,
+     0.92
+    ],
+    "osso": "mao.E",
+    "raio": 3.6,
+    "chao": 0.8
+   },
+   "rabada": {
+    "dur": 2.3,
+    "laco": false,
+    "golpe": [
+     0.95,
+     1.45
+    ],
+    "osso": "cauda9",
+    "raio": 2.2,
+    "altura": 1.6
+   },
+   "sopro": {
+    "dur": 5.0,
+    "laco": false,
+    "golpe": [
+     1.5,
+     4.0
+    ],
+    "osso": "mandibula",
+    "raio": 3.2,
+    "sopro": true
+   },
+   "giro": {
+    "dur": 4.2,
+    "laco": false,
+    "golpe": [
+     1.2,
+     3.4
+    ],
+    "osso": "mandibula",
+    "raio": 3.2,
+    "sopro": true,
+    "gira": [
+     1.2,
+     3.4,
+     360
+    ]
+   },
+   "empurra": {
+    "dur": 2.4,
+    "laco": false,
+    "golpe": [
+     0.98,
+     1.25
+    ],
+    "osso": "peito",
+    "raio": 16.0,
+    "vento": true
+   },
+   "ferido": {
+    "dur": 1.1,
+    "laco": false
+   },
+   "voa": {
+    "dur": 1.5,
+    "laco": true,
+    "bate": [
+     0.35
+    ]
+   },
+   "plana": {
+    "dur": 4.0,
+    "laco": true
+   },
+   "rasante": {
+    "dur": 2.0,
+    "laco": true,
+    "golpe": [
+     0,
+     2
+    ],
+    "osso": "mandibula",
+    "raio": 3.5,
+    "sopro": true
+   },
+   "decola": {
+    "dur": 2.6,
+    "laco": false,
+    "fim": [
+     0,
+     14.0,
+     0
+    ],
+    "bate": [
+     1.0,
+     2.2
+    ]
+   },
+   "pousa": {
+    "dur": 2.8,
+    "laco": false,
+    "inicio": [
+     0,
+     14.0,
+     0
+    ],
+    "chao": 1.42,
+    "golpe": [
+     1.38,
+     1.6
+    ],
+    "osso": "peito",
+    "raio": 13.0
+   },
+   "cai": {
+    "dur": 1.2,
+    "laco": true
+   },
+   "caido": {
+    "dur": 3.0,
+    "laco": true
+   },
+   "levanta": {
+    "dur": 2.8,
+    "laco": false
+   },
+   "rende": {
+    "dur": 7.0,
+    "laco": false,
+    "repete_de": 3.0
+   },
+   "morre": {
+    "dur": 4.5,
+    "laco": false,
+    "chao": 2.9
+   },
+   "enrolado": {
+    "dur": 6.0,
+    "laco": true,
+    "raio_cabo": 2.6
+   },
+   "desce": {
+    "dur": 3.6,
+    "laco": false,
+    "fim": [
+     0,
+     20,
+     18
+    ]
+   },
+   "pata_d": {
+    "dur": 1.7,
+    "laco": false,
+    "golpe": [
+     0.72,
+     0.92
+    ],
+    "osso": "mao.D",
+    "raio": 3.6,
+    "chao": 0.8
+   }
+  }
+ }
+}

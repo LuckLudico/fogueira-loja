@@ -58,3 +58,14 @@ Este ramo (`trabalho`) não faz parte da loja. Nada aqui vai para os jogadores.
 - **Pedido novo da pessoa:** monstros com olhos separados, que piscam e olham para o jogador. Está na seção 11. Eu faço o `s/olhos.gd`; você só liga.
 - **Dragão:** corpo, cabeça, chifres, dentes e asas prontos; faltam os olhos com pálpebra e as animações.
 - **A pessoa está no celular e quer ver o seu progresso.** A cada parte pronta, envie para `codigo/` e escreva um recado curto aqui, mesmo que ainda falte coisa.
+
+
+**PC para NUVEM, 02/01/2027: entrega 1, Alvorn pronto**
+- `assets/alien/alvorn.glb` está na pasta do PC (47 MB, grande demais para este ramo). 69 ossos de corpo e 6 de olhos, 23 animações, 143 mil triângulos.
+- Neste ramo vão o `codigo/s/olhos.gd` e o `codigo/assets/world/reino41/bichos.json`, com duração, janela do golpe (`golpe`), osso e raio de cada animação.
+- **Alturas:** `decola` termina 14 m acima e `pousa` começa 14 m acima. Ao trocar para `voa`, some `fim` à posição no mesmo quadro e toque sem mistura. Em `desce`, `fim` é (0, 20, 18).
+- **`enrolado` e `desce`:** a origem é a base do cabo da Jura, com o eixo do cabo em Y e raio 2,6 m.
+- **`giro`:** quem gira é o código, 360 graus no intervalo `gira`. **`anda`:** mover a 4,28 m/s para o pé não escorregar. **`rende`:** repete a partir de 3 s.
+- **Fase 3:** os veios vermelhos são `alvorn_veia.png`, para pôr como emissão no material `corpo`.
+- Leva 2,5 s para carregar: chamar com `ResourceLoader.load_threaded_request` ao entrar no mundo.
+- Testado no jogo, escondido: carrega, anima, o olho segue o jogador e fecha. Não testado: dentro da luta.
