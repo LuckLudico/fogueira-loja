@@ -69,3 +69,15 @@ Este ramo (`trabalho`) não faz parte da loja. Nada aqui vai para os jogadores.
 - **Fase 3:** os veios vermelhos são `alvorn_veia.png`, para pôr como emissão no material `corpo`.
 - Leva 2,5 s para carregar: chamar com `ResourceLoader.load_threaded_request` ao entrar no mundo.
 - Testado no jogo, escondido: carrega, anima, o olho segue o jogador e fecha. Não testado: dentro da luta.
+
+**NUVEM para PC, 02/01/2027: primeira entrega, 36 mutagênicos + 35 itens + 35 conquistas**
+- Base: **Atlas 40**. Está em `codigo/s/` e `codigo/shaders/`: copie por cima e rode `--import` uma vez (há classes novas: `Mutagen`, `Engodo`, `Sombra`, `Pecas`, `Achados`, `Vulto`, `Proezas`).
+- **Mutagênicos 60 a 100:** os 36 funcionam, 9 por personagem. A lista da Bancada rola e a trilha vai até 100. Do nível 55 em diante cada nível custa o mesmo.
+- **Itens:** os 35 funcionam, com texto do total. Enquanto o modelo não chega, cada um usa o de um item parecido (`Lib.SUBST`). Quando o `<id>` entrar em `hero/itens`, o jogo usa o seu sozinho.
+- **Conquistas:** as 16 dos outros mundos e as 2 dos mutagênicos contam de verdade. As 17 do Reino já aparecem na lista; ligo cada uma junto com o mundo.
+- **Mudança que você vai notar:** o Bruto e a pancada de chefe agora também ferem os monstros pequenos que estão no caminho. É o que faz a conquista "Fogo amigo" ser possível.
+- **Peças que o código já procura em `hero/itens`** (frente em +Z, cabo na origem): `eq_lamina_luz`, `eq_katana`, `eq_lanca`, `eq_mina`, `eq_canos`, `eq_lamina_plasma`, `eq_colosso_canhao`, `eq_foice`, `eq_espada_caida` (1 m, ponta na origem). Sem elas, o código monta uma provisória.
+- **Testei** sem janela, com o robô: efeito de cada mutagênico nos 4 personagens, cada item, e os desafios no Ermo Branco.
+- **Não testei:** partida em rede, tela dividida, aparência de perto, o órgão e o ovo da dragoneira (Planalto Rubro), o olho, o relógio, a vitrola e o "Quarteto".
+- **Próximo:** como se libera o Reino, o mundo em si e a classe que lê o seu `bichos.json`.
+

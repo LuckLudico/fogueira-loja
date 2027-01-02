@@ -475,6 +475,7 @@ func body(v: PackedFloat32Array) -> void:
 	p.cmd.fire = b & 1 > 0
 	p.cmd.lance = b & 2 > 0
 	p.cmd.hop = b & 4 > 0
+	p.cmd.up = b & 8 > 0
 	if p.alive and v[11] > 0:
 		p.hp = v[11]
 	p.max_hp = maxf(v[12], 1)
@@ -482,7 +483,7 @@ func body(v: PackedFloat32Array) -> void:
 
 
 # ------------------------------------------------------------------ Criaturas
-const SKIP := ["hitters", "mech", "last_by", "ghost", "net_id", "net_p", "net_v", "net_t", "net_yaw", "net_off", "net_seen", "queued", "demo", "turn", "beat_", "idle_d", "lit", "shades", "alone", "flash", "seen", "hp", "dead", "boss", "raged", "bare", "big", "gore_t", "bleed", "burn", "bleed_t", "burn_t", "roxo", "roxo_t", "cold", "held_hurt", "kind", "title", "sub", "blood_t", "ground_y", "hunt_t"]
+const SKIP := ["hitters", "mech", "last_by", "ghost", "net_id", "net_p", "net_v", "net_t", "net_yaw", "net_off", "net_seen", "queued", "demo", "turn", "beat_", "idle_d", "lit", "shades", "alone", "flash", "seen", "hp", "dead", "boss", "raged", "bare", "big", "gore_t", "bleed", "burn", "bleed_t", "burn_t", "roxo", "roxo_t", "negro", "negro_t", "lag", "lag_k", "cold", "held_hurt", "kind", "title", "sub", "blood_t", "ground_y", "hunt_t"]
 const EASY := [TYPE_BOOL, TYPE_INT, TYPE_FLOAT, TYPE_STRING, TYPE_VECTOR2, TYPE_VECTOR3]
 const KEY := {verme = "head_p", larva = "tip", verme_neve = "tip"}
 var ids := {}                  # numero -> criatura
@@ -698,7 +699,7 @@ func _physics_process(d: float) -> void:
 	beat += 1
 	var p: Player = g.player
 	if beat % 2 == 0 and is_instance_valid(p) and p.is_inside_tree() and all_in == trip or beat % 2 == 0 and host and is_instance_valid(p) and p.is_inside_tree():
-		var b := int(p.cmd.fire) | int(p.cmd.lance) << 1 | int(p.cmd.hop) << 2
+		var b := int(p.cmd.fire) | int(p.cmd.lance) << 1 | int(p.cmd.hop) << 2 | int(p.cmd.get("up", false)) << 3
 		var x := p.global_position
 		body.rpc(PackedFloat32Array([x.x, x.y, x.z, p.velocity.x, p.velocity.y, p.velocity.z, p.yaw, p.pitch, p.cmd.move.x, p.cmd.move.y, b, p.hp, p.max_hp, p.power]))
 	if host:
