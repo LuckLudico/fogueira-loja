@@ -3,8 +3,17 @@
   "4c9b815885ab46f3850d7959ba42820bac1059d9b0b35f0741295565d00f0c37"
  ],
  "fogueira": {
-  "notas": "Chame os amigos e veja trailers",
+  "notas": "Conquistas do Reino do Juramento",
   "novidades": [
+   {
+    "versao": "3.0",
+    "data": "02/01/2027",
+    "titulo": "Conquistas do Reino do Juramento",
+    "itens": [
+     "Imagens das 35 conquistas novas do Atlas 41.",
+     "Não testado: as conquistas novas aparecendo na Fogueira de outra pessoa."
+    ]
+   },
    {
     "versao": "2.9",
     "data": "02/01/2027",
@@ -130,124 +139,282 @@
   ],
   "partes": [
    {
-    "arquivo": "app/2.9/fogueira.zip.001",
-    "sha256": "fb20e2281ee368901bc230145874b4eda352385379171a82a86458d2f65be6ee",
+    "arquivo": "app/3.0/fogueira.zip.001",
+    "sha256": "ba02185eac1f8d9ec58efe0fedf28fad20b233a612d8a17e2c0ff8bad4e7e48a",
     "tamanho": 41943040
    },
    {
-    "arquivo": "app/2.9/fogueira.zip.002",
-    "sha256": "690bea2d0819521230b810cbe32494d818c01d97cfde04e6100feb8b57ccfa69",
-    "tamanho": 1819605
+    "arquivo": "app/3.0/fogueira.zip.002",
+    "sha256": "f07ab2c85b2146cb36fffb645b5d2b59442d3f9d31b875ccb4b142168dc785e4",
+    "tamanho": 2145480
    }
   ],
-  "versao": "2.9"
+  "versao": "3.0"
  },
  "loja": {
   "atlas": {
    "completo": [
     {
-     "arquivo": "loja/atlas/40/atlas.zip.001",
-     "sha256": "592a04f8165e54c13e507cc59984fc8022f5d75173ad94a0205812a373e8e764",
+     "arquivo": "loja/atlas/41/atlas.zip.001",
+     "sha256": "16f626970e41dcb8c25c7772443679138284385b3f8ad7177462323f18a8cb7e",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/40/atlas.zip.002",
-     "sha256": "493a8ba38ebec965dcc22e4f29c134048d75f9ccdfdadcd2cbfb90d152c5fcab",
+     "arquivo": "loja/atlas/41/atlas.zip.002",
+     "sha256": "7d0c56247aaf1fb56db6555a950072aa4a81891dc54fb5127202b644b2fd6f8c",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/40/atlas.zip.003",
-     "sha256": "37146e353a2641c81ab810144efc2baf1428ca93b0095007c52319f3bad250f9",
+     "arquivo": "loja/atlas/41/atlas.zip.003",
+     "sha256": "81df18a3e672bd80d0dcc9cf3b1e8a5e690198e2b0319c3261fa39365d6f5de5",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/40/atlas.zip.004",
-     "sha256": "ad71324328960830a954a7d486accfb0e609bbcb88393091ef599b8e8968dda3",
+     "arquivo": "loja/atlas/41/atlas.zip.004",
+     "sha256": "f7af55e868910c01d48c1d4ab890ebee66b413bbac2c2c3e7cf6d4f386340a9d",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/40/atlas.zip.005",
-     "sha256": "eb0431afe88fc6c1f9621a21826880cac294cf8dfc4b69ff47e2c0faf63571c6",
+     "arquivo": "loja/atlas/41/atlas.zip.005",
+     "sha256": "ba620c4fb31e431087aee6a379db3c9aa437671a4263a33d6edb563cd70ec4b5",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/40/atlas.zip.006",
-     "sha256": "7b2f006e13bd6cbcdaa07c76263f514c35874c8c24a82ab24a6893b5d5335d00",
+     "arquivo": "loja/atlas/41/atlas.zip.006",
+     "sha256": "e61fee5d66dffcf00b1ce050d905d8e7c275478f75ef00527c771d54c1abdd14",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/40/atlas.zip.007",
-     "sha256": "cd1604728cf850b883f993ab967c3b5b3fd57d1d53a690f234af0c51540d75fd",
+     "arquivo": "loja/atlas/41/atlas.zip.007",
+     "sha256": "3ef71570525bb99a474f577ae59495e4cb56fd5345e83f99cdd38dff745845ab",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/40/atlas.zip.008",
-     "sha256": "4e3a3619fec82697e7e973dbd6266a986a33b2de45e77a8707179c50529e1ceb",
+     "arquivo": "loja/atlas/41/atlas.zip.008",
+     "sha256": "5a7b96d77ca2a50d0af9080032f6a596fc164098b291863e61d07b30be8dd838",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/40/atlas.zip.009",
-     "sha256": "b1324988d134a72f35e11b05a3be765cc55083e84c62663752fa7cc9f2dcc0a7",
+     "arquivo": "loja/atlas/41/atlas.zip.009",
+     "sha256": "befca1f033d841fd0ac2784640356c5fb7886823fb96c66cea2a3d15c982c477",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/40/atlas.zip.010",
-     "sha256": "99e2da0e17146a6ee0dd09e3f1061fc6b49b789cfddf41f42c3ecb2dd9d8b3d3",
+     "arquivo": "loja/atlas/41/atlas.zip.010",
+     "sha256": "8b3891e204eaba3447318e5e41a6f01a59a033f57827778767fba399ec7dcf35",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/40/atlas.zip.011",
-     "sha256": "d04e2bf6a4da5c4a960f7ca4de81075d5c27c65d18524c535592d6c0b127ae67",
+     "arquivo": "loja/atlas/41/atlas.zip.011",
+     "sha256": "e2fb6b7eebfcb80d71303ae29fbfafb7288803d5318fff71f711ab9222e7213f",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/40/atlas.zip.012",
-     "sha256": "9a11cb707ce1c5f5f842fa4edb07eebe4a0730910ee34d08737152366e75fbdd",
+     "arquivo": "loja/atlas/41/atlas.zip.012",
+     "sha256": "4b10fca155a829b72b85e0412bae924873c8da85124eee07e9379948d2cddc51",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/40/atlas.zip.013",
-     "sha256": "08d20d34801edfa8882fca86648db11a2abd8fc9e034d53bfaee1dca8725fe74",
+     "arquivo": "loja/atlas/41/atlas.zip.013",
+     "sha256": "f6d526ed7503b795842035074bed713b11fa3d235e99ad029e6322ff403b7749",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/40/atlas.zip.014",
-     "sha256": "5b3189c0bee7efcc9c76c4243c49545ca2308ab3444400b1db12e8e581c5aff8",
+     "arquivo": "loja/atlas/41/atlas.zip.014",
+     "sha256": "07db56dec4e151d55a8a598edd92c23628013c5d2da5723876af3fd3d60f295c",
      "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/40/atlas.zip.015",
-     "sha256": "0d6771db3973677cca17f256fb8f04e8f330697fd20092e161e7b842833c2dda",
-     "tamanho": 23339896
+     "arquivo": "loja/atlas/41/atlas.zip.015",
+     "sha256": "b60a5c79ad4728db4614d56ac875810d7cc2676fe07853ddbecaa072f177fd10",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/41/atlas.zip.016",
+     "sha256": "09b79fd962f135c619dabd05d65ee19fee949a670030ebef21434579359efd93",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/41/atlas.zip.017",
+     "sha256": "fe5ad5d99aedda1aa44560ae868b391734d93427f8f16cb79fcb47df68ae49c5",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/41/atlas.zip.018",
+     "sha256": "971edae6e9e2825b1f2542de429f641dee4b3459a3d4e5e2cb25911148d5c5a5",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/41/atlas.zip.019",
+     "sha256": "e3dfa05d3ae15f052684d409bc59cd2b75fc359813b6ed62714efc59b1d2214d",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/41/atlas.zip.020",
+     "sha256": "15c49f9af4f62ea2d4767d4c1c58a7042e81035b43e5441b62e8f6baff0c41ab",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/41/atlas.zip.021",
+     "sha256": "5493db249725991e5d65734f27dfcd33aae7fcbfaa97caa0a213168d1c503863",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/41/atlas.zip.022",
+     "sha256": "9617da5e6e63edbcb68a4d76b5a00e1c537868df7f8af856a6f46d8f42114f3f",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/41/atlas.zip.023",
+     "sha256": "7162956a794a79e6f8cabd7e98c568a3499207791ede7c1a4d68ff958965cc96",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/41/atlas.zip.024",
+     "sha256": "5012be308c72cf8eb3440ee59ca84235f60da68b658eaec7b982cf16f5b07a5d",
+     "tamanho": 22078473
     }
    ],
    "de": {
-    "38": [
-     {
-      "arquivo": "loja/atlas/40/de_38.zip.001",
-      "sha256": "84e880987a154c6cb3a07e9a76e6bf3842dd9db916151dff2f41039367ff40c2",
-      "tamanho": 41943040
-     },
-     {
-      "arquivo": "loja/atlas/40/de_38.zip.002",
-      "sha256": "dfac1cf5a77b7ec8f384e5dff058a384afd963f20c96215e6477885877008a3d",
-      "tamanho": 14870016
-     }
-    ],
     "39": [
      {
-      "arquivo": "loja/atlas/40/de_39.zip.001",
-      "sha256": "1e4a4ca467738768e1420d3877ad2ccfd8b143705562d5af4699a38c7f843c8b",
+      "arquivo": "loja/atlas/41/de_39.zip.001",
+      "sha256": "4077d7478d4b960a29d0584f3f5ca9414ce914d84382afe81b025e02054b0abe",
       "tamanho": 41943040
      },
      {
-      "arquivo": "loja/atlas/40/de_39.zip.002",
-      "sha256": "83cff8134ec675ac948b46dff3bf9232151aefcce75f3b9d18d61d3a81f8b71c",
-      "tamanho": 7337120
+      "arquivo": "loja/atlas/41/de_39.zip.002",
+      "sha256": "90e5947bcacad7c11c72afc9046f9d089af256555184be32d955e00c6215bec3",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_39.zip.003",
+      "sha256": "5f77cee006f11bd8581a8fab181de3ea82df156f831a14bd0026454df5155198",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_39.zip.004",
+      "sha256": "d9ff8367418de8bbb19d6561e27394c5ba7beb20ccfc0925ef7d6b4739cade8f",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_39.zip.005",
+      "sha256": "1d0cddaa68c46166932834147c147f17f94cc74af0ae4fce1f5aecf057c4fe03",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_39.zip.006",
+      "sha256": "41f1d925a1e181d64441d24968e80d90fee3650da9dd6df2777e51728bc753f0",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_39.zip.007",
+      "sha256": "d7572ffde5bb4d78ef5f7fbf7fb2ff17b327cd90d012b50ae4111f320b54f0d1",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_39.zip.008",
+      "sha256": "7b3089bae9abf22444f47eba2fcf9ba54fe0a6ff450f79c2a641334a5ffdcf3d",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_39.zip.009",
+      "sha256": "125b21eb87253f35630e8654f5a972c09d1c663b3a80ad8efb64e7548ee02209",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_39.zip.010",
+      "sha256": "bbe80c69170c981321736cc10d9815ffd4d102552da35b46cd20dd8bfd918850",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_39.zip.011",
+      "sha256": "b6c58e6d60f8f61a482d29959a27b80b1ff3e1407709b5e250f107085bb2479c",
+      "tamanho": 17603754
+     }
+    ],
+    "40": [
+     {
+      "arquivo": "loja/atlas/41/de_40.zip.001",
+      "sha256": "4077d7478d4b960a29d0584f3f5ca9414ce914d84382afe81b025e02054b0abe",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_40.zip.002",
+      "sha256": "90e5947bcacad7c11c72afc9046f9d089af256555184be32d955e00c6215bec3",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_40.zip.003",
+      "sha256": "5f77cee006f11bd8581a8fab181de3ea82df156f831a14bd0026454df5155198",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_40.zip.004",
+      "sha256": "d9ff8367418de8bbb19d6561e27394c5ba7beb20ccfc0925ef7d6b4739cade8f",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_40.zip.005",
+      "sha256": "1d0cddaa68c46166932834147c147f17f94cc74af0ae4fce1f5aecf057c4fe03",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_40.zip.006",
+      "sha256": "41f1d925a1e181d64441d24968e80d90fee3650da9dd6df2777e51728bc753f0",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_40.zip.007",
+      "sha256": "7a30cd8b5e586be6be78d8d4ac53ef3c27744eb2963ea8993cbc55de9ff5c5fe",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_40.zip.008",
+      "sha256": "180dca97fb4157b607a97b11130961c54517013b40ff74fa3fa49f879414d246",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_40.zip.009",
+      "sha256": "6517f927a71a0e29c8fc6152498d62bfcdb1b6d8cddb59f7480931516b55db29",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/41/de_40.zip.010",
+      "sha256": "8e7988f7ac531a1d78a2fb6513c84a0f92b080b6a18add7e28a332242efcaf88",
+      "tamanho": 10587231
      }
     ]
    },
    "notas": [
+    {
+     "versao": 41,
+     "data": "02/01/2027",
+     "titulo": "Reino do Juramento",
+     "itens": [
+      "Mundo novo: Reino do Juramento. Castelo, catedral, vila, ponte, torre do mago, cemitério de dragões e a Jura, uma espada maior que uma montanha, presa por correntes.",
+      "Como abrir: depois de ver qualquer final, procure a Carruagem Perdida nos outros mundos. Ela vem com névoa vermelha, um sino ao longe e escolta. Junte três Lascas da Jura e volte à estação. Não aparece na Brisa.",
+      "Objetivo diferente: toque três sinos. Cada um arrebenta uma corrente da espada. O terceiro está com o Carrasco de Alvorada, um gigante de 24 metros que puxa duas carruagens. Corte as quatro cordas para derrubá-lo.",
+      "Chefe final novo: Alvorn, o dragão branco que guarda a Jura. Ele desce para lutar num monte coberto de flores vermelhas, que se dobram e voam com as asas, os tiros e os golpes. São três fases: no chão, no ar e com a espada falando por ele. Devolva o raio para derrubá-lo.",
+      "Dois finais novos: Final 5 e Final 6. Quem decide é você. Em grupo, há cinco segundos para alguém cancelar.",
+      "Sete monstros novos: Cavaleiro Vazio, Padre do Turíbulo, Gárgula, Baú Mímico, Ginete sem Cabeça, Ogro do Pedágio e o Cavaleiro das Mil Espadas, que arranca lâminas das próprias costas. Todos têm olhos de verdade, que piscam e seguem você.",
+      "Mutagênicos até o nível 100: 36 novos, 9 para cada personagem, com armas novas e uma forma final no nível 100.",
+      "35 itens novos, todos com modelo próprio, e 20 deles aparecem no corpo de quem usa.",
+      "35 conquistas novas com imagem, 17 delas no Reino. Cada uma libera um item.",
+      "Cenas novas: chegada ao Reino, sinos, encontro com o Carrasco, descida de Alvorn, viradas da luta e a abertura da rota na estação. Todas podem ser puladas.",
+      "Cinco músicas novas, com um tema só para o Reino, o Carrasco e as três fases de Alvorn, e 19 grupos de sons novos. Os discos estão na Galeria, com capa ilustrada.",
+      "Galeria com todos os modelos novos e trocados em 3D, sem imagem velha ou vazia.",
+      "Com o filhote de dragão ao lado, vale visitar o cemitério.",
+      "O Bruto e a pancada dos chefes agora também machucam os monstros pequenos que estiverem no caminho.",
+      "Construções da 40: corrigidas as partes que ficavam transparentes vistas de certos lados.",
+      "Jogar junto: a sala agora só aceita quem está na mesma versão e avisa quem não está. Antes, versões diferentes entravam na mesma sala.",
+      "Planeta novo no teleporte e no LOG: Jura-210.",
+      "Testado com robô: os três sinos, o Carrasco, a luta inteira com Alvorn e os dois finais.",
+      "Não testado: o Reino jogado por uma pessoa do começo ao fim, a dificuldade dos chefes e dos monstros novos, as músicas e os sons ouvidos numa caixa de som, cada mutagênico novo numa partida de verdade, a tela dividida com imagem e uma partida online com amigos.",
+      "No monte das flores o jogo pesa mais. Se ficar lento, baixe \"Plantas e detalhes\" nas opções.",
+      "Para jogar junto, todos precisam estar na 41."
+     ]
+    },
     {
      "versao": 40,
      "data": "02/01/2027",
@@ -578,8 +745,8 @@
      "versao": 21.0
     }
    ],
-   "resumo": "Mundos refeitos",
-   "versao": 40,
+   "resumo": "Reino do Juramento",
+   "versao": 41,
    "texto": "Um roguelite de ação em 3D. Desça da estação da Atlas em mundos desconhecidos, enfrente criaturas e chefes gigantes, junte itens que mudam cada partida e descubra o que restou das civilizações que vieram antes.\n\nQuatro personagens com jeitos bem diferentes de lutar: a 2B e o canhão, o Rex em chamas, a Criança da Lua com a espada e o Protetor da Paz com o mecha K-9. Jogue só, com tela dividida ou chame um amigo pela Fogueira.",
    "fotos": [
     "loja/atlas/40/foto_00.webp",
