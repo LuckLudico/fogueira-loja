@@ -135,7 +135,7 @@ func abre() -> void:
 		create_tween().tween_property(porta, "rotation:y", porta.rotation.y + 1.9, 1.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	lamp.light_energy = 0.5
 	Sfx.at("crack", global_position, 4, 0.8)
-	Sfx.at("temple", global_position, 2, 1.3)
+	Sfx.at("r41_sino", global_position, 0, 2.1)
 	Vfx.burst("madeira", global_position + Vector3.UP * 2, 1.6, 14, 7)
 	Fx.flash(global_position + Vector3.UP * 2.4, Jurado.NEVOA, 5, 0.4)
 	Conta.lascas = mini(Conta.lascas + 1, 3)
@@ -152,11 +152,11 @@ func _process(d: float) -> void:
 	badalo -= d
 	if badalo <= 0:
 		badalo = randf_range(11, 15)
-		Sfx.far("temple", global_position, 2, 0.7)
+		Sfx.far("r41_sino", global_position, 4, 1.5)
 	if fmod(clock, 0.3) < d:
 		var a := randf() * TAU
 		var r := randf_range(2, 20)
-		Vfx.puff(World.me.on(global_position.x + cos(a) * r, global_position.z + sin(a) * r) + Vector3.UP * 0.25, Vector3(cos(a), 0.1, sin(a)) * 0.4, 1.0, 3.4, 3.5, Color(0.45, 0.05, 0.04), false, 0.4, 0.05)
+		Vfx.nevoa(World.me.on(global_position.x + cos(a) * r, global_position.z + sin(a) * r) + Vector3.UP * 0.25, Vector3(cos(a), 0.1, sin(a)) * 0.4, 1.0, 3.4, 3.5, Color(0.45, 0.05, 0.04, 0.9), 0.4, 0.05)
 	if chamou or game.phase not in ["hunt", "boss"]:
 		return
 	for p: Player in game.up():

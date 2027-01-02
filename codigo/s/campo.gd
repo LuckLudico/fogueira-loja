@@ -289,6 +289,8 @@ func onda(p: Vector3, raio: float, forca: float, arranca_ := 0.0) -> void:
 	poe(Vector2(p.x, p.z), Vector2(p.x, p.z), raio, forca)
 	if arranca_ > 0:
 		pinta(p, arranca_, 0)
+	if forca > 1.2:
+		Sfx.at("r41_petalas", p, -6)
 	if forca > 0.5:
 		est[n_est % 24] = Vector4(p.x, p.y, p.z, clampf(raio * 0.42, 0.5, 26.0))
 		n_est += 1

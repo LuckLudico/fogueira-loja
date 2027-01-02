@@ -2572,10 +2572,34 @@ func looks(id: String, far := "") -> Array:
 	if not bark:
 		bark = dusted()
 	var skin: ShaderMaterial = {tree_d = Lib.toon(1.5, 0.15), tree_h = Lib.toon(1.2, 0.9), tree_p = Lib.toon(2.6, 0.1), tree_q = Lib.toon(2.6, 0.1), tree_r = Lib.toon(3.4, 0.1)}.get(id, bark)
-	var l := [[d["wood" + far], skin]]
+	var l := [[frio(d["wood" + far]) if "copa" in biome else d["wood" + far], skin]]
 	if "leaf" in d:
 		l.append([d["leaf" + far], Lib.toon(1.5, 0.3) if id == "tree_d" else crown(id)])
 	return l
+
+
+var frios := {}
+
+
+func frio(m: Mesh) -> Mesh:
+	## Tronco do Reino: o musgo verde-vivo vira liquen cinza, como as copas.
+	if m in frios:
+		return frios[m]
+	var r := ArrayMesh.new()
+	for s in m.get_surface_count():
+		var a: Array = m.surface_get_arrays(s)
+		if a[Mesh.ARRAY_COLOR] != null:
+			var c: PackedColorArray = a[Mesh.ARRAY_COLOR]
+			for i in c.size():
+				var q: Color = c[i]
+				var verde := clampf((q.g - maxf(q.r, q.b * 1.1)) * 9.0, 0.0, 1.0)
+				if verde > 0.0:
+					var v := q.get_luminance()
+					c[i] = q.lerp(Color(v * 0.98, v * 1.02, v * 0.94, q.a), verde * 0.9)
+			a[Mesh.ARRAY_COLOR] = c
+		r.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	frios[m] = r
+	return r
 
 
 ## Cores proprias de cada copa (as outras usam as do planeta).

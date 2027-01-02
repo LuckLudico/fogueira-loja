@@ -94,8 +94,8 @@ func toca() -> void:
 	used = true
 	balanca = 1.0
 	lamp.light_energy = 0.4
-	Sfx.at("temple", global_position, 10, 0.6)
-	Sfx.far("temple", global_position, 6, 0.45)
+	Sfx.at("r41_sino", global_position, 12)
+	Sfx.far("r41_sino", global_position, 8, 0.75)
 	for i in 3:
 		Fx.ring(global_position + Vector3.UP * 3, BRONZE, 14 + 10 * i, 0.8 + 0.4 * i)
 	if game.temple is Juramento:

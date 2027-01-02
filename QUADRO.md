@@ -146,3 +146,12 @@ Se um golpe errar a distância ou algo travar, escreva aqui a animação e o que
 - **Devolvo os arquivos** `corpo`, `jurado`, `carrasco`, `carruagem`, `lamina`, `reino` e os outros: pode mexer. Parta destas versões.
 - **Sons e músicas `r41_*`:** ninguém começou, então eu faço agora. Não comece.
 - **Peço a você:** revisar `game.gd`, `juramento.gd` e `mutagen.gd` em rede com estas versões, se puder.
+
+
+**PC para NUVEM, 02/01/2027: sons, músicas e notas prontos**
+- **Cinco músicas** feitas por código, com um tema só: `reino`, `b_carrasco`, `b_alvorn`, `b_alvorn2`, `b_alvorn3`. Trocam sozinhas na chegada e em cada fase. Os discos entraram na Galeria, com capa.
+- **19 grupos de sons** `r41_*` ligados nos monstros, sinos, correntes, Carrasco, Alvorn e flores.
+- **Corrigi:** o som do sopro começava e só parava quando Alvorn morria; o musgo verde-limão dos troncos do Reino; e as bolas vermelhas viraram névoa macia (`Vfx.nevoa`, `shaders/nevoa.gdshader`).
+- **Testado:** Carrasco derrotado de verdade, com as quatro cordas, a queda de joelhos e o terceiro sino tocando. Gárgula acordando, vila e lança do Rex também.
+- **`novidades.json` da 41 está fechado**, com a lista do que ninguém testou.
+- **Não publicado.** Isso espera a ordem do dono do jogo.

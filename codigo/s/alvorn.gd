@@ -45,7 +45,7 @@ func nasce() -> void:
 	act = "desce"
 	go("desce")
 	corpo.play("desce", 0.0, 1.0, 0.0, true)
-	Sfx.at("rugido", global_position, 16, 0.6)
+	Sfx.far("r41_rugido", global_position, 12, 0.85)
 	Fx.jolt(0.9)
 
 
@@ -334,7 +334,7 @@ func golpe_(d: float, dir: Vector3) -> void:
 	var t := corpo.t
 	if act == "ruge" or act == "espinhos":
 		if t > 1.0 and t - d * ritmo <= 1.0:
-			Sfx.at("rugido", head_at(), 14, 0.7)
+			Sfx.at("r41_rugido", head_at(), 14, 0.95)
 			Fx.jolt(0.8)
 			Fx.ring(head_at(), Jurado.NEVOA if fase == 3 else GELO, 30, 0.8)
 			if Campo.me:
@@ -387,8 +387,13 @@ func alcance(a: String) -> float:
 	return float(corpo.ficha.get("anim", {}).get(a, {}).get("alcance", 0.0))
 
 
+func heavy_step(p: Vector3) -> void:
+	super(p)
+	Sfx.at("r41_passo", p, 0, 1.15)
+
+
 func vento() -> void:
-	Sfx.at("asa", mid(), 8, 0.6)
+	Sfx.at("r41_asa", mid(), 9, 0.9)
 	if Campo.me:
 		Campo.me.onda(global_position, 46, 2.9, 3.0)
 	Fx.ring(global_position + Vector3.UP, GELO, 18, 0.5)
@@ -420,10 +425,12 @@ func fogo(d: float) -> void:
 	if fmod(clock, 0.14) < d and Campo.me:
 		Campo.me.queima(chao, 3.4)
 	if fmod(clock, 0.14) < d:
-		Sfx.at("starfire", boca, 2, 0.6)
 		World.me.soot(chao, 3.0, 2)
 	if not hum.playing:
+		hum.stream = Sfx.loops["lanca_chamas"]
+		hum.pitch_scale = 0.62
 		hum.play()
+		Sfx.at("r41_sopro", boca, 12, 0.95)
 	for p: Player in prey():
 		var c := p.global_position + Vector3.UP
 		var q := c - boca
@@ -478,6 +485,8 @@ func apaga_jato() -> void:
 	if not jato:
 		return
 	var fim_ := clock_all - jato_em
+	if fim_ > 0.25 and hum.playing:
+		hum.stop()
 	jato.visible = fim_ < 0.45
 	jato_mat.set_shader_parameter("anda", clampf((clock_all - jato_de) / 0.35, 0.0, 1.0) * 1.16)
 	jato_mat.set_shader_parameter("solta", 0.0 if fim_ < 0.06 else fim_ / 0.40 * 1.2)
@@ -526,7 +535,7 @@ func espinhos(d: float) -> void:
 				var q: Vector3 = m.p + Vector3(randf_range(-1.8, 1.8), -0.5, randf_range(-1.8, 1.8))
 				Fx.beam(q, q + Vector3(randf_range(-0.8, 0.8), randf_range(4, 7), randf_range(-0.8, 0.8)), Jurado.NEVOA, 0.8, 0.5)
 			Vfx.burst(World.me.biome.soil, m.p, 1.6, 12, 8)
-			Sfx.at("crack", m.p, 1, 0.8)
+			Sfx.at("r41_espinho", m.p, 4)
 			for p: Player in prey():
 				if p.global_position.distance_to(m.p) < 3.3:
 					p.hit(dmg * 1.1, m.p, 9)
@@ -557,7 +566,7 @@ func rasante_(d: float) -> void:
 			step_i = 1
 			clock = 0
 			corpo.play("rasante", 0.2)
-			Sfx.at("rugido", mid(), 10, 0.9)
+			Sfx.at("r41_rugido", mid(), 12, 1.1)
 			for i in 9:
 				var q := de_.lerp(alvo_, 0.18 + i * 0.08)
 				Fx.zone(World.me.on(q.x, q.z), 4.6, 0.9 + i * 0.1, Color(1, 0.4, 0.3))
@@ -606,7 +615,7 @@ func chama_raio() -> void:
 
 
 func espadas() -> void:
-	Sfx.at("rugido", head_at(), 14, 0.8)
+	Sfx.at("r41_rugido", head_at(), 14)
 	Fx.jolt(0.7)
 	if ghost:
 		return
@@ -655,7 +664,7 @@ func die() -> void:
 		create_tween().tween_property(v, "albedo_color:a", 0.0, 3.0)
 	Fx.hitstop(260)
 	Fx.jolt(1.0)
-	Sfx.at("rugido", mid(), 12, 0.5)
+	Sfx.at("r41_rugido", mid(), 12, 0.7)
 	var y := World.me.h(global_position.x, global_position.z)
 	var t := create_tween()
 	if global_position.y > y + 1:

@@ -34,7 +34,7 @@ func lanca(de: Vector3, ate: Vector3) -> void:
 	global_position = de
 	vel = (ate - de).normalized() * 42
 	aponta(vel)
-	Sfx.at("dash", de, 0, 0.8)
+	Sfx.at("r41_lanca", de, 2, 1.15)
 
 
 func aponta(v: Vector3) -> void:

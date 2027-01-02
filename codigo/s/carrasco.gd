@@ -159,7 +159,7 @@ func pensa(d: float) -> void:
 			velocity = Vector3.ZERO
 			face(dir, d, 1.5)
 			if clock > 0.5 and clock - d <= 0.5:
-				Sfx.at("roar", head_at(), 14, 0.55)
+				Sfx.at("r41_grito", head_at(), 14, 0.9)
 				Fx.jolt(1.0)
 			if clock > 2.6:
 				wait(0.4, 0.8)
@@ -241,6 +241,11 @@ func marcha(d: float) -> void:
 
 
 var lado_ := false
+
+
+func heavy_step(p: Vector3) -> void:
+	super(p)
+	Sfx.at("r41_passo", p, 6, 0.9)
 
 
 func passo() -> void:
@@ -417,7 +422,7 @@ func die() -> void:
 		comboio.fica(get_parent())
 	corpo.show_flash(0)
 	corpo.play("morrer", 0.25)
-	Sfx.at("roar", mid(), 12, 0.5)
+	Sfx.at("r41_grito", mid(), 12, 0.72)
 	Fx.hitstop(220)
 	Fx.jolt(1.0)
 	var t := create_tween()
@@ -427,7 +432,8 @@ func die() -> void:
 		var p := global_position + rumo() * 8
 		Vfx.burst(World.me.biome.soil, World.me.on(p.x, p.z), 7, 40, 26)
 		Fx.jolt(1.0)
-		Sfx.at("boom", p, 8, 0.6))
+		Sfx.at("boom", p, 8, 0.6)
+		Sfx.at("r41_corrente", p, 6, 0.7))
 	t.tween_interval(4.0)
 	if carro:
 		t.tween_callback(func(): Vfx.burst("madeira", carro.global_position + Vector3.UP * 5, 5, 40, 18))

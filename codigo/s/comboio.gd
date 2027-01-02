@@ -200,7 +200,7 @@ func pega() -> void:
 	for c in juntas:
 		if is_instance_valid(c):
 			c.corta()
-	Sfx.at("crack", carros[0].global_position, 3, 0.8)
+	Sfx.at("r41_rompe", carros[0].global_position, 6, 1.15)
 
 
 func larga() -> void:

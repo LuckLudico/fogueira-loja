@@ -162,7 +162,7 @@ func leva(d: float) -> void:
 	elif t < 11.0:
 		if uma("morre"):
 			c.play("morre", 0.5, 1.0, 0.0, true)
-			Sfx.at("rugido", b.mid(), 8, 0.45)
+			Sfx.at("r41_rugido", b.mid(), 8, 0.62)
 		var k := smoothstep(5.5, 11, t)
 		cam.fov = 44
 		cam.look_at_from_position(o + frente * (30 - 5 * k) + frente.cross(Vector3.UP) * (12 - 8 * k) + Vector3.UP * (4 + k), c.osso("cabeca") + Vector3.UP, Vector3.UP)
@@ -170,7 +170,7 @@ func leva(d: float) -> void:
 		if uma("racha"):
 			Fx.jolt(1.0)
 			Sfx.far("boom", s, 10, 0.5)
-			Sfx.far("crack", s, 8, 0.5)
+			Sfx.far("r41_rompe", s, 10, 0.7)
 			j.w.env.fog_light_color = Color(0.45, 0.05, 0.04)
 			create_tween().tween_property(j.w.env, "fog_density", 0.0042, 9.0)
 			j.w.muro_no.visible = true
@@ -195,10 +195,10 @@ func poupa(d: float) -> void:
 	elif t < 11.0:
 		if uma("levanta"):
 			c.play("levanta", 0.5, 1.0, 0.0, true)
-			Sfx.at("rugido", b.mid(), 4, 0.85)
+			Sfx.at("r41_rugido", b.mid(), 6, 1.0)
 		if t > 8.2 and uma("sobe"):
 			c.play("decola", 0.4, 1.0, 0.0, true)
-			Sfx.at("asa", b.mid(), 8, 0.6)
+			Sfx.at("r41_asa", b.mid(), 9, 0.9)
 		var k := smoothstep(5.4, 11, t)
 		cam.fov = 58
 		cam.look_at_from_position(j.w.on((o + frente * 46).x, (o + frente * 46).z) + lado * 10 + Vector3.UP * (3 + 2 * k), c.osso("peito") + Vector3.UP * (2 + 6 * k))

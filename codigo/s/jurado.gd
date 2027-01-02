@@ -20,6 +20,7 @@ var laminas := 0               # espadachim: espadas que ainda tem nas costas
 var chovida := false           # ja chamou as espadas de volta
 var pedra := false             # gargula virou pedra no ar
 var dormindo := false
+var casco_ := 0
 var ferida := 0.0
 var lenta := 0.0
 var levou := []                # quem este golpe ja pegou
@@ -59,6 +60,20 @@ func head_r() -> float:
 
 func tone() -> float:
 	return {padre = 0.7, gargula = 1.3, mimico = 1.2, ogro = 0.5, ginete = 0.8, espadachim = 0.6}.get(kind, 0.9)
+
+
+func voz(ataque: bool, db := 0.0) -> void:
+	## Cada um tem o seu som: ferro, turibulo, pedra, madeira, lanca, grito, lamina.
+	var v: Array = {
+		vazio = ["r41_corrente", 1.35, "r41_corrente", 1.6],
+		padre = ["r41_reza", 1.0, "r41_turibulo", 0.9],
+		gargula = ["r41_pedra", 1.3, "growl", 1.3],
+		mimico = ["r41_bau", 1.0, "r41_bau", 1.0],
+		ogro = ["r41_grito", 1.15, "r41_grito", 1.3],
+		ginete = ["r41_relincho", 1.0, "r41_lanca", 0.9],
+		espadachim = ["r41_arranca", 0.8, "r41_arranca", 1.0]}.get(kind, ["alien", 0.9, "alien", 0.9])
+	var i := 2 if ataque else 0
+	Sfx.at(v[i], mid(), db, v[i + 1])
 
 
 func spared() -> bool:
@@ -113,8 +128,8 @@ func build() -> void:
 		global_position.y += 7
 	Vfx.burst(World.me.biome.soil, World.me.on(global_position.x, global_position.z), 1.1, 8, 7)
 	for i in 5:
-		Vfx.puff(global_position + Vector3(randf_range(-0.6, 0.6), 0.3, randf_range(-0.6, 0.6)), Vector3.UP * 1.6, 0.4, 1.6, 1.0, Color(0.5, 0.06, 0.05), false, 0.8, 0.4)
-	Sfx.at("alien", global_position, -6, tone())
+		Vfx.nevoa(global_position + Vector3(randf_range(-0.6, 0.6), 0.3, randf_range(-0.6, 0.6)), Vector3.UP * 1.6, 0.4, 1.6, 1.0, Color(0.5, 0.06, 0.05, 0.9), 0.8, 0.4)
+	voz(false, -4)
 
 
 func paint() -> void:
@@ -138,7 +153,7 @@ func wake_up() -> void:
 	nasce_ = corpo.dur("acorda") / corpo.ritmo
 	if kind == "gargula":
 		get_tree().create_timer(0.26, false).timeout.connect(solta_pedra)
-	Sfx.at("crack" if kind == "gargula" else "growl", global_position, 2, tone())
+	voz(false, 4)
 	Vfx.burst("pedra" if kind == "gargula" else "madeira", mid(), 1.1, 14, 7)
 	if kind == "gargula":
 		velocity.y = 9
@@ -148,7 +163,7 @@ func solta_pedra() -> void:
 	if is_instance_valid(corpo) and corpo.rocha and not dead:
 		corpo.petrifica(false)
 		Vfx.burst("pedra", mid(), 1.3, 18, 8)
-		Sfx.at("crack", mid(), 0, 1.5)
+		Sfx.at("r41_pedra", mid(), 2, 1.2)
 
 
 func take(amount: float, impulse: Vector3, at: Vector3, crit := false) -> void:
@@ -289,7 +304,7 @@ func ataca(a: String, dir: Vector3) -> void:
 	chao_ = World.me.on(target.global_position.x, target.global_position.z)
 	go("hit")
 	corpo.play(a, 0.1, 1.0, 0.0, true)
-	Sfx.at("growl" if kind in ["ogro", "espadachim", "ginete"] else "alien", global_position, -3, tone())
+	voz(true)
 	Fx.sparks(head_at(), NEVOA, 6, 3, 0.05, 0.4)
 
 
@@ -369,7 +384,7 @@ func especial(g: Dictionary) -> void:
 			Vfx.burst(World.me.biome.soil, p, 2.4, 20, 11)
 			Fx.ring(p + Vector3.UP * 0.3, NEVOA, 6, 0.5)
 			Fx.jolt(0.7, p)
-			Sfx.at("stomp", p, 2, 0.9)
+			Sfx.at("r41_passo", p, 4, 1.2)
 			World.me.wreck(p, 3.6, 160)
 			barge(p, 4.0, 0.5)
 			for t: Player in prey():
@@ -430,9 +445,9 @@ func recebe() -> void:
 func fumaca() -> void:
 	var c := corpo.osso("arma")
 	for i in 16:
-		Vfx.puff(c + Vfx.around(Vector3.UP, 1.5) * 1.5, Vfx.around(Vector3.UP, 1.4) * 5, 0.8, 4.2, 2.2, Color(0.55, 0.10, 0.09), false, 1.2, 0.3)
+		Vfx.nevoa(c + Vfx.around(Vector3.UP, 1.5) * 1.5, Vfx.around(Vector3.UP, 1.4) * 5, 0.8, 4.2, 2.2, Color(0.55, 0.10, 0.09, 0.9), 1.2, 0.3)
 	Fx.ring(global_position + Vector3.UP * 0.4, NEVOA, 15, 0.9)
-	Sfx.at("temple", global_position, 2, 1.5)
+	Sfx.at("r41_reza", global_position, 0, 1.0)
 	var any := false
 	for f: Foe in get_tree().get_nodes_in_group("foe"):
 		if f != self and not f.dead and not f.boss and f.global_position.distance_to(global_position) < 15 and f.hp < f.full:
@@ -492,7 +507,7 @@ func vira(sim: bool) -> void:
 		velocity = Vector3(0, -30, 0)
 		corpo.petrifica(true)
 		corpo.play("queda" if corpo.real("queda") else "pedra", 0.12)
-		Sfx.at("crack", global_position, 0, 1.3)
+		Sfx.at("r41_pedra", global_position, 2, 1.1)
 		Fx.zone(chao_, 3.6, 0.35, NEVOA)
 		state = "pedra"
 		clock = 0
@@ -571,6 +586,13 @@ func arms(d: float) -> void:
 				corpo.play("andar", 0.2, clampf(v / passo, 0.6, 1.8))
 			else:
 				corpo.play("correr", 0.2, clampf(v / corrida, 0.6, 1.8))
+			if kind == "ginete" and v > 0.7:
+				# Galope: tres batidas juntas e uma pausa.
+				var n := int(clock * clampf(v * 0.9, 4.0, 11.0))
+				if n != casco_:
+					casco_ = n
+					if n % 4 != 3:
+						Sfx.at("r41_casco", global_position, -2)
 	elif state == "stagger":
 		corpo.play("tonto" if zonzo > 1 and corpo.real("tonto") else "ferido", 0.08)
 	if corpo.olhos:
@@ -581,7 +603,7 @@ func arms(d: float) -> void:
 	if flies():
 		corpo.animate(d, velocity)
 	if kind != "mimico" and randf() < d * 2.0:
-		Vfx.puff(mid() + Vfx.around(Vector3.UP, 1.4) * 0.3, Vector3.UP * 0.7, 0.1, 0.6, 1.0, Color(0.45, 0.05, 0.04), false, 0.5, 0.3)
+		Vfx.nevoa(mid() + Vfx.around(Vector3.UP, 1.4) * 0.3, Vector3.UP * 0.7, 0.1, 0.6, 1.0, Color(0.45, 0.05, 0.04, 0.9), 0.5, 0.3)
 
 
 func die() -> void:
@@ -610,11 +632,13 @@ func die() -> void:
 		get_tree().create_timer(1.62, false).timeout.connect(func():
 			if is_instance_valid(corpo):
 				Vfx.burst("pedra", corpo.osso("peito"), 2.2, 26, 9)
-				Sfx.at("crack", corpo.osso("peito"), 4, 0.8))
+				Sfx.at("r41_pedra", corpo.osso("peito"), 6, 0.85))
 	Sfx.at("die", global_position, -3, tone())
+	if kind in ["ginete", "ogro", "vazio"]:
+		voz(false, -2)
 	Fx.sparks(mid(), NEVOA, 24, 8, 0.11, 0.8)
 	for i in 10:
-		Vfx.puff(mid() + Vfx.around(Vector3.UP, 1.4) * 0.5, Vector3.UP * randf_range(1.5, 4), 0.3, 1.8 * quanto, 1.4, Color(0.5, 0.06, 0.05), false, 1.0, 0.6)
+		Vfx.nevoa(mid() + Vfx.around(Vector3.UP, 1.4) * 0.5, Vector3.UP * randf_range(1.5, 4), 0.3, 1.8 * quanto, 1.4, Color(0.5, 0.06, 0.05, 0.9), 1.0, 0.6)
 	if kind == "mimico" and target and target.game and not demo and not Rede.client():
 		target.game.drop(Items.roll(true, false, false, target.game.player), mid() + Vector3.UP)
 	var fundo := World.me.h(global_position.x, global_position.z)

@@ -15,6 +15,11 @@ const LIST := {
 	b_draco2 = ["", "Chefe do Deserto de Sangue. Segunda parte da luta."],
 	b_apex = ["", "Chefe da Terra."],
 	b_rei = ["", "A última luta."],
+	reino = ["Reino do Juramento", "Toca enquanto você anda pelo Reino."],
+	b_carrasco = ["", "O gigante do Reino do Juramento."],
+	b_alvorn = ["", "Chefe do Reino do Juramento. Primeira parte da luta."],
+	b_alvorn2 = ["", "Chefe do Reino do Juramento. Ele sobe, e o raio vem junto."],
+	b_alvorn3 = ["", "Chefe do Reino do Juramento. A espada fala por ele."],
 	adeus = ["Adeus", "Toca nos finais."]}
 const TOP := 1.255                         # tampo da caixa
 const DISH := Vector3(-0.62, TOP, 0)       # centro do prato
@@ -46,13 +51,14 @@ var wob := 0.0
 
 static func title(id: String) -> String:
 	if id.begins_with("b_"):
-		return Boss.INFO[id.substr(2).trim_suffix("2")].t + ("  ·  fúria" if id.ends_with("2") else "")
+		var quem := id.substr(2).rstrip("23")
+		return Boss.INFO[quem].t + ("  ·  a Jura" if id.ends_with("3") else "" if not id.ends_with("2") else "  ·  o raio" if quem == "alvorn" else "  ·  fúria")
 	return LIST[id][0]
 
 
 static func open() -> Array:
 	## O disco de um chefe so aparece na estante depois de encontrar esse chefe.
-	return LIST.keys().filter(func(k): return not k.begins_with("b_") or Conta.knows(k.trim_prefix("b_")))
+	return LIST.keys().filter(func(k): return k != "reino" and not k.begins_with("b_") or Conta.knows(k.trim_prefix("b_")))
 
 
 static func art(id: String) -> Texture2D:

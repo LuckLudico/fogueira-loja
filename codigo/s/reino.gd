@@ -668,6 +668,7 @@ func muralha() -> void:
 		mm.mesh = forjado
 		mm.instance_count = n
 		var m := MultiMeshInstance3D.new()
+		m.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		m.multimesh = mm
 		m.custom_aabb = AABB(o + Vector3(-130, -60, -130), Vector3(260, 290, 260))
 		add_child(m)
@@ -723,7 +724,7 @@ func rompe(i: int) -> void:
 	var a: Vector3 = correntes[i].a
 	Fx.boom(a, Jurado.NEVOA, 9)
 	Fx.sparks(a, Color(1, 0.6, 0.3), 40, 16, 0.25, 1.4)
-	Sfx.far("crack", a, 8, 0.6)
+	Sfx.far("r41_rompe", a, 12, 0.85)
 	Sfx.far("boom", a, 6, 0.5)
 	Fx.jolt(0.9)
 

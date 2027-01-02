@@ -1013,14 +1013,8 @@ func wake() -> void:
 
 
 func tema(id: String) -> void:
-	## Musica da luta. Quem ainda nao tem a sua usa a de um parente.
-	if "m_b_" + id in Sfx.bank:
-		Sfx.music("b_" + id)
-		return
-	if not calm():
-		Conta.meet(id)
-	Sfx.song = ""
-	Sfx.music({"alvorn": "b_draco", "carrasco": "b_colosso"}.get(id, "b_colosso"))
+	## Musica da luta.
+	Sfx.music("b_" + id)
 
 
 func povoa() -> void:
@@ -1093,6 +1087,7 @@ func fase_alvorn(n: int) -> void:
 	if not b:
 		return
 	tell("Ele sobe" if n == 2 else "A espada fala por ele", "Derrube Alvorn com o próprio raio" if n == 2 else "As veias da Jura acenderam")
+	Sfx.music("b_alvorn%d" % n)
 	if n == 3:
 		b.sangra()
 	var giro := [0.35]             # lista: a cena guarda copia de numero solto, e a escolha se perderia

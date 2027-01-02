@@ -94,7 +94,7 @@ func badalada(n: int) -> void:
 	if k >= 3:
 		get_tree().create_timer(1.6, false).timeout.connect(func(): abriu = 0.01)
 	if is_instance_valid(boneco):
-		Sfx.far("rugido", boneco.global_position, 4 + 3 * k, 0.75 - 0.06 * k)
+		Sfx.far("r41_rugido", boneco.global_position, 4 + 3 * k, 0.95 - 0.05 * k)
 	var o := global_position
 	Cena.passa(game, 3.4, func(f: Filme, _p: Player, t: float):
 		var a := 0.9 + n * 1.3 + t * 0.06
@@ -244,7 +244,7 @@ func _process(d: float) -> void:
 			for i in 2:
 				var a := randf() * TAU
 				var r := randf_range(20, 110)
-				Vfx.puff(w.on(global_position.x + cos(a) * r, global_position.z + sin(a) * r) + Vector3.UP * 0.3, Vector3(0.5, 0.15, 0.2), 1.5, 5.5, 4.5, Color(0.42, 0.06, 0.05), false, 0.3, 0.05)
+				Vfx.nevoa(w.on(global_position.x + cos(a) * r, global_position.z + sin(a) * r) + Vector3.UP * 0.3, Vector3(0.5, 0.15, 0.2), 1.5, 5.5, 4.5, Color(0.42, 0.06, 0.05, 0.9), 0.3, 0.05)
 
 
 func _physics_process(d: float) -> void:
