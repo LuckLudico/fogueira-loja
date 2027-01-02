@@ -205,6 +205,8 @@ func beam(a: Vector3, b: Vector3, c: Color, w: float, life: float) -> void:
 	live[-1].b = Basis(x, y, x.cross(y))
 	m.global_position = (a + b) / 2
 	m.basis = live[-1].b * Basis.from_scale(live[-1].s0)
+	if Campo.me:
+		Campo.me.rastro(a, b)
 
 
 func bolt(a: Vector3, b: Vector3, c: Color) -> void:

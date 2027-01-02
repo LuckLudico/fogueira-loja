@@ -285,7 +285,7 @@ static func sword(long: float) -> MeshInstance3D:
 	var m := MeshInstance3D.new()
 	if Pecas.ready_("espada_caida"):
 		m.mesh = Pecas.mesh("espada_caida")
-		m.material_override = Lib.toon(2.0, 0.8)
+		m.material_override = Lib.fine(false, 0.45, 5.0, 3.0)
 		m.scale = Vector3.ONE * long
 		return m
 	var st := SurfaceTool.new()

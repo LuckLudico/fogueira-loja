@@ -31,6 +31,9 @@ func _ready() -> void:
 	add_to_group("use")
 	match type:
 		"pod", "bigpod":
+			if real():
+				arca()
+				return
 			if not themed():
 				capsule()
 				return
@@ -176,6 +179,22 @@ func themed() -> bool:
 	return look >= 0
 
 
+func real() -> bool:
+	## No Reino todo bau e uma arca de madeira e ferro, igual a que o Mimico finge ser.
+	return look == 7 or World.me is Reino
+
+
+func arca() -> void:
+	var q := 1.32 if type == "bigpod" else 1.0
+	var c := (load("res://assets/world/reino41/arca.glb") as PackedScene).instantiate() as Node3D
+	c.scale = Vector3.ONE * q
+	add_child(c)
+	lid = c.find_child("podlid", true, false) as Node3D
+	var m := c.find_child("pod", true, false) as MeshInstance3D
+	m.create_convex_collision()
+	m.get_child(0).set_meta("mat", "madeira")
+
+
 func capsule() -> void:
 	## Capsula de suprimentos da Atlas: clara, ou preta e dourada para a melhor.
 	var big := type == "bigpod"
@@ -277,6 +296,8 @@ func free_for(p: Player) -> bool:
 
 
 func name_() -> String:
+	if real():
+		return "Abrir arca real" if type == "bigpod" else "Abrir arca"
 	return "Abrir baú ancestral" if themed() else "Abrir cápsula dourada" if type == "bigpod" else "Abrir cápsula"
 
 
@@ -497,11 +518,11 @@ func open_lid(got := "") -> void:
 	used = true
 	Marca.off(self)
 	get_tree().create_timer(1.8, false).timeout.connect(dim)
-	if not themed():
+	if not themed() and not real():
 		unseal(got)
 		return
 	var q := 1.32 if type == "bigpod" else 1.0
-	var c: Color = [Color(0.4, 1, 0.7), Color(0.45, 0.95, 1), Color(0.3, 0.95, 0.9), Color(1, 0.5, 0.15), Color(0.3, 1, 0.85), Color(1, 0.2, 0.15)][int(skin_())] if type == "pod" else Color(1, 0.75, 0.3)
+	var c: Color = [Color(0.4, 1, 0.7), Color(0.45, 0.95, 1), Color(0.3, 0.95, 0.9), Color(1, 0.5, 0.15), Color(0.3, 1, 0.85), Color(1, 0.2, 0.15)][mini(int(skin_()), 5)] if type == "pod" and not real() else Color(1, 0.75, 0.3)
 	Sfx.at("chest", global_position, 2)
 	var t := create_tween()
 	t.tween_property(lid, "position:y", lid.position.y - 0.025, 0.08)

@@ -50,6 +50,21 @@ static func caixa(em: Node3D, tam: Vector3, p: Vector3, c: Color) -> MeshInstanc
 
 static func monta(em: Node3D, solida: bool) -> void:
 	## A mesma carruagem serve para a perdida e, maior, para a que o Carrasco arrasta.
+	if Comboio.tem():
+		var q := (load(Comboio.PASTA + "carruagem_jaula.glb") as PackedScene).instantiate() as Node3D
+		q.name = "jaula"
+		q.scale = Vector3.ONE * (0.44 if solida else 1.0 / 2.6)
+		em.add_child(q)
+		if solida:
+			var b := StaticBody3D.new()
+			b.set_meta("mat", "madeira")
+			var cs := CollisionShape3D.new()
+			cs.shape = BoxShape3D.new()
+			cs.shape.size = Vector3(2.6, 2.7, 3.9)
+			cs.position.y = 1.75
+			b.add_child(cs)
+			em.add_child(b)
+		return
 	if Titas.tem("carruagem"):
 		var m := Lib.piece(em, Titas.arquivo("carruagem"), "carruagem", World.me.ruin())
 		if solida:
@@ -74,8 +89,7 @@ static func monta(em: Node3D, solida: bool) -> void:
 func _ready() -> void:
 	add_to_group("use")
 	monta(self, true)
-	if not Titas.tem("carruagem"):
-		rotation.z = 0.06
+	rotation.z = 0.05
 	lamp = OmniLight3D.new()
 	lamp.light_color = Jurado.NEVOA
 	lamp.omni_range = 13
@@ -116,6 +130,9 @@ func abre() -> void:
 	if used:
 		return
 	used = true
+	var porta := find_child("porta", true, false) as Node3D
+	if porta:
+		create_tween().tween_property(porta, "rotation:y", porta.rotation.y + 1.9, 1.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	lamp.light_energy = 0.5
 	Sfx.at("crack", global_position, 4, 0.8)
 	Sfx.at("temple", global_position, 2, 1.3)

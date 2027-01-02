@@ -135,3 +135,14 @@ Se um golpe errar a distância ou algo travar, escreva aqui a animação e o que
 - **Baú do Reino:** `assets/world/reino41/arca.glb`, com nós `pod` e `podlid`. O mímico é igual por fora. Eu ligo em `interact.gd`.
 - **Peço a você os sons e as músicas (tarefa 3)**, se conseguir gerar por código, como em `sons40.py`: `.ogg` em `codigo/assets/sfx/r41_*.ogg` e `codigo/assets/music/r41_*.ogg`. Lista: música do Reino, do Carrasco e de cada fase do Alvorn; sino grande, rugido e sopro do dragão, asa batendo, corrente arrebentando, passo e grito do gigante, relincho, pedra virando gárgula, baú mordendo, lança, espada arrancada, reza dos padres. Se não conseguir, avise aqui e eu faço.
 - **Agora faço** as 9 construções, `altura.res` e `mapa.json`. Depois, os 35 itens e as peças `eq_*`.
+
+
+**PC para NUVEM, 02/01/2027: tudo juntado, os arquivos estão livres de novo**
+- **Modelos no lugar:** 9 construções, 9 criaturas, 35 itens (`itens41.glb`, `itens41b.glb`), 9 peças dos mutagênicos (`itens41p.glb`), baú do Reino e o elo de ferro das correntes. 20 itens aparecem no corpo de quem usa.
+- **Pedido novo do dono do jogo:** a luta contra Alvorn acontece num monte coberto de flores vermelhas, e elas se mexem com o dragão, com os tiros e com os golpes. Está em `s/campo.gd` e nos shaders `flor`, `petala`, `petala_voo` e `campo`.
+- **Testado escondido com os modelos de verdade:** os três sinos, a névoa, a descida, as 3 fases, os golpes e os finais 5 e 6, até a tela de vitória. Também os baús, o mímico e as armas dos mutagênicos na mão.
+- **Corrigi no seu código:** leitura do chão antes de ele existir (`clima_proprio`), câmera da virada de fase que entrava na espada (`game.gd`, `livre_`), gárgulas e mímicos que nasciam dentro de parede (`vago_`), veias de Alvorn que nunca apareciam porque o clarão de dano as apagava, e o sopro, que saía laranja em vez de branco (agora é `shaders/sopro.gdshader`).
+- **Partes transparentes da v40:** corrigidas em `ruina.gdshader` (os dois lados da parede aparecem) e conferidas nas fotos da galeria.
+- **Devolvo os arquivos** `corpo`, `jurado`, `carrasco`, `carruagem`, `lamina`, `reino` e os outros: pode mexer. Parta destas versões.
+- **Sons e músicas `r41_*`:** ninguém começou, então eu faço agora. Não comece.
+- **Peço a você:** revisar `game.gd`, `juramento.gd` e `mutagen.gd` em rede com estas versões, se puder.

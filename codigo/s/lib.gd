@@ -21,6 +21,8 @@ static func parts(id: String) -> Dictionary:
 			d.merge(parts("hero/itens37"), true)
 			d.merge(parts("hero/itens37b"))
 			d.merge(parts("hero/itens39"))
+			for x in ["itens41", "itens41b", "itens41p"]:
+				d.merge(parts("hero/" + x), true)
 		cache[id] = d
 	return cache[id]
 

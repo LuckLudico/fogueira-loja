@@ -2,6 +2,7 @@ class_name Lamina
 extends Node3D
 ## Espada arremessada pelo Cavaleiro das Mil Espadas: voa, finca no chao e volta quando ele chama.
 
+const MODELO := "res://assets/world/reino41/espada_mil.glb"
 var dono: Jurado
 var dano := 10.0
 var vel := Vector3.ZERO
@@ -13,12 +14,8 @@ var levou := []
 func _ready() -> void:
 	top_level = true
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	var m: MeshInstance3D = dono.corpo.peca("espada") if dono and dono.corpo else null
-	if m:
-		var c := MeshInstance3D.new()
-		c.mesh = m.mesh
-		c.material_override = m.material_override
-		add_child(c)
+	if ResourceLoader.exists(MODELO):
+		add_child((load(MODELO) as PackedScene).instantiate())
 	else:
 		var b := BoxMesh.new()
 		b.size = Vector3(0.12, 0.04, 1.8)

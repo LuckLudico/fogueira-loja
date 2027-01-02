@@ -195,7 +195,7 @@ func dress() -> void:
 	if has("foice") and p.hero is Lua:
 		var l := p.hero as Lua
 		l.sword.mesh = Pecas.mesh("foice")
-		l.sword.material_override = Lib.toon(3.2, 0.9)
+		l.sword.material_override = Lib.fine(false, 0.3, 5.0, 3.2) if Pecas.ready_("foice") else Lib.toon(3.2, 0.9)
 		scythe = true
 	if form():
 		paint_form()

@@ -8,10 +8,10 @@ const GOLPES := {
 	vazio = {golpe_corte = [0.0, 3.4, 1.0, 3.5, 7.0], golpe_estocada = [2.4, 6.0, 1.25, 9.0, 8.0], golpe_trombada = [4.0, 9.5, 0.8, 12.5, 15.0]},
 	padre = {golpe_gira = [0.0, 4.6, 1.0, 2.5, 10.0], golpe_fumaca = [0.0, 30.0, 0.0, 0.0, 0.0]},
 	gargula = {golpe_garra = [0.0, 3.6, 0.8, 6.0, 6.0], golpe_mergulho = [3.0, 26.0, 1.3, 0.0, 14.0]},
-	mimico = {golpe_morde = [0.0, 3.0, 1.0, 5.0, 7.0], golpe_salto = [3.0, 9.0, 1.3, 11.0, 10.0]},
-	ginete = {golpe_lanca = [0.0, 5.5, 0.9, 3.0, 8.0], golpe_investida = [7.0, 34.0, 1.5, 21.0, 17.0]},
-	ogro = {golpe_varre = [0.0, 7.0, 0.9, 2.0, 16.0], golpe_pilar = [0.0, 8.5, 1.35, 1.5, 12.0], golpe_porta = [5.0, 13.0, 0.8, 11.0, 18.0]},
-	espadachim = {golpe_garra = [0.0, 4.4, 0.9, 5.0, 8.0], golpe_soco = [0.0, 4.0, 1.1, 3.0, 15.0], golpe_arremessa = [6.0, 38.0, 1.0, 0.0, 8.0], golpe_chuva = [0.0, 60.0, 1.2, 0.0, 12.0]},
+	mimico = {golpe_morde = [0.0, 3.0, 1.0, 5.0, 7.0], golpe_lingua = [2.4, 6.5, 0.6, 1.0, -15.0], golpe_salto = [3.0, 9.0, 1.3, 9.0, 10.0]},
+	ginete = {golpe_lanca = [0.0, 5.5, 0.9, 3.0, 8.0], golpe_coice = [0.0, 4.2, 1.0, 0.0, 16.0], golpe_investida = [9.0, 36.0, 1.5, 17.0, 17.0]},
+	ogro = {golpe_varre = [0.0, 7.5, 0.9, 2.0, 16.0], golpe_pilar = [3.0, 8.5, 1.35, 1.5, 12.0], golpe_crava = [0.0, 4.0, 1.0, 0.0, 14.0], golpe_porta = [5.0, 13.0, 0.8, 11.0, 18.0]},
+	espadachim = {golpe_garra = [0.0, 4.4, 0.9, 5.0, 8.0], golpe_soco = [0.0, 4.0, 1.1, 3.0, 15.0], golpe_arranca = [1.5, 5.5, 1.3, 4.5, 9.0], golpe_arremessa = [6.0, 38.0, 1.0, 0.0, 8.0], golpe_chuva = [0.0, 60.0, 1.2, 0.0, 12.0]},
 }
 var corpo: Corpo
 var quanto := 1.0              # elite e maior
@@ -27,6 +27,11 @@ var ponto_ := Vector3.ZERO     # osso do golpe no quadro anterior
 var chao_ := Vector3.ZERO
 var curou := false
 var escudo := 0.0              # quanto o escudo ainda aguenta
+var base_ := Vector3.ZERO      # mao que segura a arma, no quadro anterior
+var nasce_ := 0.9              # quanto dura levantar do chao
+var zonzo := 0.55              # quanto dura o tonto de agora
+var bloqueou := 0.0
+var espada: Node3D             # a que o espadachim tem na mao
 
 
 func setup(quem: String, boost: float, p: Player, rich := 1.0) -> void:
@@ -89,10 +94,21 @@ func build() -> void:
 			if m.material_override is StandardMaterial3D:
 				m.material_override = (m.material_override as StandardMaterial3D).duplicate()
 				m.material_override.albedo_color = m.material_override.albedo_color.lerp(Color(0.5, 0.08, 0.05), 0.45)
+	if kind == "espadachim" and corpo.esq and ResourceLoader.exists(Lamina.MODELO):
+		espada = corpo.prende("arma")
+		var e := (load(Lamina.MODELO) as PackedScene).instantiate() as Node3D
+		espada.add_child(e)
+		var r := corpo.esq.get_bone_global_rest(corpo.esq.find_bone("arma"))
+		e.transform = Transform3D(r.basis.inverse(), Vector3.ZERO)
+		espada.visible = false
 	if dormindo:
+		corpo.petrifica(kind == "gargula")
 		corpo.play("pedra" if kind == "gargula" else "dorme", 0.0)
 		go("dorme")
 		return
+	if kind in ["vazio", "espadachim", "ginete"] and corpo.real("acorda") and not demo:
+		nasce_ = 1.5
+		corpo.play("acorda", 0.0, corpo.dur("acorda") / nasce_)
 	if flies():
 		global_position.y += 7
 	Vfx.burst(World.me.biome.soil, World.me.on(global_position.x, global_position.z), 1.1, 8, 7)
@@ -118,11 +134,21 @@ func wake_up() -> void:
 	dormindo = false
 	go("spawn")
 	rest = 0.2
-	corpo.play("acorda", 0.08)
+	corpo.play("acorda", 0.08, 1.7 if kind == "gargula" else 1.0)
+	nasce_ = corpo.dur("acorda") / corpo.ritmo
+	if kind == "gargula":
+		get_tree().create_timer(0.26, false).timeout.connect(solta_pedra)
 	Sfx.at("crack" if kind == "gargula" else "growl", global_position, 2, tone())
 	Vfx.burst("pedra" if kind == "gargula" else "madeira", mid(), 1.1, 14, 7)
 	if kind == "gargula":
 		velocity.y = 9
+
+
+func solta_pedra() -> void:
+	if is_instance_valid(corpo) and corpo.rocha and not dead:
+		corpo.petrifica(false)
+		Vfx.burst("pedra", mid(), 1.3, 18, 8)
+		Sfx.at("crack", mid(), 0, 1.5)
 
 
 func take(amount: float, impulse: Vector3, at: Vector3, crit := false) -> void:
@@ -139,7 +165,11 @@ func take(amount: float, impulse: Vector3, at: Vector3, crit := false) -> void:
 			if escudo <= 0:
 				Vfx.burst("metal" if "metal" in Vfx.MAT else "pedra", mid(), 1.4, 14, 9)
 				Sfx.at("crack", mid(), 4, 0.8)
+				zonzo = 1.5
 				go("stagger")
+			elif state == "chase" and bloqueou <= 0 and corpo.real("bloqueio"):
+				bloqueou = 0.5
+				corpo.play("bloqueio", 0.05, 1.0, 0.0, true)
 			amount *= 0.2
 			impulse *= 0.3
 	if pedra:
@@ -187,6 +217,11 @@ func escolhe(gap: float) -> String:
 		if gap >= meus[a][0] and gap <= meus[a][1]:
 			lista.append(a)
 	match kind:
+		"ginete":
+			# Coice so para quem esta atras; lanca so para quem esta na frente.
+			var v := (target.global_position - global_position) * Vector3(1, 0, 1)
+			var tras := v.normalized().dot(Vector3(sin(yaw), 0, cos(yaw))) < -0.25
+			lista.erase("golpe_lanca" if tras else "golpe_coice")
 		"padre":
 			lista.erase("golpe_fumaca")
 			if machucado():
@@ -195,6 +230,7 @@ func escolhe(gap: float) -> String:
 			lista.erase("golpe_chuva")
 			if laminas <= 0:
 				lista.erase("golpe_arremessa")
+				lista.erase("golpe_arranca")
 			if hp < full * 0.5 and not chovida and laminas < 6:
 				return "golpe_chuva"
 	return lista.pick_random() if lista else ""
@@ -209,11 +245,13 @@ func machucado() -> bool:
 
 func walk(d: float, to: Vector3, gap: float, dir: Vector3) -> Vector3:
 	ferida = maxf(ferida - d, 0)
+	bloqueou = maxf(bloqueou - d, 0)
 	if demo and state == "chase":
 		return puppet(d)
 	match state:
 		"spawn", "stagger":
-			if clock > (0.9 if state == "spawn" else 0.55):
+			if clock > (nasce_ if state == "spawn" else zonzo):
+				zonzo = 0.55
 				go("chase")
 		"empina":
 			if clock > corpo.dur("empina") * 0.9:
@@ -232,7 +270,7 @@ func walk(d: float, to: Vector3, gap: float, dir: Vector3) -> Vector3:
 				want = (dir + dir.cross(Vector3.UP) * side * clampf((gap - 5) * 0.05, 0, 0.5)).normalized()
 			if gap > k.reach * 0.55:
 				move = want * k.speed * (1.35 if kind == "espadachim" and laminas <= 0 else 1.0)
-			face(dir, d, 6)
+			face(dir, d, 6 if kind != "ginete" else 2.6)
 			if rest <= 0 and target.alive and absf(to.y) < 5.0 + k.tall:
 				var a := escolhe(gap)
 				if a and (gap < 8 or sees()):
@@ -260,11 +298,13 @@ func desfere(d: float, to: Vector3, gap: float, dir: Vector3) -> Vector3:
 	var g := corpo.golpe(move_id)
 	var fw := Vector3(sin(yaw), 0, cos(yaw))
 	if clock < g.de:
-		face(dir, d, 7)
+		if move_id != "golpe_coice":
+			face(dir, d, 7)
 		charge_dir = dir
-		ponto_ = corpo.osso(g.osso)
+		ponto_ = corpo.ponta(g.osso)
 	elif clock < g.ate + 0.03:
 		if move_id == "golpe_investida":
+			corpo.ritmo = 1.5
 			charge_dir = charge_dir.slerp(dir, 1 - exp(-0.7 * d)).normalized()
 			face(charge_dir, d, 12)
 			if fmod(clock, 0.1) < d:
@@ -285,7 +325,7 @@ func desfere(d: float, to: Vector3, gap: float, dir: Vector3) -> Vector3:
 		else:
 			wait(0.5, 1.3) if kind != "ogro" else wait(1.0, 2.0)
 		return Vector3.ZERO
-	if clock > g.de * 0.55 and clock < g.ate and gap > 1.6 * quanto:
+	if clock > g.de * (0.55 if move_id != "golpe_investida" else 0.97) and clock < g.ate and (gap > 1.6 * quanto or move_id == "golpe_investida"):
 		return (charge_dir if clock > g.de else fw) * q[3]
 	return Vector3.ZERO
 
@@ -294,13 +334,20 @@ func fere(g: Dictionary, q: Array) -> void:
 	## Machuca quem estiver no caminho do osso entre o quadro passado e este.
 	if g.raio <= 0 or q[2] <= 0:
 		return
-	var at := corpo.osso(g.osso)
-	var r: float = g.raio * quanto + 0.45
+	var at := corpo.ponta(g.osso)
+	var arma := corpo.tem_ponta(g.osso)
+	var mao := corpo.osso(g.osso) if arma else at
+	if move_id == "golpe_lingua":
+		mao = corpo.osso("corpo")
+	var r: float = g.raio * quanto * (0.5 if arma else 1.0) + 0.45
 	for p: Player in prey():
 		if p in levou:
 			continue
 		var c := p.global_position + Vector3.UP * 0.9
+		# O caminho da ponta desde o quadro passado, e a lamina inteira agora.
 		var n := Geometry3D.get_closest_point_to_segment(c, ponto_, at)
+		var n2 := Geometry3D.get_closest_point_to_segment(c, mao, at)
+		n = n if n.distance_to(c) < n2.distance_to(c) else n2
 		if n.distance_to(c) < r:
 			levou.append(p)
 			p.hit(dmg * q[2], global_position, q[4], Player.hot(k.glow))
@@ -316,8 +363,8 @@ func especial(g: Dictionary) -> void:
 	match move_id:
 		"golpe_fumaca":
 			fumaca()
-		"golpe_pilar":
-			var p := corpo.osso(g.osso)
+		"golpe_pilar", "golpe_crava":
+			var p := corpo.ponta(g.osso)
 			p = World.me.on(p.x, p.z)
 			Vfx.burst(World.me.biome.soil, p, 2.4, 20, 11)
 			Fx.ring(p + Vector3.UP * 0.3, NEVOA, 6, 0.5)
@@ -338,7 +385,7 @@ func especial(g: Dictionary) -> void:
 				s.dano = dmg
 				get_parent().add_child(s)
 				var mira := target.global_position + Vector3.UP * 0.7 + target.velocity * 0.25
-				s.lanca(corpo.osso("mao.D"), mira)
+				s.lanca(corpo.osso("arma"), mira)
 		"golpe_chuva":
 			chovida = true
 			var p := World.me.on(corpo.osso("mao.D").x, corpo.osso("mao.D").z)
@@ -353,10 +400,26 @@ func especial(g: Dictionary) -> void:
 
 func veste() -> void:
 	## Mostra nas costas so as espadas que restam.
+	var fora := 1 if espada and espada.visible else 0
 	for i in 6:
 		var m := corpo.peca("costas_%d" % (i + 1))
 		if m:
-			m.visible = i < laminas
+			m.visible = i < laminas - fora
+
+
+func empunha() -> void:
+	## A espada passa das costas para a mao enquanto ele corta ou arremessa.
+	if not espada:
+		return
+	var t := corpo.t
+	var sim := false
+	if not dead and laminas > 0:
+		match corpo.nome:
+			"golpe_arranca": sim = t > 0.62 and t < corpo.dur("golpe_arranca") - 0.1
+			"golpe_arremessa": sim = t > 0.18 and t < corpo.golpe("golpe_arremessa").de
+	if sim != espada.visible:
+		espada.visible = sim
+		veste()
 
 
 func recebe() -> void:
@@ -388,9 +451,10 @@ func fly(d: float, to: Vector3, gap: float, dir: Vector3) -> Vector3:
 	var alto := World.me.h(global_position.x, global_position.z) + 6.5
 	match state:
 		"spawn", "stagger":
-			if clock > 0.8:
+			if clock > maxf(0.8, nasce_ if state == "spawn" else 0.0):
+				nasce_ = 0.9
 				go("chase")
-			return Vector3.UP * 3.0
+			return Vector3.UP * (3.0 if clock > 0.5 else 0.0)
 		"wind":
 			ataca(move_id if move_id in GOLPES.gargula else "golpe_garra", dir)
 		"chase":
@@ -426,13 +490,15 @@ func vira(sim: bool) -> void:
 	pedra = sim
 	if sim:
 		velocity = Vector3(0, -30, 0)
-		corpo.play("pedra", 0.05)
+		corpo.petrifica(true)
+		corpo.play("queda" if corpo.real("queda") else "pedra", 0.12)
 		Sfx.at("crack", global_position, 0, 1.3)
 		Fx.zone(chao_, 3.6, 0.35, NEVOA)
 		state = "pedra"
 		clock = 0
 		Rede.mark(self)
 	else:
+		corpo.petrifica(false)
 		corpo.play("voa", 0.2)
 		velocity.y = 10
 		wait(1.2, 2.2)
@@ -447,6 +513,8 @@ func cai(d: float) -> void:
 		clock = 0
 		global_position.y = maxf(global_position.y, fundo)
 		var p := global_position
+		if corpo.real("impacto"):
+			corpo.play("impacto", 0.03, 1.0, 0.0, true)
 		Vfx.burst("pedra", p, 2.0, 18, 10)
 		Fx.jolt(0.6, p)
 		Sfx.at("stomp", p, 1, 1.2)
@@ -454,6 +522,8 @@ func cai(d: float) -> void:
 		for t: Player in prey():
 			if t.global_position.distance_to(p) < 3.8 * quanto:
 				t.hit(dmg * 1.3, p, 14)
+	if struck and clock > 0.8:
+		solta_pedra()
 	if struck and clock > 1.5 or clock > 4:
 		vira(false)
 
@@ -462,6 +532,10 @@ func _process(d: float) -> void:
 	super(d)
 	if dormindo and not dead and corpo:
 		corpo.animate(d, Vector3.ZERO)
+		if corpo.olhos:
+			corpo.olhos.fechado = true
+	if corpo and kind == "espadachim":
+		empunha()
 
 
 func go(s: String) -> void:
@@ -482,7 +556,9 @@ func follow(q: Dictionary) -> void:
 func arms(d: float) -> void:
 	if state in ["chase", "spawn"]:
 		var v := Vector2(velocity.x, velocity.z).length()
-		if kind == "gargula":
+		if state == "spawn" and corpo.nome == "acorda" or bloqueou > 0 and corpo.nome == "bloqueio":
+			pass
+		elif kind == "gargula":
 			corpo.play("voa")
 		elif ferida > 0.2:
 			corpo.play("ferido", 0.08)
@@ -496,10 +572,12 @@ func arms(d: float) -> void:
 			else:
 				corpo.play("correr", 0.2, clampf(v / corrida, 0.6, 1.8))
 	elif state == "stagger":
-		corpo.play("ferido", 0.08)
+		corpo.play("tonto" if zonzo > 1 and corpo.real("tonto") else "ferido", 0.08)
 	if corpo.olhos:
 		corpo.olhos.alvo = target if friend < 0 else null
 		corpo.olhos.peso_cabeca = 0.0 if state == "hit" else 1.0
+		if not dormindo and not corpo.rocha:
+			corpo.olhos.fechado = false
 	if flies():
 		corpo.animate(d, velocity)
 	if kind != "mimico" and randf() < d * 2.0:
@@ -517,8 +595,22 @@ func die() -> void:
 		if (s as Lamina).dono == self:
 			(s as Lamina).some()
 	corpo.show_flash(0)
-	corpo.curl = 1
+	if espada:
+		espada.visible = false
 	corpo.play("morrer", 0.1)
+	if corpo.olhos:
+		corpo.olhos.morre()
+	else:
+		corpo.curl = 1
+	if kind == "gargula":
+		# Vira pedra ao cair e se parte.
+		get_tree().create_timer(0.45, false).timeout.connect(func():
+			if is_instance_valid(corpo):
+				corpo.petrifica(true))
+		get_tree().create_timer(1.62, false).timeout.connect(func():
+			if is_instance_valid(corpo):
+				Vfx.burst("pedra", corpo.osso("peito"), 2.2, 26, 9)
+				Sfx.at("crack", corpo.osso("peito"), 4, 0.8))
 	Sfx.at("die", global_position, -3, tone())
 	Fx.sparks(mid(), NEVOA, 24, 8, 0.11, 0.8)
 	for i in 10:

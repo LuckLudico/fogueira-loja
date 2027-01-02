@@ -16,7 +16,7 @@ var turno := 0.0               # quanto tempo luta no chao antes de subir de nov
 var rendido := false
 var poupado := false           # ja foi poupado por alguem deste grupo
 var passou := {}               # quem esteve embaixo da rasante: vida antes
-var veia := StandardMaterial3D.new()
+var veias: Array[StandardMaterial3D] = []
 var marcas: Array[Dictionary] = []     # espinhos de nevoa
 
 
@@ -33,9 +33,15 @@ func nasce() -> void:
 	if demo:
 		go("chase")
 		return
+	if Campo.me:
+		Campo.me.bicho = self
 	var w := World.me as Reino
-	global_position = solo() + Vector3.UP * (w.punho if w else 60.0)
+	if w:
+		w.luta = true
+	global_position = w.ninho.origin if w and w.espada else solo() + Vector3.UP * (w.punho if w else 60.0)
 	yaw = 0
+	clareia()
+	corpo.soft = 0.55
 	act = "desce"
 	go("desce")
 	corpo.play("desce", 0.0, 1.0, 0.0, true)
@@ -110,7 +116,12 @@ func pensa(d: float) -> void:
 	match state:
 		"desce":
 			velocity = Vector3.ZERO
+			# Comeca deitado na inclinacao da espada e se endireita ao soltar.
+			var w := World.me as Reino
+			if w and w.espada:
+				corpo.quaternion = w.ninho.basis.get_rotation_quaternion().slerp(Quaternion.IDENTITY, smoothstep(0.6, 2.0, clock))
 			if clock > corpo.dur("desce"):
+				corpo.quaternion = Quaternion.IDENTITY
 				# A animacao terminou adiante: o corpo assume o lugar no mesmo quadro.
 				global_position += Basis(Vector3.UP, yaw) * corpo.fim("desce")
 				alvo_ = solo() + Vector3(0, 14, 44)
@@ -210,19 +221,26 @@ func vira_fase() -> void:
 
 
 func sangra() -> void:
-	## Ultima fase: as veias da espada acendem por baixo das escamas.
-	var tex := "res://assets/world/reino41/alvorn_veia.png"
-	veia.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	veia.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	veia.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	veia.albedo_color = Color(1.0, 0.12, 0.06, 0.0)
-	if ResourceLoader.exists(tex):
-		veia.albedo_texture = load(tex)
+	## Ultima fase: as veias da espada acendem por baixo das escamas, asas e cabeca.
 	for m in corpo.meshes:
-		if not m.name.begins_with("olho"):
-			m.material_overlay = veia
-	var liso := not ResourceLoader.exists(tex)
-	create_tween().tween_property(veia, "albedo_color:a", 0.16 if liso else 1.0, 2.0)
+		if m.name.begins_with("olho") or not m.mesh:
+			continue
+		for i in m.mesh.get_surface_count():
+			var pele := m.get_surface_override_material(i) as BaseMaterial3D
+			var nome_ := m.mesh.surface_get_material(i).resource_name if m.mesh.surface_get_material(i) else ""
+			var tex := "res://assets/world/reino41/alvorn_veia%s.png" % {"asa": "_asa", "cranio": "_cranio"}.get(nome_, "")
+			if not pele or nome_ not in ["corpo", "asa", "cranio"] or not ResourceLoader.exists(tex):
+				continue
+			var v := StandardMaterial3D.new()
+			v.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			v.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			v.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+			v.cull_mode = pele.cull_mode
+			v.albedo_color = Color(2.3, 0.20, 0.09, 0.0)
+			v.albedo_texture = load(tex)
+			pele.next_pass = v
+			veias.append(v)
+			create_tween().tween_property(v, "albedo_color:a", 1.0, 2.0)
 
 
 func sobe() -> void:
@@ -245,6 +263,8 @@ func pouso(_d: float) -> void:
 	if clock > 1.42 and not struck:
 		struck = true
 		quake(global_position, 13, 2.0)
+		if Campo.me:
+			Campo.me.onda(global_position, 62, 2.6, 7.0)
 	if clock > corpo.dur("pousa"):
 		turno = 18.0 if fase > 1 else INF
 		wait(0.5, 0.9)
@@ -317,6 +337,9 @@ func golpe_(d: float, dir: Vector3) -> void:
 			Sfx.at("rugido", head_at(), 14, 0.7)
 			Fx.jolt(0.8)
 			Fx.ring(head_at(), Jurado.NEVOA if fase == 3 else GELO, 30, 0.8)
+			if Campo.me:
+				var b_ := head_at()
+				Campo.me.onda(World.me.on(b_.x, b_.z), 48, 1.6)
 		if act == "espinhos" and t > 1.0 and reps < 3 and t > 1.0 + reps * 0.8:
 			reps += 1
 			for p: Player in prey():
@@ -353,6 +376,8 @@ func golpe_(d: float, dir: Vector3) -> void:
 		struck = true
 		if act in ["pata_e", "pata_d"]:
 			quake(corpo.osso(g.osso), 5, 1.0)
+			if Campo.me:
+				Campo.me.onda(corpo.osso(g.osso), 15, 1.9, 2.4)
 	if t > corpo.dur(act):
 		wait(0.7, 1.4) if fase < 3 else wait(0.3, 0.8)
 
@@ -364,6 +389,8 @@ func alcance(a: String) -> float:
 
 func vento() -> void:
 	Sfx.at("asa", mid(), 8, 0.6)
+	if Campo.me:
+		Campo.me.onda(global_position, 46, 2.9, 3.0)
 	Fx.ring(global_position + Vector3.UP, GELO, 18, 0.5)
 	for i in 24:
 		var a := i * TAU / 24
@@ -383,11 +410,15 @@ func fogo(d: float) -> void:
 	var chao := World.me.on(boca.x + fr.x * longe, boca.z + fr.z * longe)
 	var v := (chao - boca).normalized()
 	var cor := Color(1.0, 0.25, 0.12) if fase == 3 else GELO
-	for i in 3:
-		Vfx.puff(boca + Vfx.around(v, 0.5) * 0.6, (v + Vfx.around(v, 0.6) * 0.16) * randf_range(30, 40), 0.8, 4.0, 0.75, cor, true, 0.4, 0.8)
+	jorra(boca, v, boca.distance_to(chao) + 9.0)
+	# O que bate no chao corre rente, branco ou vermelho como a chama.
+	var brasa := Color(2.3, 0.42, 0.16) if fase == 3 else Color(1.45, 1.75, 2.35)
 	for i in 2:
-		Vfx.puff(chao + Vector3.UP * 0.6, (fr + Vfx.around(Vector3.UP, 1.2) * 0.3) * randf_range(14, 24), 1.2, 4.2, 0.6, cor, true, 1.2, 0.6)
+		Vfx.puff(chao + Vector3.UP * 0.5, (fr + Vfx.around(Vector3.UP, 1.2) * 0.3) * randf_range(14, 24), 0.4, 1.5, 0.42, brasa, false, 1.2, 0.8)
+	Fx.sparks(boca + v * 3, brasa, 3, 24, 0.10, 0.7, v, 16, 0.5)
 	Fx.lamp(boca + v * 8, cor, 26, 4, 0.12)
+	if fmod(clock, 0.14) < d and Campo.me:
+		Campo.me.queima(chao, 3.4)
 	if fmod(clock, 0.14) < d:
 		Sfx.at("starfire", boca, 2, 0.6)
 		World.me.soot(chao, 3.0, 2)
@@ -405,6 +436,81 @@ func fogo(d: float) -> void:
 		if (rente or f > 0 and f < 40 and (q - v * f).length() < 1.6 + f * 0.15) and queima.get(p, 0.0) < clock_all:
 			queima[p] = clock_all + 0.35
 			p.hit(dmg * 0.42, boca, 4, true)
+
+
+# O sopro: um cone de chama com volume, preso na boca.
+var jato: MeshInstance3D
+var jato_mat: ShaderMaterial
+var jato_em := -9.0            # ultimo instante em que saiu fogo
+var jato_de := -9.0            # quando este sopro comecou
+
+
+func jorra(boca: Vector3, v: Vector3, longo: float) -> void:
+	if not jato:
+		jato = MeshInstance3D.new()
+		jato.mesh = BoxMesh.new()
+		jato_mat = ShaderMaterial.new()
+		jato_mat.shader = load("res://shaders/sopro.gdshader")
+		jato_mat.set_shader_parameter("blot", load("res://assets/world/noise.png"))
+		jato.material_override = jato_mat
+		jato.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		jato.top_level = true
+		jato.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		add_child(jato)
+	if clock_all - jato_em > 0.3:
+		jato_de = clock_all
+	jato_em = clock_all
+	var raio := 1.7 + longo * 0.13
+	var c := jato.mesh as BoxMesh
+	c.size = Vector3(raio * 2.7, raio * 2.7, longo)
+	jato.global_transform = Transform3D(Basis.looking_at(-v, Vector3.UP if absf(v.y) < 0.95 else Vector3.RIGHT), boca)
+	jato.custom_aabb = AABB(Vector3(-raio, -raio, -1) * 1.35, Vector3(raio * 2.7, raio * 2.7, longo + 3))
+	jato_mat.set_shader_parameter("longo", longo)
+	jato_mat.set_shader_parameter("raio", raio)
+	if fase == 3:
+		jato_mat.set_shader_parameter("nucleo", Vector3(3.0, 1.75, 0.95))
+		jato_mat.set_shader_parameter("meio", Vector3(2.3, 0.30, 0.08))
+		jato_mat.set_shader_parameter("borda", Vector3(0.55, 0.02, 0.015))
+
+
+func apaga_jato() -> void:
+	## A chama corre ate a ponta e, quando a boca fecha, o resto vai embora com ela.
+	if not jato:
+		return
+	var fim_ := clock_all - jato_em
+	jato.visible = fim_ < 0.45
+	jato_mat.set_shader_parameter("anda", clampf((clock_all - jato_de) / 0.35, 0.0, 1.0) * 1.16)
+	jato_mat.set_shader_parameter("solta", 0.0 if fim_ < 0.06 else fim_ / 0.40 * 1.2)
+
+
+func clareia() -> void:
+	## Branco de verdade: no ceu vermelho as escamas ainda guardam um resto de luz fria.
+	for m in corpo.meshes:
+		if m.name.begins_with("olho") or not m.mesh:
+			continue
+		for i in m.mesh.get_surface_count():
+			var de := m.mesh.surface_get_material(i) as BaseMaterial3D
+			if not de:
+				continue
+			var q := de.duplicate() as BaseMaterial3D
+			q.emission_enabled = true
+			q.emission = Color(0.80, 0.90, 1.0)
+			q.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+			q.emission_texture = de.albedo_texture
+			q.emission_energy_multiplier = 0.14
+			m.set_surface_override_material(i, q)
+
+
+func afasta() -> void:
+	## Rendido ele vira cenario: ninguem fica dentro do corpo.
+	for p: Player in target.game.squad if target and target.game else []:
+		if p.remote or p.frozen or not p.is_inside_tree():
+			continue
+		var u := clampf((p.global_position - global_position).dot(rumo()), -9.0, 13.0)
+		var fora := (p.global_position - global_position - rumo() * u) * Vector3(1, 0, 1)
+		var r := 3.6 if u < 5.0 else 2.0
+		if fora.length() < r and p.global_position.y - global_position.y < 7.0:
+			p.global_position += (fora.normalized() if fora.length() > 0.05 else rumo().cross(Vector3.UP)) * minf(r - fora.length(), 0.25)
 
 
 var queima := {}
@@ -470,6 +576,8 @@ func rasante_(d: float) -> void:
 	if rest_ > 24:
 		for i in 4:
 			Vfx.puff(boca, (bate_ - boca).normalized() * 24 + Vfx.around(Vector3.UP, 1.5) * 3, 0.8, 3.6, 0.7, GELO if fase < 3 else Color(1, 0.25, 0.12), true, 0.5, 0.8)
+		if fmod(clock, 0.09) < d and Campo.me:
+			Campo.me.queima(bate_, 3.6)
 		for p: Player in prey():
 			var o := p.global_position - bate_
 			if Vector2(o.x, o.z).length() < 4.6 and o.y < 6:
@@ -543,7 +651,8 @@ func die() -> void:
 	marcas.clear()
 	killed.emit(self)
 	corpo.show_flash(0)
-	create_tween().tween_property(veia, "albedo_color:a", 0.0, 3.0)
+	for v in veias:
+		create_tween().tween_property(v, "albedo_color:a", 0.0, 3.0)
 	Fx.hitstop(260)
 	Fx.jolt(1.0)
 	Sfx.at("rugido", mid(), 12, 0.5)
@@ -552,11 +661,17 @@ func die() -> void:
 	if global_position.y > y + 1:
 		corpo.play("cai", 0.1)
 		t.tween_property(self, "global_position:y", y, clampf(sqrt((global_position.y - y) / 14.0), 0.3, 2.0)).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-		t.tween_callback(func(): Vfx.burst(World.me.biome.soil, global_position, 7, 40, 26))
+		t.tween_callback(func():
+			Vfx.burst(World.me.biome.soil, global_position, 7, 40, 26)
+			if Campo.me:
+				Campo.me.onda(global_position, 55, 2.4, 6.0))
 	t.tween_callback(func(): corpo.play("rende", 0.3, 1.0, 0.0, true))
 
 
 func _process(d: float) -> void:
 	super(d)
+	apaga_jato()
+	if rendido:
+		afasta()
 	if rendido and corpo.nome == "rende" and corpo.t > corpo.dur("rende") - 0.05:
 		corpo.play("rende", 0.4, 1.0, 3.0, true)

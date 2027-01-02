@@ -13,6 +13,7 @@ var voto_ := ""                   # escolha em andamento
 var voto_t := 0.0
 var opcoes: Array[Interact] = []
 var conta := 0.0
+var soprou := false
 
 
 static func born(g: Game, mundo: Reino) -> Juramento:
@@ -30,6 +31,8 @@ func _ready() -> void:
 	boneco = Corpo.novo("alvorn")
 	add_child(boneco)
 	boneco.position = Vector3.UP * w.punho
+	if w.espada:
+		boneco.global_transform = w.ninho      # dorme na inclinacao da espada
 	boneco.play("enrolado", 0.0)
 	lamp = OmniLight3D.new()
 	lamp.light_color = Jurado.NEVOA
@@ -95,7 +98,7 @@ func badalada(n: int) -> void:
 	var o := global_position
 	Cena.passa(game, 3.4, func(f: Filme, _p: Player, t: float):
 		var a := 0.9 + n * 1.3 + t * 0.06
-		f.look(_p, o + Vector3(cos(a) * 92, w.punho * 0.72, sin(a) * 92), o + Vector3.UP * (w.punho * (0.92 - 0.02 * t)), 46 - t * 1.5))
+		f.look(_p, w.na_lamina(w.punho * 0.9) + Vector3(cos(a) * 84, 6, sin(a) * 84), w.na_lamina(w.punho * (1.08 - 0.02 * t)), 46 - t * 1.5))
 
 
 func kindle() -> void:
@@ -120,7 +123,7 @@ func desceu(b: Alvorn) -> void:
 			return
 		var c := b.mid()
 		if t < 3.5:
-			f.look(p, o + Vector3(44, w.punho + 12 - t * 4, 62), c, 48)
+			f.look(p, w.na_lamina(w.punho) + Vector3(44, 12 - t * 4, 62), c, 48)
 		else:
 			f.look(p, w.on(o.x + 9, o.z + 74) + Vector3.UP * 3.2, c, 62),
 		func():
@@ -201,10 +204,10 @@ func chegada() -> void:
 		var u := smoothstep(0, 7.5, t)
 		if t < 4.2:
 			var from := s + Vector3(34 - 30 * u, 7 + 26 * u, 26 - 60 * u)
-			f.look(p, from, o + Vector3.UP * (w.punho * lerpf(0.25, 0.6, u)), 55)
+			f.look(p, from, w.na_lamina(w.punho * lerpf(0.25, 0.6, u)), 55)
 		else:
 			var a := 0.7 + (t - 4.2) * 0.09
-			f.look(p, o + Vector3(sin(a) * 78, w.punho + 20, cos(a) * 78), o + Vector3.UP * (w.punho + 2), 44),
+			f.look(p, w.na_lamina(w.punho) + Vector3(sin(a) * 74, 24, cos(a) * 74), w.na_lamina(w.punho + 12), 44),
 		func(): game.tell("Reino do Juramento", "Três sinos prendem a espada"))
 
 
@@ -216,6 +219,10 @@ func _process(d: float) -> void:
 			boneco.olhos.alvo = game.player
 	lamp.light_energy = 2.4 + sin(clock * 1.7) * 0.7
 	if abriu > 0 and abriu < 1:
+		if not soprou and Campo.me:
+			# A nevoa se abre de dentro para fora e leva as petalas junto.
+			soprou = true
+			Campo.me.onda(w.jura(), 120, 2.4)
 		abriu = minf(abriu + d * 0.35, 1)
 		w.muro.set_shader_parameter("abre", abriu)
 		if abriu >= 1:

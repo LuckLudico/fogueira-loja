@@ -1038,9 +1038,7 @@ func povoa() -> void:
 	for q: Array in hora:
 		for i: int in q[2]:
 			var o := w.lugar(q[1])
-			var a := randf() * TAU
-			var r := 14.0 if q[1] == "vila" else 34.0 + randf() * 14.0
-			var p := w.on(o.x + cos(a) * r, o.y + sin(a) * r)
+			var p := vago_(w, o, 12.0 if q[1] == "vila" else 32.0, 26.0 if q[1] == "vila" else 54.0, 1.5 if q[0] == "mimico" else 2.3)
 			var f := Foe.born(q[0]) as Jurado
 			f.dormindo = true
 			f.posto = true
@@ -1054,6 +1052,28 @@ func povoa() -> void:
 		f.setup("ogro", coef(), player, coef())
 		f.position = w.on(o.x + x, o.y - 84) + Vector3.UP * 0.3
 		arma_(f)
+
+
+func vago_(w: Reino, o: Vector2, de: float, ate: float, folga: float) -> Vector3:
+	## Lugar em volta de uma construcao onde o corpo cabe inteiro, sem parede no meio e com chao quase plano.
+	var bola := SphereShape3D.new()
+	bola.radius = folga
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = bola
+	q.collision_mask = 1
+	var p := Vector3.ZERO
+	for i in 40:
+		var a := randf() * TAU
+		var r := lerpf(de, ate, sqrt(randf())) + i * 0.4
+		p = w.on(o.x + cos(a) * r, o.y + sin(a) * r)
+		q.transform = Transform3D(Basis.IDENTITY, p + Vector3.UP * (folga + 0.7))
+		if w.up(p.x, p.z).y < 0.93 or not w.get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty():
+			continue
+		# Dentro de uma casa fechada tambem nao: por cima tem de estar aberto.
+		var raio := PhysicsRayQueryParameters3D.create(p + Vector3.UP * 60, p + Vector3.UP * 1.0, 1)
+		if w.get_world_3d().direct_space_state.intersect_ray(raio).is_empty():
+			return p
+	return p
 
 
 func arma_(f: Foe) -> void:
@@ -1075,10 +1095,31 @@ func fase_alvorn(n: int) -> void:
 	tell("Ele sobe" if n == 2 else "A espada fala por ele", "Derrube Alvorn com o próprio raio" if n == 2 else "As veias da Jura acenderam")
 	if n == 3:
 		b.sangra()
+	var giro := [0.35]             # lista: a cena guarda copia de numero solto, e a escolha se perderia
 	Cena.passa(self, 2.6, func(f: Filme, p: Player, t: float):
 		if is_instance_valid(b):
-			var v := b.rumo()
-			f.look(p, b.head_at() + v * (19 - t * 2) + v.cross(Vector3.UP) * 7 + Vector3.UP * 1.5, b.head_at(), 50))
+			if t < 0.05 or tapada_(b, giro[0]):
+				giro[0] = livre_(b)
+			var v := b.rumo().rotated(Vector3.UP, giro[0])
+			f.look(p, b.head_at() + v * (20 - t * 2) + Vector3.UP * 1.5, b.head_at(), 50))
+
+
+func livre_(b: Alvorn) -> float:
+	## De que lado olhar para a cabeca dele sem a espada na frente.
+	for a: float in [0.35, -0.35, 0.8, -0.8, 1.25, -1.25, 1.8, -1.8, 2.5, -2.5]:
+		if not tapada_(b, a):
+			return a
+	return 0.35
+
+
+func tapada_(b: Alvorn, a: float) -> bool:
+	var w := world as Reino
+	var v := b.rumo().rotated(Vector3.UP, a)
+	for i in 9:
+		var q := b.head_at() + v * 20.0 * i / 8.0
+		if q.distance_to(w.na_lamina(q.y - w.jura().y)) < 9.5:
+			return true
+	return false
 
 
 func twin_of(a: Apex, b: Apex) -> void:

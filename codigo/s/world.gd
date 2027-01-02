@@ -653,6 +653,7 @@ func heaven(d: float) -> void:
 		env.ambient_light_color = Color(0.52, 0.40, 0.45)
 		env.fog_light_color = Color(0.24, 0.016, 0.022)
 	env.fog_density = mist_ * (1 + 0.9 * rain_)
+	clima_proprio()
 	if is_instance_valid(Tormenta.me) and Tormenta.me.world == self:
 		Tormenta.me.tint(env, sun, mist_)
 	env.ssr_enabled = Cfg.v.mirror > 0 and is_instance_valid(Clima.me) and Clima.me.wet > 0.1
@@ -1090,6 +1091,11 @@ func expose(x: float, z: float, r: float) -> bool:
 
 func bare_at(x: float, z: float) -> bool:
 	return bare.size() > 0 and bare[clampi(int((z + SIZE / 2) * BARE / SIZE), 0, BARE - 1) * BARE + clampi(int((x + SIZE / 2) * BARE / SIZE), 0, BARE - 1)] > 110
+
+
+func clima_proprio() -> void:
+	## Cada mundo pode tingir o ceu depois da conta do dia e da noite.
+	pass
 
 
 func show_bare() -> void:
@@ -2960,7 +2966,7 @@ func ruin() -> ShaderMaterial:
 	mat.set_shader_parameter("det_b", load("res://assets/world/detalhe_b.png"))
 	mat.set_shader_parameter("fine_", load("res://assets/world/detalhe.png"))
 	mat.set_shader_parameter("moss", (biome.grass_a as Color).lerp(biome.grass_b, 0.5) if biome.soil != "neve" else Color(0.93, 0.96, 1.0))
-	mat.set_shader_parameter("moss_k", {neve = 0.95, areia = 0.45, sangue = 0.4}.get(biome.soil, 0.34 if biome.name == "Planalto Rubro" else 0.8))
+	mat.set_shader_parameter("moss_k", {neve = 0.95, areia = 0.45, sangue = 0.4}.get(biome.soil, {"Planalto Rubro": 0.34, "Reino do Juramento": 0.42}.get(biome.name, 0.8)))
 	# Cor, normal e altura: so concreto, tijolo e lataria da Terra. Pedra fica com a cara de sempre.
 	if biome.name != "Terra":
 		return mat

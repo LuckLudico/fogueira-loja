@@ -143,7 +143,7 @@ func die() -> void:
 	if kind == "corda":
 		Sfx.at("crack", mid(), 4, 1.4)
 		if b:
-			(b as Carrasco).cortou()
+			(b as Carrasco).cortou(n)
 	elif b:
 		(b as Alvorn).devolve(mid())
 	killed.emit(self)

@@ -21,6 +21,8 @@ const LACO := ["parado", "andar", "anda", "correr", "voa", "plana", "rasante", "
 var ficha := {}
 var medida := {}
 var toca: AnimationPlayer
+var lingua := -2                  # osso da lingua do mimico; -1 quando nao ha
+var guarda := 1.0
 var esq: Skeleton3D
 var nome := ""                     # animacao de agora
 var t := 0.0                       # segundos dela
@@ -29,6 +31,10 @@ var nos := {}                      # boneco provisorio: nome -> no
 var olhos: Olhos
 var capa: StandardMaterial3D       # clarao de dano por cima de tudo
 var sumiu := 0.0
+var vez := {}                      # apelido -> animacao do modelo sorteada desta vez
+var fila: Array = []               # animacoes que vem depois da atual (golpe feito de pedacos)
+var pontas := {}                   # osso -> ponta da arma, no espaco do osso
+var rocha := false                 # gargula de pedra
 
 
 static func tem(quem: String) -> bool:
@@ -95,10 +101,34 @@ func de_verdade() -> void:
 			toca.get_animation(a).loop_mode = Animation.LOOP_LINEAR if laco(curta) else Animation.LOOP_NONE
 	if esq:
 		olhos = Olhos.liga(esq, id)
+		for o: String in ficha.get("pontas", {}):
+			var i := esq.find_bone(o)
+			var q: Array = ficha.pontas[o]
+			if i >= 0:
+				pontas[o] = esq.get_bone_global_rest(i).affine_inverse() * Vector3(q[0], q[1], q[2])
 
 
 func laco(a: String) -> bool:
-	return ficha.get("anim", {}).get(a, {}).get("laco", a in LACO)
+	return dado(a).get("laco", a in LACO)
+
+
+func certo(a: String, sorteia := false) -> String:
+	## O codigo fala "golpe_corte"; o modelo pode ter "corte" e "corte2". Sorteia uma a cada golpe.
+	var q: Variant = ficha.get("apelidos", {}).get(a)
+	if q is String:
+		return q
+	if q is Array and q.size() > 0:
+		if sorteia or a not in vez:
+			vez[a] = q.pick_random()
+		return vez[a]
+	return a
+
+
+func dado(a: String) -> Dictionary:
+	var j: Variant = ficha.get("junta", {}).get(a)
+	if j is Dictionary:
+		return j
+	return ficha.get("anim", {}).get(certo(a), {})
 
 
 func peca(quem: String) -> MeshInstance3D:
@@ -113,6 +143,7 @@ func peca(quem: String) -> MeshInstance3D:
 func real(a: String) -> String:
 	if not toca:
 		return ""
+	a = certo(a)
 	if toca.has_animation(a):
 		return a
 	for q: String in toca.get_animation_list():
@@ -127,6 +158,13 @@ func play(a: String, mix := 0.18, vel := 1.0, de := 0.0, forca := false) -> void
 		return
 	nome = a
 	t = de
+	fila.clear()
+	var j: Variant = ficha.get("junta", {}).get(a)
+	if j is Dictionary:
+		fila = (j.seq as Array).duplicate()
+		a = fila.pop_front()
+	else:
+		a = certo(a, de <= 0.0)
 	var r := real(a)
 	if r:
 		toca.play(r, mix)
@@ -135,7 +173,7 @@ func play(a: String, mix := 0.18, vel := 1.0, de := 0.0, forca := false) -> void
 
 func dur(a := "") -> float:
 	a = a if a else nome
-	var f: Dictionary = ficha.get("anim", {}).get(a, {})
+	var f := dado(a)
 	if "dur" in f:
 		return f.dur
 	if a in medida.anim:
@@ -146,7 +184,7 @@ func dur(a := "") -> float:
 
 func golpe(a: String) -> Dictionary:
 	## {de, ate, osso, raio} do golpe desta animacao.
-	var f: Dictionary = ficha.get("anim", {}).get(a, {})
+	var f := dado(a)
 	if "golpe" in f:
 		return {de = float(f.golpe[0]), ate = float(f.golpe[1]), osso = f.get("osso", ""), raio = float(f.get("raio", 1.5))}
 	var m: Array = medida.anim.get(a, [1.2, 0.4, 0.7, "", 1.5])
@@ -165,13 +203,79 @@ func osso(quem: String) -> Vector3:
 	return body.global_transform * Vector3(0, tall * 0.55, tall * 0.25)
 
 
+func ponta(quem: String) -> Vector3:
+	## Ponta da arma deste osso; sem arma, o proprio osso.
+	if esq:
+		var n: Variant = ficha.get("ossos", {}).get(quem, quem)
+		if n is String and n in pontas:
+			return esq.global_transform * (esq.get_bone_global_pose(esq.find_bone(n)) * (pontas[n] as Vector3))
+	return osso(quem)
+
+
+func tem_ponta(quem: String) -> bool:
+	var n: Variant = ficha.get("ossos", {}).get(quem, quem)
+	return n is String and n in pontas
+
+
+func prende(quem: String) -> Node3D:
+	## No que acompanha um osso (para prender cordas e armas).
+	var at := BoneAttachment3D.new()
+	at.bone_name = ficha.get("ossos", {}).get(quem, quem)
+	esq.add_child(at)
+	return at
+
+
+func petrifica(sim: bool) -> void:
+	## Troca a pele por pedra, sem perder o relevo do modelo.
+	if rocha == sim:
+		return
+	rocha = sim
+	for m in meshes:
+		if not is_instance_valid(m) or not m.mesh:
+			continue
+		for i in m.mesh.get_surface_count():
+			if not sim:
+				m.set_surface_override_material(i, null)
+				continue
+			var de := m.mesh.surface_get_material(i) as BaseMaterial3D
+			if not de:
+				continue
+			var p := de.duplicate() as BaseMaterial3D
+			p.albedo_color = Color(0.62, 0.63, 0.64)
+			p.albedo_texture = pedra_(de.albedo_texture)
+			p.metallic = 0.0
+			p.metallic_texture = null
+			p.roughness = 1.0
+			p.emission_enabled = false
+			m.set_surface_override_material(i, p)
+
+
+static var pedras := {}
+
+
+static func pedra_(de: Texture2D) -> Texture2D:
+	## A mesma pintura, quase sem cor e mais clara. Guardada: so e feita uma vez.
+	if not de:
+		return null
+	if de not in pedras:
+		var im := de.get_image()
+		if im.is_compressed():
+			im.decompress()
+		im.clear_mipmaps()
+		im.resize(mini(im.get_width(), 1024), mini(im.get_height(), 1024), Image.INTERPOLATE_BILINEAR)
+		im.adjust_bcs(1.35, 0.75, 0.08)
+		im.generate_mipmaps()
+		pedras[de] = ImageTexture.create_from_image(im)
+	return pedras[de]
+
+
 func tem_osso(quem: String) -> bool:
 	return esq != null and esq.find_bone(ficha.get("ossos", {}).get(quem, quem)) >= 0 or quem in nos
 
 
 func fim(a: String) -> Vector3:
 	## Quanto a animacao desloca o corpo ate o ultimo quadro.
-	var f: Variant = ficha.get("anim", {}).get(a, {}).get("fim")
+	var f: Variant = dado(a).get("fim")
 	if f is Array and f.size() == 3:
 		return Vector3(f[0], f[1], f[2])
 	return {decola = Vector3(0, 14, 0), desce = Vector3(0, 20, 18)}.get(a, Vector3.ZERO)
@@ -189,20 +293,30 @@ func animate(d: float, vel: Vector3, _floor_y := true) -> void:
 	time += d
 	going = lerpf(going, 1.0 if Vector2(vel.x, vel.z).length() > 0.6 else 0.0, 1 - exp(-9 * d))
 	t += d * ritmo
+	if fila and toca and toca.current_animation_position >= toca.current_animation_length - 0.02:
+		var r := real(fila.pop_front())
+		if r:
+			toca.play(r, 0.08)
 	if toca and toca.is_playing():
 		toca.advance(d * ritmo)
 	if esq:
+		if lingua < -1:
+			lingua = esq.find_bone("lingua1") if esq.find_bone("tampa") >= 0 else -1
+		if lingua >= 0:
+			# De tampa fechada a lingua do mimico nao cabe dentro: fica recolhida ate ele acordar.
+			guarda = move_toward(guarda, 0.03 if nome == "dorme" else 1.0, d * 5.0) if t > 0.05 or nome != "dorme" else 0.03
+			esq.set_bone_pose_scale(lingua, Vector3.ONE * guarda)
 		var i := esq.find_bone("cabeca")
 		if i >= 0:
 			head.global_position = esq.global_transform * esq.get_bone_global_pose(i).origin
 	elif nos:
 		pose()
-	if olhos and curl > 0:
+	if olhos and curl > 0 or rocha and olhos:
 		olhos.fechado = true
 
 
 func show_flash(v: float) -> void:
-	capa.albedo_color.a = v * 0.5 * soft
+	capa.albedo_color.a = v * 0.24 * soft
 	for m in meshes:
 		if is_instance_valid(m):
 			m.material_overlay = capa if v > 0.01 else null

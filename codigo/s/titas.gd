@@ -80,7 +80,7 @@ func _exit_tree() -> void:
 
 
 func monta(w: World, mostra: bool) -> void:
-	var f := PASTA + id
+	var f := arquivo(id)
 	var escala := global_basis.get_scale().x if is_inside_tree() else 1.0
 	for k: String in Lib.parts(f):
 		if not k.begins_with(id + "__"):

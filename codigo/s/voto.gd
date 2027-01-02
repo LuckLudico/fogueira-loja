@@ -53,6 +53,15 @@ func _ready() -> void:
 		b.dead = true
 		b.rendido = true
 		b.corpo.play("rende", 0.0, 1.0, 3.0, true)
+	if qual == "jura_leva":
+		# Enquanto a tela esta preta ele sai da frente da espada: as duas cenas precisam ver os dois.
+		var s := j.global_position
+		var v := (b.global_position - s) * Vector3(1, 0, 1)
+		if v.length() < 40 or v.z > 0 and absf(v.x) < 24:
+			b.global_position = j.w.on(s.x - 42, s.z + 6)
+			b.yaw = 0.5
+			b.rig.rotation.y = b.yaw
+			b.reset_physics_interpolation()
 	o = b.global_position
 	frente = Vector3(sin(b.yaw), 0, cos(b.yaw))
 	var i := 0
@@ -203,9 +212,10 @@ func poupa(d: float) -> void:
 		var s := j.global_position
 		var u := clampf((t - 11) / 7.5, 0, 1)
 		var g := u * 4.4
-		var topo := s + Vector3.UP * (j.w.punho + 3)
+		var eixo: Vector3 = j.w.na_lamina(j.w.punho) - s
+		var topo: Vector3 = s + eixo
 		if u < 1:
-			var p := s + Vector3(sin(g) * lerpf(46, 2, u), lerpf(16, j.w.punho + 3, u), cos(g) * lerpf(46, 2, u))
+			var p := s + Vector3(eixo.x, 0, eixo.z) * u + Vector3(sin(g) * lerpf(46, 2, u), lerpf(16, j.w.punho, u), cos(g) * lerpf(46, 2, u))
 			var v := p - b.global_position
 			if v.length() > 0.01 and uma("x%d" % int(t * 60)):
 				b.yaw = lerp_angle(b.yaw, atan2(v.x, v.z), 1 - exp(-5 * d))
@@ -213,9 +223,11 @@ func poupa(d: float) -> void:
 		elif uma("pousou"):
 			b.global_position = topo
 			c.play("enrolado", 0.6)
+			if j.w.espada:
+				c.global_transform = j.w.ninho
 		var k := 1 - exp(-(t - 11) / 12.0)
 		cam.fov = 52
-		cam.look_at_from_position(s + Vector3(70 + 70 * k, 8 + 90 * k, 120 + 90 * k), s + Vector3.UP * lerpf(30, j.w.punho * 0.72, u))
+		cam.look_at_from_position(s + Vector3(70 + 70 * k, 8 + 90 * k, 120 + 90 * k), j.w.na_lamina(lerpf(30, j.w.punho * 0.72, u)))
 
 
 func acaba() -> void:

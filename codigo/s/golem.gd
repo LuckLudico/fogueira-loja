@@ -729,6 +729,25 @@ func _process(d: float) -> void:
 
 ## Mesmos itens, em tamanho de Rex: osso, ponto, giro e escala.
 const WEAR_REX := {
+	# v41
+	ferradura = [["hips", Vector3(0.382, 0.992, 0.057), Vector3(4.0, 66.0, 8.0), 0.95]],
+	guizo = [["hips", Vector3(-0.423, 0.921, 0.095), Vector3(-17.9, -104.7, -10.7), 1.45]],
+	sino = [["hips", Vector3(0.459, 1.153, -0.099), Vector3(0.0, 92.0, 6.0), 1.15]],
+	ampulheta = [["hips", Vector3(0.399, 1.093, -0.160), Vector3(0.0, 150.0, 4.0), 1.15]],
+	grimorio = [["hips", Vector3(-0.489, 1.011, -0.156), Vector3(4.0, 215.0, 6.0), 1.35]],
+	aurora = [["hips", Vector3(0.210, 0.906, -0.208), Vector3(0.0, 26.0, 0.0), 1.34]],
+	elmo_vazio = [["hips", Vector3(-0.371, 1.024, -0.280), Vector3(0.0, 200.0, 8.0), 1.40]],
+	escama_alva = [["uarm.L", Vector3(0.917, 1.862, -0.175), Vector3(0.0, 78.0, 14.0), 1.14]],
+	laco = [["uarm.L", Vector3(0.787, 1.710, 0.088), Vector3(0.0, 76.0, 14.0), 0.98]],
+	trevo = [["chest", Vector3(0.390, 2.085, 0.395), Vector3(0.0, 18.0, 0.0), 0.70]],
+	cronometro = [["hips", Vector3(-0.603, 1.051, -0.237), Vector3(0.0, -18.0, 0.0), 1.16]],
+	seringa = [["uarm.R", Vector3(-0.737, 1.634, 0.105), Vector3(0.0, -80.0, 10.0), 1.02]],
+	pomba = [["chest", Vector3(-0.359, 2.424, -0.119), Vector3(0.0, 40.0, 0.0), 1.11]],
+	obsidiana = [["chest", Vector3(0.000, 1.980, 0.431), Vector3(-6.0, 0.0, 0.0), 1.10]],
+	jura = [["chest", Vector3(0.233, 1.768, -0.517), Vector3(0.0, 180.0, -146.0), 5.43]],
+	mochila = [["chest", Vector3(0.450, 1.768, -0.669), Vector3(0.0, 180.0, 30.0), 2.72]],
+	socorro = [["thigh.L", Vector3(0.390, 0.684, 0.128), Vector3(0.0, 180.0, 0.0), 1.62]],
+	# fim v41
 	# v17
 	sangue = [["farm.L", Vector3(1.084, 1.449, -0.040), Vector3(11.3, 90.0, 14.0), 4]],
 	furia = [["uarm.R", Vector3(-0.714, 2.030, 0.013), Vector3(-19.1, -59.9, 0.0), 1.9]],
