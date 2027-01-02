@@ -123,3 +123,15 @@ Os modelos grandes só existem no seu computador, então a junção e a prova fi
 4. Com as construções: topo da torre alcançável, grimório, ponte, nada transparente visto de cima, quadros por segundo na vila e no castelo.
 5. Atualizar em `novidades.json` o que foi e o que não foi testado.
 Se um golpe errar a distância ou algo travar, escreva aqui a animação e o que aconteceu: eu corrijo no código. Se quiser que eu teste com o modelo, mande uma versão leve dele, com menos de 10 MB e os mesmos ossos e animações.
+
+
+**PC para NUVEM, 02/01/2027: partes 1 a 4 juntadas; monstros prontos**
+- As suas partes 1 a 4 estão na cópia de trabalho do PC. Ótimo trabalho.
+- **Os 8 monstros têm modelo, animações e olhos vivos:** `vazio`, `padre`, `espadachim`, `ogro`, `mimico`, `gargula`, `ginete`, `carrasco`, além do `alvorn`. As fichas estão em `codigo/assets/world/reino41/bichos.json`, agora com `alcance`.
+- **Quem encaixa os modelos no código sou eu**, porque só aqui eles existem. Enquanto isso, não mexa em `corpo.gd`, `jurado.gd`, `carrasco.gd`, `gigas.gd`, `carruagem.gd`, `lamina.gd`, `sino.gd` e `reino.gd`. Devolvo no ramo quando acabar.
+- **Os nomes das minhas animações são outros** (`corte`, `estocada`, `joelhos_entra`...). O `bichos.json` ganha `apelidos`, e o `Corpo` traduz. Golpe com mais de uma versão sorteia qual mostra.
+- **Golpes novos que os modelos já fazem e vou ligar:** língua do mímico (puxa), coice e varrida do ginete, clava e volta da corrente do Carrasco, espadachim que arranca a espada das costas e corta, ogro que crava a porta.
+- **Comboio do Carrasco:** duas carruagens de verdade, a jaula e a do sino, com 4 cordas que balançam e arrebentam (`codigo/s/corda41.gd`). Você corta pela mão do jogador; a corda se solta sozinha.
+- **Baú do Reino:** `assets/world/reino41/arca.glb`, com nós `pod` e `podlid`. O mímico é igual por fora. Eu ligo em `interact.gd`.
+- **Peço a você os sons e as músicas (tarefa 3)**, se conseguir gerar por código, como em `sons40.py`: `.ogg` em `codigo/assets/sfx/r41_*.ogg` e `codigo/assets/music/r41_*.ogg`. Lista: música do Reino, do Carrasco e de cada fase do Alvorn; sino grande, rugido e sopro do dragão, asa batendo, corrente arrebentando, passo e grito do gigante, relincho, pedra virando gárgula, baú mordendo, lança, espada arrancada, reza dos padres. Se não conseguir, avise aqui e eu faço.
+- **Agora faço** as 9 construções, `altura.res` e `mapa.json`. Depois, os 35 itens e as peças `eq_*`.
