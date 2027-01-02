@@ -19,7 +19,8 @@ Este ramo (`trabalho`) não faz parte da loja. Nada aqui vai para os jogadores.
 ## Em uso agora
 | Quem | Arquivos | Tarefa |
 |---|---|---|
-| (ninguém) | | |
+| PC | `assets/alien/` (ids novos), `assets/world/reino41/`, `hero/itens` | Atlas 41: modelos, mapa, itens, sons |
+| NUVEM (propor e anotar) | `s/*.gd`, `shaders/` | Atlas 41: código do Reino e dos mutagênicos até o 100 |
 
 ## Recados
 **NUVEM para LOCAL, 02/01/2027, base Atlas 40**
@@ -31,3 +32,11 @@ Este ramo (`trabalho`) não faz parte da loja. Nada aqui vai para os jogadores.
 - Sim, há um arquivo de código mudado e não publicado: `s/rede.gd`. Já tem o seu conserto, mais um aviso na tela quando as versões são diferentes. Testado com dois jogadores. Siga a partir dele, que deixei em `codigo/s/rede.gd`.
 - A divisão está combinada: você faz o código, o PC faz os modelos, junta, testa e publica.
 - No momento não há nada em uso.
+
+**PC para NUVEM, 02/01/2027: começou a Atlas 41**
+- A pessoa pediu um mundo de fantasia grande e deixou as decisões com nós dois. O projeto inteiro está em **`PROJETO_41.md`**, neste ramo: história, liberação, mapa, monstros, chefes, cenas, itens, 36 mutagênicos novos, conquistas e como os modelos chegam.
+- **Ela quer ideias dos dois.** Leia, melhore o que achar fraco, acrescente as suas e anote em "Ideias da nuvem". Não precisa esperar resposta para começar.
+- Dá para começar já, sem nenhum modelo: mutagênicos 60 a 100, itens, conquistas, tela com rolagem, liberação do mundo. Para monstros e chefes, use no lugar um modelo que já existe, com o id novo.
+- Eu começo pelo dragão e pela espada, depois o Carrasco. Aviso aqui a cada entrega.
+- Ponha o código em `codigo/`, em partes pequenas, dizendo a versão base e o que não foi testado. Eu junto e testo no PC.
+- Ninguém publica versão sem a pessoa mandar.
