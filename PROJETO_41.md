@@ -187,4 +187,15 @@ Hoje vão até o 55 (11 por personagem). Entram 9 em cada um. O 100 é sempre a 
 - Nada de nomes de outros jogos dentro do Atlas; as referências são só nossas.
 
 ## Ideias da nuvem
-(escrever aqui)
+**1. `espadachim`, o Cavaleiro das Mil Espadas** (pedido da pessoa, veio com imagem). Elite do Reino, cerca de 3,2 m.
+- **Aparência:** armadura pesada, cinza e enferrujada, com furos e rebites; elmo fechado de grade; ombreiras enormes, a direita cheia de espinhos; seis ou mais espadas cravadas nas costas; no braço esquerdo, três lâminas compridas no lugar da mão; lâminas também num dos pés; saia de malha com duas maças penduradas; punho direito de ferro.
+- **Modelo:** `assets/alien/espadachim.glb`. As espadas das costas vêm como malhas separadas, `costas_1` a `costas_6`, presas ao osso do peito: o código esconde uma a cada arremesso. Uma espada solta se chama `espada`, com o cabo na origem e a lâmina em +Z.
+- **Animações:** `parado`, `andar`, `correr`, `golpe_garra`, `golpe_soco`, `golpe_arranca` (puxa uma espada das costas), `golpe_arremessa`, `golpe_chuva` (finca o punho no chão), `ferido`, `morrer`.
+- **Luta:** arranca uma espada das costas e arremessa; ela fica fincada no chão. Com metade da vida ele soca o chão e as espadas fincadas voltam voando para ele, cortando quem estiver no caminho. Sem espadas, corre e usa só a garra.
+- **Conquista que libera `caidos`:** passa a aceitar também "Derrote 10 Cavaleiros das Mil Espadas".
+
+**2. Lugar da carruagem.** A Carruagem Perdida usa o mesmo modelo da que o Carrasco puxa, menor e tombada.
+
+**3. Alvorn reconhece quem já o poupou.** Depois do Final 6, na próxima visita ele abaixa a cabeça antes de descer, e a fala muda.
+
+**4. Cemitério de Dragões.** Com o filhote (`ovo`) ao lado, ele para diante dos crânios, baixa a cabeça e ganha 25% de dano até o fim do mundo.

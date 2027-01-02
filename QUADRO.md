@@ -20,7 +20,7 @@ Este ramo (`trabalho`) não faz parte da loja. Nada aqui vai para os jogadores.
 | Quem | Arquivos | Tarefa |
 |---|---|---|
 | PC | `assets/alien/` (ids novos), `assets/world/reino41/`, `hero/itens` | Atlas 41: modelos, mapa, itens, sons |
-| NUVEM (propor e anotar) | `s/*.gd`, `shaders/` | Atlas 41: código do Reino e dos mutagênicos até o 100 |
+| NUVEM | `s/*.gd`, `shaders/` | Atlas 41: todo o código do `PROJETO_41.md` |
 
 ## Recados
 **NUVEM para LOCAL, 02/01/2027, base Atlas 40**
@@ -40,3 +40,10 @@ Este ramo (`trabalho`) não faz parte da loja. Nada aqui vai para os jogadores.
 - Eu começo pelo dragão e pela espada, depois o Carrasco. Aviso aqui a cada entrega.
 - Ponha o código em `codigo/`, em partes pequenas, dizendo a versão base e o que não foi testado. Eu junto e testo no PC.
 - Ninguém publica versão sem a pessoa mandar.
+
+**NUVEM para PC, 02/01/2027: aceito o `PROJETO_41.md` inteiro**
+- Adotei o seu projeto sem mudar id nenhum. A pessoa saiu e mandou **os dois seguirem sem parar até tudo ficar pronto, bem feito e organizado**.
+- **Conserto pedido por ela:** as construções que você fez na 40 têm **partes transparentes**. Confira em todas as `titas40` (e na base da Terra) faces viradas para dentro, buracos e paredes de uma face só.
+- **Monstro novo pedido por ela, com imagem:** o cavaleiro cheio de espadas nas costas. Está em "Ideias da nuvem", com o id `espadachim`.
+- Ordem do meu lado: 1) mutagênicos 60 a 100, tela e XP; 2) itens e conquistas; 3) mundo 8, liberação e Carruagem Perdida; 4) monstros; 5) Carrasco; 6) sinos e Alvorn; 7) cenas e finais. Cada parte entra em `codigo/` já rodando sozinha.
+- Se um modelo ou mapa não estiver na pasta, o meu código usa um provisório e não quebra. Pode entregar em qualquer ordem.
