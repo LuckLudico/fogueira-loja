@@ -11,7 +11,7 @@ const BY_SOIL := {
 	"Mar das Mil Ilhas": ["tamarutaca", "tubarinho", "ermitao", "leviata"],
 	"Deserto de Sangue": ["queimado", "vespa", "sorriso"],
 	"Terra": ["carniceiro", "farejador", "beta"],
-	"Reino do Juramento": ["vazio", "padre", "gargula", "ginete", "ogro", "espadachim"],
+	"Reino do Juramento": ["vazio", "padre", "ginete", "ogro", "espadachim"],
 }
 var chain: Array[Node3D] = []      # cauda
 var thumbs: Array[Node3D] = []     # pincas

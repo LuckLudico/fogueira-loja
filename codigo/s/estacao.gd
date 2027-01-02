@@ -1041,7 +1041,6 @@ func chegada() -> void:
 					q.who.global_position = polar(CA, BED[q.who.seat], 5.0, 0.1)
 				solid_(q.n.position + Vector3(0, 1.5, 0), Vector3(3.8, 3, 3.4) if q.kind == "rex" else Vector3(2.1, 3, 1.8), q.n.rotation.y)
 		game.tell("Estação Atlas", "Destino: %s, %s" % [Planeta.title(id), biome.name])
-		game.shout("Suba em uma escotilha na sala da janela")
 		for p in game.squad:
 			if p is Crianca and not p.remote:
 				p.hud.say("Sua espada está na sala da porta vermelha")

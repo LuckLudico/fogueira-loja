@@ -82,8 +82,8 @@ func earn(x: float) -> void:
 
 
 func mundos(diff := 1) -> Array:
-	## Os mundos que da para escolher no comeco, pelo numero do seletor. Na Brisa o Reino nao abre.
-	return range(7) + ([7] if paz else []) + ([8] if reino and diff != 0 else [])
+	## Os mundos que da para escolher no comeco, pelo numero do seletor. Na Brisa o Reino nao abre; no Explorador ele esta sempre aberto.
+	return range(7) + ([7] if paz else []) + ([8] if diff != 0 and (reino or Game.DIFF[diff].has("free")) else [])
 
 
 func done() -> bool:

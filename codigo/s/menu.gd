@@ -15,7 +15,7 @@ var meter := Label.new()
 var slot := 0            # de quem e a escolha de personagem
 var first_pad := -1      # aparelho do jogador 1 ao chamar o segundo
 var plea: Label
-const VERSION := "41"
+const VERSION := "42"
 const PAPER := Color(0.95, 0.95, 0.91)
 
 
@@ -534,7 +534,7 @@ func p_prep() -> void:
 	r.add_child(where_)
 	label(where_, "Primeiro planeta", 30, PAPER, bold)
 	var g2 := ButtonGroup.new()
-	for i: int in Conta.mundos(main.diff):
+	for i: int in Conta.mundos(Game.DIFF.find_custom(func(q: Dictionary) -> bool: return q.has("free"))):
 		var b := button(where_, World.named(i), func(): main.planet = i, 370)
 		b.custom_minimum_size.y = 40
 		b.add_theme_font_size_override("font_size", 21)
@@ -1101,6 +1101,9 @@ func p_dev() -> void:
 	flip.call(f, "Aparecem sozinhos", func(): return Painel.mobs, func(x): Painel.mobs = x)
 	small.call(f, "Chamar 5", go.call(func(): Painel.pack(g, 5)))
 	small.call(f, "Chamar 15", go.call(func(): Painel.pack(g, 15)))
+	if g.world is Reino:
+		for id: String in Reino.POVO:
+			small.call(f, Foe.KINDS[id].nome, go.call(func(): Painel.soldado(g, id)))
 	small.call(f, "Eliminar todos", go.call(func(): Painel.purge(g)))
 	if not g.world is Trono and not g.world is Topo:
 		f = group.call("Clima")

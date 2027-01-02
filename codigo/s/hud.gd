@@ -322,7 +322,7 @@ func cross(c: Vector2) -> void:
 
 func foes() -> void:
 	for f: Foe in get_tree().get_nodes_in_group("foe"):
-		if f.boss and not f.stray or f.seen <= 0 or f is Mutante and (f as Mutante).unseen_by(player):
+		if f is Jurado and (f as Jurado).dormindo or f.boss and not f.stray or f.seen <= 0 or f is Mutante and (f as Mutante).unseen_by(player):
 			continue
 		f.seen -= get_process_delta_time()
 		var p := f.mid() + Vector3.UP * 1.1 * f.size

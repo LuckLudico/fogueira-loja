@@ -126,7 +126,7 @@ func varre_(g: Dictionary, k_dano: float, empurra: float, teto := INF) -> void:
 
 func follow(q: Dictionary) -> void:
 	super(q)
-	if corpo and state == "golpe":
+	if corpo and state in ["golpe", "vira"]:
 		levou.clear()
 		corpo.play(act, 0.15, 1.0, clock, true)
 

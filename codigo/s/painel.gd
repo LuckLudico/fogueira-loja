@@ -37,6 +37,15 @@ static func summon(g: Game, id: String) -> void:
 			g.sink()
 		return
 	var p := g.player
+	if id in ["alvorn", "carrasco"]:
+		for c in g.bosses:
+			if is_instance_valid(c) and c.kind == id and not c.dead and not (c is Alvorn and (c as Alvorn).rendido):
+				g.shout("Ele já está neste mundo")
+				return
+	if id == "alvorn" and g.temple is Juramento:
+		# No Reino ele desce da espada, com o monte, as flores e o fim de verdade.
+		(g.temple as Juramento).chama()
+		return
 	var b := Boss.born(id)
 	var fw := -Basis(Vector3.UP, p.yaw).z
 	b.rise(id, 1.0, p, p.global_position, g.coef())
@@ -335,6 +344,13 @@ static func pack(g: Game, n: int) -> void:
 	var own := g.kin()
 	for i in n:
 		g.spawn(own.pick_random())
+
+
+static func soldado(g: Game, id: String) -> void:
+	## Um soldado do Reino na frente do jogador. Gargula e bau chegam dormindo, como no mapa.
+	var fw := -Basis(Vector3.UP, g.player.yaw).z
+	var q := g.player.global_position + fw * (24.0 if id == "gargula" else 9.0)
+	g.posta(id, g.world.on(q.x, q.z), g.player)
 
 
 static func purge(g: Game) -> void:

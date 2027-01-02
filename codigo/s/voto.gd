@@ -232,6 +232,7 @@ func poupa(d: float) -> void:
 
 func acaba() -> void:
 	game.ending = 5 if qual == "jura_leva" else 6
+	Conta.meet("alvorn")            # venceu: entra na Galeria, no Explorador tambem
 	if not game.calm():
 		Conta.seen("jura" if game.ending == 5 else "guardiao")
 		Feats.win("jura" if game.ending == 5 else "escama_alva")

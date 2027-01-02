@@ -92,7 +92,9 @@ static func aged(m: MeshInstance3D, soil: Color, k := 1.0) -> MeshInstance3D:
 
 
 static func item(parent: Node, id: String, studio := 0.3, glow := 3.0) -> MeshInstance3D:
-	return crafted(parent, "hero/itens", id, studio, 5.0, glow)
+	var m := crafted(parent, "hero/itens", id, studio, 5.0, glow)
+	BrilhoItem.veste(m, id)
+	return m
 
 
 static func reign() -> ShaderMaterial:

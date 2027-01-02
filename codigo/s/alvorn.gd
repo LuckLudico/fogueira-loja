@@ -18,6 +18,15 @@ var poupado := false           # ja foi poupado por alguem deste grupo
 var passou := {}               # quem esteve embaixo da rasante: vida antes
 var veias: Array[StandardMaterial3D] = []
 var marcas: Array[Dictionary] = []     # espinhos de nevoa
+# Coreografia: golpes em series de 2 a 4, com ritmo trocado, e uma pausa honesta no fim de cada serie.
+const ESPECIAIS := ["espinhos", "mergulho"]
+const NOVOS := ["vira_e", "vira_d", "vira_costas", "encara", "salto", "chicote", "asa", "recua", "morre", "morto"]
+var serie := 0                 # golpes que ainda faltam nesta serie
+var serie_n := 0               # quantos ja deu
+var feitos: Array[String] = [] # os ultimos golpes, do mais novo para o mais velho
+var vira_de := 0.0             # rumo antes da virada
+var vira_q := 0.0              # quanto vira ao todo
+var calma := 0.0               # rendido: 0 a 1, tudo o que o codigo mexe no corpo vai parando
 
 
 func tamanho() -> Array:
@@ -136,6 +145,8 @@ func pensa(d: float) -> void:
 			no_chao(d, to, gap, dir)
 		"golpe":
 			golpe_(d, dir)
+		"vira":
+			vira_(d)
 		"decola":
 			velocity = Vector3.ZERO
 			if clock > corpo.dur("decola"):
@@ -199,7 +210,7 @@ func pensa(d: float) -> void:
 
 
 func vira_fase() -> void:
-	if state in ["desce", "chega", "cai", "caido", "levanta", "pousa", "rasante", "golpe", "decola"] or rendido:
+	if state in ["desce", "chega", "cai", "caido", "levanta", "pousa", "rasante", "golpe", "decola", "vira"] or rendido or not target.get("game"):
 		return
 	if fase == 1 and hp < full * 0.6:
 		fase = 2
@@ -272,49 +283,57 @@ func pouso(_d: float) -> void:
 
 
 # ------------------------------------------------------------------ No chao
+func sabe(a: String) -> bool:
+	## O modelo tem esta animacao?
+	return a in ESPECIAIS or a not in NOVOS or corpo.real(a) != ""
+
+
 func no_chao(d: float, to: Vector3, gap: float, dir: Vector3) -> void:
 	turno -= d
 	var fora := wrapf(atan2(dir.x, dir.z) - yaw, -PI, PI)
 	var ritmo := 1.25 if fase == 3 else 1.0
-	yaw += clampf(fora, -0.85 * ritmo * d, 0.85 * ritmo * d)
+	var pronto := rest <= 0 and not ghost and target.alive
 	velocity = Vector3.ZERO
-	if gap > 15 and absf(fora) < 1.2:
-		velocity = rumo() * 4.28 * ritmo * 1.5
-		var p := global_position + velocity * d
-		if p.distance_to(solo()) < 78 or p.distance_to(solo()) < global_position.distance_to(solo()):
-			global_position = p
-		corpo.play("anda", 0.3, ritmo * 1.5)
-	elif absf(fora) > 0.25:
-		corpo.play("anda", 0.3, 0.8 * ritmo)
+	# Gira de verdade, com os pes no lugar, em vez de rodar o corpo inteiro.
+	if absf(fora) > 0.85 and not ghost and (rest < 0.9 or absf(fora) > 2.2):
+		var v := "vira_costas" if absf(fora) > 2.25 and sabe("vira_costas") else "vira_e" if fora > 0 else "vira_d"
+		if sabe(v) and (serie <= 0 or not pronto):
+			gira(v, fora, ritmo)
+			return
+	if not pronto and gap < 40 or gap <= 15:
+		# Pausa: encara quem luta com ele, quase parado.
+		if absf(fora) < 0.35 or sabe("vira_e") and absf(fora) < 0.85:
+			yaw += clampf(fora, -0.30 * d, 0.30 * d)
+			corpo.play("encara" if sabe("encara") else "parado", 0.4)
+		else:
+			yaw += clampf(fora, -0.85 * ritmo * d, 0.85 * ritmo * d)
+			corpo.play("anda", 0.3, 0.8 * ritmo)
 	else:
-		corpo.play("parado", 0.4)
-	if rest > 0 or ghost or not target.alive:
+		yaw += clampf(fora, -0.85 * ritmo * d, 0.85 * ritmo * d)
+		if absf(fora) < 1.2:
+			velocity = rumo() * 4.28 * ritmo * 1.5
+			var p := global_position + velocity * d
+			if p.distance_to(solo()) < 78 or p.distance_to(solo()) < global_position.distance_to(solo()):
+				global_position = p
+			corpo.play("anda", 0.3, ritmo * 1.5)
+		else:
+			corpo.play("anda", 0.3, 0.8 * ritmo)
+	if not pronto:
 		return
-	if fase == 2 and turno <= 0:
+	if fase == 2 and turno <= 0 and serie <= 0:
 		sobe()
 		return
-	var o: Array[String] = []
-	if absf(fora) > 1.9 and gap < 30:
-		o.append_array(["rabada", "rabada", "empurra"])
-	elif gap < 15:
-		o.append_array(["mordida", "pata_e" if fora > 0 else "pata_d", "empurra", "rabada"])
-	elif gap < 22:
-		o.append_array(["mordida", "pata_e" if fora > 0 else "pata_d", "sopro"])
-	if gap >= 15:
-		o.append_array(["sopro", "sopro"])
-	if fase == 3:
-		o.append_array(["giro", "espinhos", "mergulho"])
-	if to.y > 8:
-		o.assign(["sopro", "empurra"])
-	# Com o alcance medido no modelo, so entram os golpes que chegam la.
-	var bons: Array[String] = []
-	for x in o:
-		var al := alcance(x)
-		if al <= 0 or absf(gap - al) < 6.5:
-			bons.append(x)
-	if not bons.is_empty():
-		o = bons
-	var qual: String = o.filter(func(x: String) -> bool: return x != act or o.size() < 3).pick_random()
+	if serie <= 0:
+		serie = randi_range(2, 3) if fase < 3 else randi_range(3, 4)
+		serie_n = 0
+	var qual := escolhe(to, gap, fora)
+	if qual.begins_with("vira"):
+		gira(qual, fora, ritmo * 1.15)
+		return
+	serie -= 1
+	serie_n += 1
+	feitos.push_front(qual)
+	feitos.resize(mini(feitos.size(), 3))
 	match qual:
 		"espinhos":
 			act = "espinhos"
@@ -322,10 +341,113 @@ func no_chao(d: float, to: Vector3, gap: float, dir: Vector3) -> void:
 			corpo.play("ruge", 0.2, 1.2, 0.0, true)
 		"mergulho":
 			act = "mergulho"
+			serie = 0
 			go("mergulho")
 			corpo.play("decola", 0.2, 1.3, 0.0, true)
 		_:
-			bate(qual, ritmo)
+			# Dentro da serie o ritmo troca: um golpe vem mais seco, o outro demora a descer.
+			bate(qual, ritmo * ([1.0, 1.16, 0.88, 1.2][serie_n % 4] if qual not in ["sopro", "giro", "salto", "recua"] else 1.0))
+			mirado()
+
+
+func escolhe(to: Vector3, gap: float, fora: float) -> String:
+	## Pelo lugar de quem luta: atras, dos lados, perto, no meio ou longe. Nunca o mesmo golpe duas vezes seguidas.
+	var lado := "e" if fora > 0 else "d"
+	var o: Array[String] = []
+	if to.y > 8:
+		o.assign(["sopro", "empurra", "asa"])
+	elif absf(fora) > 2.1 and gap < 32:
+		o.assign(["rabada", "rabada", "vira_costas", "empurra"])
+	elif absf(fora) > 0.95 and gap < 24:
+		o.assign(["asa", "asa", "vira_" + lado, "pata_" + lado, "rabada"])
+	elif gap < 13:
+		o.assign(["mordida", "pata_" + lado, "chicote", "empurra", "asa", "recua"])
+	elif gap < 23:
+		o.assign(["mordida", "pata_" + lado, "chicote", "salto", "sopro"])
+	else:
+		o.assign(["sopro", "salto", "salto", "sopro"])
+	if fase == 3 and to.y <= 8:
+		o.append_array(["giro", "espinhos"] if gap < 26 else ["espinhos", "mergulho"])
+	# Recua so depois de bater, para abrir a distancia do sopro ou do salto.
+	if serie_n == 0 or serie <= 1:
+		o.erase("recua")
+	if feitos and feitos[0] == "recua":
+		o.assign(["sopro", "salto"])
+	var bons: Array[String] = []
+	for x in o:
+		if not sabe(x) or x in feitos.slice(0, 1) or x in ["sopro", "giro", "mergulho", "salto"] and x in feitos.slice(0, 2):
+			continue
+		var al := alcance(x)
+		if al > 0 and x not in ["salto", "recua", "sopro"] and gap - al > 6.5:
+			continue
+		bons.append(x)
+	if bons.is_empty():
+		bons.assign(["sopro" if not feitos or feitos[0] != "sopro" else "empurra"])
+	return bons.pick_random()
+
+
+func gira(a: String, fora: float, vel: float) -> void:
+	act = a
+	vira_de = yaw
+	# De costas ele vira sempre pelo lado que a animacao faz; a ficha diz qual.
+	var s: float = signf(float(corpo.dado(a).get("lado", signf(fora))))
+	vira_q = fora if a != "vira_costas" or s == signf(fora) else fora + s * TAU
+	go("vira")
+	corpo.play(a, 0.2, vel, 0.0, true)
+
+
+func vira_(_d: float) -> void:
+	velocity = Vector3.ZERO
+	var k_ := curva(corpo.dado(act).get("giro", []), corpo.t, corpo.dur(act))
+	if not ghost:
+		yaw = vira_de + vira_q * k_
+	if corpo.t >= corpo.dur(act) - 0.05 and not ghost:
+		yaw = wrapf(vira_de + vira_q, -PI, PI)
+		var r := rest
+		go("chase")
+		rest = minf(r, 0.25)
+
+
+static func curva(l: Array, t: float, dura: float) -> float:
+	## Fracao da virada neste instante: [[tempo, fracao], ...]. Sem ficha, uma passada suave.
+	if l.size() < 2:
+		return smoothstep(dura * 0.15, dura * 0.85, t)
+	for i in range(1, l.size()):
+		if t <= float(l[i][0]):
+			return lerpf(l[i - 1][1], l[i][1], clampf(inverse_lerp(l[i - 1][0], l[i][0], t), 0.0, 1.0))
+	return float(l[-1][1])
+
+
+func pausa() -> void:
+	## Entre golpes da serie, quase nada ou uma finta. No fim dela, tempo para bater nele.
+	if serie > 0:
+		wait(0.05, 0.12) if randf() < 0.6 else wait(0.35, 0.5)
+	else:
+		var a: Array = [[2.2, 2.9], [1.7, 2.4], [1.2, 1.7]][fase - 1]
+		wait(a[0], a[1])
+
+
+func mirado() -> void:
+	## Salto e recuo: o codigo leva o corpo, na janela "pulo" da ficha.
+	de_ = global_position
+	var v := (target.global_position - global_position) * Vector3(1, 0, 1)
+	if act == "salto":
+		alvo_ = global_position + v.normalized() * clampf(v.length() - 7.0, 0.0, 34.0)
+		alvo_ = World.me.on(alvo_.x, alvo_.z)
+		Fx.zone(alvo_, 11.0, corpo.golpe("salto").de / corpo.ritmo, Color(1, 0.4, 0.3))
+	elif act == "recua":
+		alvo_ = global_position - rumo() * 15.0
+		if alvo_.distance_to(solo()) > 76:
+			alvo_ = solo() + (alvo_ - solo()).limit_length(76)
+		alvo_ = World.me.on(alvo_.x, alvo_.z)
+
+
+func pula(t: float) -> void:
+	var j: Array = corpo.dado(act).get("pulo", [corpo.dur(act) * 0.25, corpo.golpe(act).de if act == "salto" else corpo.dur(act) * 0.65])
+	var u := smoothstep(float(j[0]), float(j[1]), t)
+	if u > 0 and not ghost:
+		var p := de_.lerp(alvo_, u)
+		global_position = Vector3(p.x, World.me.h(p.x, p.z), p.z)
 
 
 func golpe_(d: float, dir: Vector3) -> void:
@@ -349,11 +471,13 @@ func golpe_(d: float, dir: Vector3) -> void:
 					Fx.zone(marcas[-1].p, 3.2, 0.85, Jurado.NEVOA)
 		if t > corpo.dur("ruge"):
 			reps = 0
-			wait(0.6, 1.1)
+			pausa()
 		return
 	var g := corpo.golpe(act)
+	if act in ["salto", "recua"]:
+		pula(t)
 	if t < g.de:
-		if act not in ["rabada", "empurra"]:
+		if act not in ["rabada", "empurra", "salto", "recua", "asa"]:
 			yaw = rotate_toward(yaw, atan2(dir.x, dir.z), 1.5 * d)
 		ponto_ = corpo.osso(g.osso)
 	elif t < g.ate:
@@ -370,16 +494,29 @@ func golpe_(d: float, dir: Vector3) -> void:
 					vento()
 			"rabada":
 				varre_(g, 1.1, 18, 1.6)
+			"salto":
+				if not struck:
+					struck = true
+					quake(global_position, 11, 1.8)
+					Sfx.at("boom", global_position, 6, 0.7)
+					for p: Player in prey():
+						var v := p.global_position - global_position
+						if Vector2(v.x, v.z).length() < 9.0 and v.y < 3.0:
+							p.hit(dmg * 1.35, global_position, 22)
+					if Campo.me:
+						Campo.me.onda(global_position, 50, 2.4, 6.0)
+			"recua":
+				pass
 			_:
 				varre_(g, 1.25, 13)
 	elif not struck:
 		struck = true
-		if act in ["pata_e", "pata_d"]:
-			quake(corpo.osso(g.osso), 5, 1.0)
+		if act in ["pata_e", "pata_d", "asa"]:
+			quake(corpo.osso(g.osso), 5 if act != "asa" else 8, 1.0)
 			if Campo.me:
 				Campo.me.onda(corpo.osso(g.osso), 15, 1.9, 2.4)
 	if t > corpo.dur(act):
-		wait(0.7, 1.4) if fase < 3 else wait(0.3, 0.8)
+		pausa()
 
 
 func alcance(a: String) -> float:
@@ -677,10 +814,31 @@ func die() -> void:
 	t.tween_callback(func(): corpo.play("rende", 0.3, 1.0, 0.0, true))
 
 
+func repousa(d: float) -> void:
+	## Rendido ou morto, nada mais mexe no corpo por conta propria: cabeca, olhar e respiracao param em 0,6 s.
+	calma = minf(calma + d / 0.6, 1.0)
+	corpo.show_flash(0)
+	flash = 0
+	if corpo.olhos:
+		corpo.olhos.peso_cabeca = 1.0 - calma
+		corpo.olhos.aperta = calma * 0.8
+		if calma >= 1:
+			corpo.olhos.alvo = null
+			corpo.olhos.cabeca = 0.0
+	var resta := corpo.dur(corpo.nome) - 0.04 - corpo.t
+	if corpo.nome in ["rende", "morre"]:
+		if corpo.nome == "morre" and corpo.olhos and not corpo.olhos.fechado and resta < 1.2:
+			corpo.olhos.morre()
+		if corpo.nome == "morre" and resta < 0.05 and sabe("morto"):
+			corpo.play("morto", 0.6)
+			return
+		# O ultimo quadro chega devagar e fica: sem volta, sem tremer.
+		corpo.ritmo = clampf(resta / 0.6, 0.0, 1.0)
+
+
 func _process(d: float) -> void:
 	super(d)
 	apaga_jato()
 	if rendido:
 		afasta()
-	if rendido and corpo.nome == "rende" and corpo.t > corpo.dur("rende") - 0.05:
-		corpo.play("rende", 0.4, 1.0, 3.0, true)
+		repousa(d)

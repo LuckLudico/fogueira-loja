@@ -11,7 +11,7 @@ const K9_ := [["mech", "Transformação"], ["mechwalk", "Andar"], ["mechfire", "
 const FOE := [["idle", "Parado"], ["run", "Correr"], ["spawn", "Surgir"], ["wind", "Atacar"], ["stagger", "Levar dano"], ["freeze", "Congelado"], ["dead", "Morrer"]]
 const MOVES := {
 	carrasco = [["golpe_pisa", "Pisão", 0], ["golpe_corrente", "Varrida de corrente", 0], ["golpe_carruagem", "Giro da carruagem", 0], ["golpe_clava", "Clava no chão", 0], ["golpe_lado", "Varrida de clava", 0], ["golpe_roda", "Arremessar roda", 0], ["ajoelha", "Cair de joelhos", 0], ["ajoelhado", "Pescoço exposto", 0]],
-	alvorn = [["mordida", "Mordida", 0], ["pata_e", "Patada", 0], ["rabada", "Rabada", 0], ["sopro", "Sopro branco", 0], ["empurra", "Bater as asas", 0], ["giro", "Giro de fogo", 1], ["ruge", "Rugido", 0], ["voa", "Voar", 0], ["rasante", "Rasante", 0], ["caido", "Caído", 0], ["enrolado", "Dormir na espada", 0], ["rende", "Render-se", 0]],
+	alvorn = [["mordida", "Mordida", 0], ["pata_e", "Patada", 0], ["rabada", "Rabada", 0], ["sopro", "Sopro branco", 0], ["empurra", "Bater as asas", 0], ["giro", "Giro de fogo", 1], ["ruge", "Rugido", 0], ["voa", "Voar", 0], ["rasante", "Rasante", 0], ["caido", "Caído", 0], ["enrolado", "Dormir na espada", 0], ["rende", "Render-se", 0], ["encara", "Encarar", 0], ["vira_e", "Virar à esquerda", 0], ["vira_d", "Virar à direita", 0], ["vira_costas", "Virar de costas", 0], ["salto", "Salto", 0], ["chicote", "Chicote de pescoço", 0], ["asa", "Golpe de asa", 0], ["recua", "Recuar", 0], ["morre", "Cair", 0]],
 	colosso = [["stomp", "Pisão", 0], ["beam", "Raio do núcleo", 0], ["rain", "Chuva de rochas", 0], ["leap", "Salto", 1], ["spin", "Giro de raios", 1]],
 	soberana = [["chicote", "Chicotada", 0], ["varrida", "Varrida rasteira", 0], ["cuspe", "Cuspe de veneno", 0], ["raizes", "Raízes", 0], ["estilingue", "Estilingue", 0], ["acoite", "Açoite", 1], ["enxurrada", "Enxurrada de veneno", 1], ["mordida", "Mordida", 1]],
 	yeti = [["swipe", "Patada", 0], ["slam", "Soco no chão", 0], ["throw", "Arremessar gelo", 0], ["leap", "Salto", 0], ["spikes", "Estacas de gelo", 1], ["breath", "Sopro gelado", 1], ["rush", "Investida", 1], ["frenzy", "Frenesi", 1]],
@@ -131,6 +131,8 @@ func about() -> Array:
 		if id in ["colosso", "yeti", "tubarao", "urso", "draco", "soberana", "apex", "carrasco", "alvorn"]:
 			a.append(["run", "Andar"])
 		for q in MOVES[id]:
+			if id == "alvorn" and q[0] in Alvorn.NOVOS and q[0] not in Olhos.ficha(id).get("anim", {}):
+				continue
 			a.append([q[0], q[1] + ("  (fúria)" if q[2] else "")])
 		return [Boss.INFO[id].t, Boss.INFO[id].s, a + ([["rage", "Entrar em fúria"], ["dead", "Morrer"]] if id != "rei" else [["dead", "Morrer"]])]
 	if id.begins_with("vida_"):

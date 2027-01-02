@@ -20,6 +20,11 @@ var laminas := 0               # espadachim: espadas que ainda tem nas costas
 var chovida := false           # ja chamou as espadas de volta
 var pedra := false             # gargula virou pedra no ar
 var dormindo := false
+const RACHA := 1.3              # segundos em que a estatua racha antes de se mexer
+var rachando := 0.0
+var racha: ShaderMaterial
+var chama: FogoAzul            # Cavaleiro sem Cabeca: o fogo no lugar da cabeca
+var veu: Veu
 var casco_ := 0
 var ferida := 0.0
 var lenta := 0.0
@@ -116,8 +121,17 @@ func build() -> void:
 		var r := corpo.esq.get_bone_global_rest(corpo.esq.find_bone("arma"))
 		e.transform = Transform3D(r.basis.inverse(), Vector3.ZERO)
 		espada.visible = false
+	if kind == "ginete":
+		chama = FogoAzul.novo(0.95 * quanto)
+		add_child(chama)
+	elif kind in ["vazio", "padre", "ogro", "espadachim"]:
+		veu = Veu.novo(corpo, k.tall * quanto / 2.3)
+		if veu:
+			add_child(veu)
 	if dormindo:
 		corpo.petrifica(kind == "gargula")
+		if kind == "mimico":
+			add_child(Disfarce.novo(self))
 		corpo.play("pedra" if kind == "gargula" else "dorme", 0.0)
 		go("dorme")
 		return
@@ -127,8 +141,6 @@ func build() -> void:
 	if flies():
 		global_position.y += 7
 	Vfx.burst(World.me.biome.soil, World.me.on(global_position.x, global_position.z), 1.1, 8, 7)
-	for i in 5:
-		Vfx.nevoa(global_position + Vector3(randf_range(-0.6, 0.6), 0.3, randf_range(-0.6, 0.6)), Vector3.UP * 1.6, 0.4, 1.6, 1.0, Color(0.5, 0.06, 0.05, 0.9), 0.8, 0.4)
 	voz(false, -4)
 
 
@@ -147,29 +159,81 @@ func wake_up() -> void:
 	if not dormindo:
 		return
 	dormindo = false
+	desperta()
 	go("spawn")
+
+
+func desperta() -> void:
+	## Igual em todos os PCs. A gargula racha primeiro; o Mimico abre a boca na hora.
 	rest = 0.2
-	corpo.play("acorda", 0.08, 1.7 if kind == "gargula" else 1.0)
-	nasce_ = corpo.dur("acorda") / corpo.ritmo
-	if kind == "gargula":
-		get_tree().create_timer(0.26, false).timeout.connect(solta_pedra)
 	voz(false, 4)
-	Vfx.burst("pedra" if kind == "gargula" else "madeira", mid(), 1.1, 14, 7)
 	if kind == "gargula":
-		velocity.y = 9
+		rachando = RACHA
+		nasce_ = RACHA + corpo.dur("acorda")
+		racha = ShaderMaterial.new()
+		racha.shader = load("res://shaders/rachadura.gdshader")
+		racha.set_shader_parameter("centro", corpo.global_transform.affine_inverse() * corpo.osso("peito"))
+		for m in corpo.meshes:
+			m.material_overlay = racha
+		return
+	nasce_ = corpo.dur("acorda")
+	corpo.play("acorda", 0.08)
+	Vfx.burst("madeira", mid(), 1.1, 14, 7)
+
+
+func racha_(d: float) -> void:
+	## Po caindo, rachaduras correndo, olhos abrindo. So depois ela se mexe.
+	var antes := 1.0 - rachando / RACHA
+	rachando = maxf(rachando - d, 0.0)
+	var u := 1.0 - rachando / RACHA
+	racha.set_shader_parameter("vai", u)
+	rig.position = Vector3(sin(clock * 71.0), 0, cos(clock * 63.0)) * 0.012 * u
+	if randf() < d * (10.0 + 26.0 * u):
+		var q := mid() + Vector3(randf_range(-0.7, 0.7), randf_range(-0.3, 1.1), randf_range(-0.7, 0.7)) * quanto
+		Vfx.puff(q, Vector3.DOWN * 0.8, 0.05, randf_range(0.14, 0.30), 0.9, Color(0.55, 0.54, 0.52), false, 1.0, -1.4)
+		if randf() < 0.3:
+			Vfx.lasca(q, Vector3(randf_range(-1, 1), 0.6, randf_range(-1, 1)), 0.05, Color(0.42, 0.42, 0.43), false, 1.4)
+	for x: float in [0.3, 0.62]:
+		if antes < x and u >= x:
+			Sfx.at("r41_pedra", mid(), 0, 1.5 - x * 0.5)
+			Vfx.impact("pedra", mid() + Vector3.UP * 0.5, Vector3.UP, 1.1)
+	if antes < 0.55 and u >= 0.55:
+		corpo.abre_olhos()
+	if rachando <= 0:
+		rig.position = Vector3.ZERO
+		corpo.play("acorda", 0.08)
+		get_tree().create_timer(0.45, false).timeout.connect(solta_pedra)
 
 
 func solta_pedra() -> void:
 	if is_instance_valid(corpo) and corpo.rocha and not dead:
 		corpo.petrifica(false)
+		corpo.desperta = false
+		for m in corpo.meshes:
+			if m.material_overlay == racha:
+				m.material_overlay = null
 		Vfx.burst("pedra", mid(), 1.3, 18, 8)
 		Sfx.at("r41_pedra", mid(), 2, 1.2)
 
 
+func bau() -> bool:
+	## Ainda e um bau: nada acontece com ele ate alguem tentar abrir.
+	return dormindo and kind == "mimico"
+
+
+func freeze(t: float) -> void:
+	if not bau():
+		super(t)
+
+
 func take(amount: float, impulse: Vector3, at: Vector3, crit := false) -> void:
+	if bau():
+		return
 	if dormindo:
+		if ghost:
+			super(amount, Vector3.ZERO, at, crit)
+			return
 		wake_up()
-		amount *= 2
 	if escudo > 0 and state != "stagger" and not ghost:
 		# Escudo de frente: segura quase tudo ate rachar.
 		var v := (at - global_position) * Vector3(1, 0, 1)
@@ -195,6 +259,8 @@ func take(amount: float, impulse: Vector3, at: Vector3, crit := false) -> void:
 
 
 func hurt(amount: float, at: Vector3, style: int) -> void:
+	if bau() and amount < 9e4:
+		return
 	super(amount, at, style)
 	if corpo and corpo.olhos:
 		corpo.olhos.dor(0.8)
@@ -205,8 +271,8 @@ func _physics_process(d: float) -> void:
 	if dormindo and not dead:
 		clock += d
 		smolder(d)
-		if dormindo and not ghost and clock > 0.5:
-			var perto := 17.0 if kind == "gargula" else 3.0
+		if dormindo and kind == "gargula" and not ghost and clock > 0.5:
+			var perto := 15.0
 			for p: Player in prey():
 				if p.alive and not p.remote or p is Paz or Rede.lead():
 					if p.alive and p.global_position.distance_to(global_position) < perto and target is not Isca:
@@ -469,7 +535,7 @@ func fly(d: float, to: Vector3, gap: float, dir: Vector3) -> Vector3:
 			if clock > maxf(0.8, nasce_ if state == "spawn" else 0.0):
 				nasce_ = 0.9
 				go("chase")
-			return Vector3.UP * (3.0 if clock > 0.5 else 0.0)
+			return Vector3.UP * (3.0 if clock > maxf(0.5, nasce_ - 0.55) else 0.0)
 		"wind":
 			ataca(move_id if move_id in GOLPES.gargula else "golpe_garra", dir)
 		"chase":
@@ -545,6 +611,12 @@ func cai(d: float) -> void:
 
 func _process(d: float) -> void:
 	super(d)
+	if rachando > 0 and not dead:
+		racha_(d)
+	if chama and corpo:
+		chama.segue(corpo.osso("fumaca"), velocity if not dead else Vector3.ZERO, d)
+	if veu:
+		veu.segue(global_position, velocity, d)
 	if dormindo and not dead and corpo:
 		corpo.animate(d, Vector3.ZERO)
 		if corpo.olhos:
@@ -561,7 +633,10 @@ func go(s: String) -> void:
 
 func follow(q: Dictionary) -> void:
 	## Convidado: o golpe chega pronto e a animacao acompanha.
+	var antes := dormindo
 	super(q)
+	if antes and not dormindo:
+		desperta()
 	veste()
 	if state == "hit":
 		levou.clear()
@@ -571,7 +646,7 @@ func follow(q: Dictionary) -> void:
 func arms(d: float) -> void:
 	if state in ["chase", "spawn"]:
 		var v := Vector2(velocity.x, velocity.z).length()
-		if state == "spawn" and corpo.nome == "acorda" or bloqueou > 0 and corpo.nome == "bloqueio":
+		if state == "spawn" and corpo.nome in ["acorda", "pedra"] or bloqueou > 0 and corpo.nome == "bloqueio":
 			pass
 		elif kind == "gargula":
 			corpo.play("voa")
@@ -602,13 +677,12 @@ func arms(d: float) -> void:
 			corpo.olhos.fechado = false
 	if flies():
 		corpo.animate(d, velocity)
-	if kind != "mimico" and randf() < d * 2.0:
-		Vfx.nevoa(mid() + Vfx.around(Vector3.UP, 1.4) * 0.3, Vector3.UP * 0.7, 0.1, 0.6, 1.0, Color(0.45, 0.05, 0.04, 0.9), 0.5, 0.3)
 
 
 func die() -> void:
 	remove_from_group("foe")
 	collision_layer = 0
+	rachando = 0.0
 	if Proezas.me and not demo:
 		Proezas.me.slain(self)
 		Proezas.me.reino(self)
@@ -637,8 +711,10 @@ func die() -> void:
 	if kind in ["ginete", "ogro", "vazio"]:
 		voz(false, -2)
 	Fx.sparks(mid(), NEVOA, 24, 8, 0.11, 0.8)
-	for i in 10:
-		Vfx.nevoa(mid() + Vfx.around(Vector3.UP, 1.4) * 0.5, Vector3.UP * randf_range(1.5, 4), 0.3, 1.8 * quanto, 1.4, Color(0.5, 0.06, 0.05, 0.9), 1.0, 0.6)
+	if chama:
+		chama.apaga()
+	if veu:
+		veu.fim = true
 	if kind == "mimico" and target and target.game and not demo and not Rede.client():
 		target.game.drop(Items.roll(true, false, false, target.game.player), mid() + Vector3.UP)
 	var fundo := World.me.h(global_position.x, global_position.z)

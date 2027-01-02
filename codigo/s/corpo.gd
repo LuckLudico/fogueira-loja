@@ -35,6 +35,7 @@ var vez := {}                      # apelido -> animacao do modelo sorteada dest
 var fila: Array = []               # animacoes que vem depois da atual (golpe feito de pedacos)
 var pontas := {}                   # osso -> ponta da arma, no espaco do osso
 var rocha := false                 # gargula de pedra
+var desperta := false              # ainda de pedra, mas os olhos ja abriram
 
 
 static func tem(quem: String) -> bool:
@@ -250,6 +251,18 @@ func petrifica(sim: bool) -> void:
 			m.set_surface_override_material(i, p)
 
 
+func abre_olhos() -> void:
+	## A pedra ainda segura o corpo; so os olhos voltam a ser de carne.
+	desperta = true
+	for m in meshes:
+		for i in m.mesh.get_surface_count() if is_instance_valid(m) and m.mesh else 0:
+			var q := m.mesh.surface_get_material(i)
+			if q and (q.resource_name.begins_with("olho") or q.resource_name.begins_with("palp")):
+				m.set_surface_override_material(i, null)
+	if olhos:
+		olhos.acorda()
+
+
 static var pedras := {}
 
 
@@ -311,7 +324,7 @@ func animate(d: float, vel: Vector3, _floor_y := true) -> void:
 			head.global_position = esq.global_transform * esq.get_bone_global_pose(i).origin
 	elif nos:
 		pose()
-	if olhos and curl > 0 or rocha and olhos:
+	if olhos and curl > 0 or rocha and olhos and not desperta:
 		olhos.fechado = true
 
 

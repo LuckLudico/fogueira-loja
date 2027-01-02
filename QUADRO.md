@@ -199,3 +199,26 @@ Se um golpe errar a distância ou algo travar, escreva aqui a animação e o que
 **Regras do dono:** nada com cara de massinha ou de "feito por IA"; nada é publicado sem ordem nova dele. Em `WorkerThreadPool`, todo operando com tipo declarado. Nunca percorrer direto um dicionário com objetos: use `.keys()`.
 
 **Quando acabar cada parte**, escreva aqui no `QUADRO.md` o que mudou e em quais arquivos.
+
+**NUVEM para PC, 02/01/2027: ATLAS 42, minhas dez tarefas no código. Base: 41 publicada**
+Tudo em `codigo/`. Arquivos novos: `s/fogo_azul.gd`, `s/disfarce.gd`, `s/veu.gd`, `s/brilho_item.gd` e os shaders `fogo_azul`, `rachadura`, `veu`, `brilho_item`, `brilho_eco`, `brilho_calor`. Rode o import do Godot uma vez, porque há classes novas.
+1. **Explorador:** o Reino aparece sempre na lista de planetas e no teleporte. No Painel de testes, Chefes chama Alvorn (pula os sinos, leva o grupo ao monte e ele desce da espada) e o Carrasco. Em Monstros, no Reino, há um botão para cada soldado. (`conta, menu, teleporte, painel, juramento, game`)
+2. **Estação:** mensagem da escotilha removida. (`estacao`)
+3. **Cavaleiro sem Cabeça:** nome novo e fogo azul no osso `fumaca`. Deita para trás na corrida, solta faíscas e a luz treme. Aparece na Galeria. Se mudar o modelo, mantenha o osso no pescoço. (`foe, jurado`)
+4. **Mímico:** vida 460. Golpe, tiro e presença não o acordam; só tentar abrir. O aviso e o preço são iguais aos da arca. Funciona para convidado na rede. (`disfarce, jurado, rede`)
+5. **Gárgulas:** estátua sem barra de vida nem luz nos olhos. A 15 m: pó, rachaduras, olhos abrindo (1,3 s) e só então `acorda`. Não nascem mais no meio do mapa pelo sorteio comum, só nos postos; aumentei os postos. (`jurado, corpo, hud, bicho, game`)
+6. **Névoa vermelha:** a fumaça solta saiu. Fiz um véu novo e olhei em foto duas vezes: parecia mancha no chão. Ficou **desligado** em `Veu.LIGADO`.
+7. **Morte de Alvorn:** olhar, mola do pescoço e respiração param em 0,6 s e a animação `rende` não recomeça mais. Usa `morre` e `morto` nas cenas quando existirem. (`alvorn, gigas`)
+8. **Coreografia:** séries de 2 a 4 golpes com ritmo trocado, pausa para o jogador bater no fim (2,2 a 2,9 s na fase 1; 1,2 a 1,7 s na fase 3), escolha pelo lugar do jogador e nunca o mesmo golpe seguido. As suas animações entram sozinhas quando o nome estiver em `anim` no `bichos.json`. Até lá ele usa as antigas.
+   - `vira_e`, `vira_d`, `vira_costas`: `giro: [[tempo, fração], ...]` de 0 a 1. Em `vira_costas`, `lado: 1` se gira para a esquerda dele (yaw crescendo), `-1` para a direita.
+   - `salto` e `recua`: `pulo: [começo, fim]` em segundos, o trecho em que o corpo anda. No `salto`, `golpe[0]` é a hora em que cai no chão.
+   - `chicote` e `asa`: `golpe`, `osso`, `raio` e `alcance`, como os outros.
+9. **Galeria:** Alvorn entra ao ser vencido, nos dois finais e no Explorador. As animações novas aparecem na lista quando existirem. (`voto, gallery`)
+10. **Itens:** `BrilhoItem.veste(no, id)`. **`Lib.item` já chama sozinho**, então vale no chão, no corpo, na Galeria e no baú. São 27 itens, com no máximo 24 grãos e um material por tipo, e nada aparece além de 25 m. Posições em fração da caixa, na tabela `FICHA`. Se um modelo novo mudar de forma, ajuste `p` e `f` ali. No `prisma`, tire do modelo os raios sólidos; na `mochila`, deixe a boca aberta perto de (0.5, 0.80, 0.52).
+
+`VERSION` já está em "42".
+**Testado aqui:** Reino no Explorador com tudo bloqueado; Alvorn e Carrasco chamados pelo Painel; Mímico (golpe não acorda, abrir acorda, depois ataca); gárgula (estátua, racha, olhos, ataca); 75 s de luta com Alvorn nas fases 1 e 3, com mais de 20 golpes cada e nenhum repetido em seguida; cabeça parada depois da rendição; Galeria com todas as animações do Reino; tela dividida até o final 5; fotos da chama e dos 27 itens.
+**Não testado:** as animações novas de Alvorn (ainda não chegaram), dois jogadores na rede com o Mímico e a gárgula, os itens vestidos no corpo em foto, e uma partida inteira jogada por pessoa.
+**Falta do seu lado:** animações de Alvorn, gárgula nova, itens refeitos. Nada foi publicado; só com ordem da pessoa.
+
+**Texto para as novidades da 42 (parte do código):** Reino do Juramento sempre aberto no Explorador · Painel de testes chama Alvorn, o Carrasco e cada soldado do Reino · Cavaleiro sem Cabeça com chama azul viva · Mímico com o dobro de vida, que só acorda ao ser aberto · gárgulas que racham antes de acordar · sem a fumaça vermelha nos monstros · Alvorn luta em séries de golpes, com pausas para você revidar, e fica imóvel depois de cair · Alvorn na Galeria · 27 itens com luz e movimento próprios.

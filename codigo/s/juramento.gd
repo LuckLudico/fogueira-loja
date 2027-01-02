@@ -101,6 +101,24 @@ func badalada(n: int) -> void:
 		f.look(_p, w.na_lamina(w.punho * 0.9) + Vector3(cos(a) * 84, 6, sin(a) * 84), w.na_lamina(w.punho * (1.08 - 0.02 * t)), 46 - t * 1.5))
 
 
+func chama() -> void:
+	## Painel de testes: pula os sinos, leva o grupo ate o monte e Alvorn desce.
+	if phase != "idle":
+		game.shout("A luta deste mundo já aconteceu")
+		return
+	for i in 3:
+		w.rompe(i)
+	sinos = 3
+	for p: Player in game.up():
+		if not p.remote:
+			p.global_position = w.on(spot().x + p.seat * 2.0, spot().z + 6.0) + Vector3.UP * 0.5
+			p.velocity = Vector3.ZERO
+			p.reset_physics_interpolation()
+	kindle()
+	game.king = "alvorn"
+	game.wake()
+
+
 func kindle() -> void:
 	if phase != "idle":
 		return

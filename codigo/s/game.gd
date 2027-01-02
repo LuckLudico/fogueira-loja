@@ -1028,17 +1028,12 @@ func povoa() -> void:
 	c.killed.connect(boss_down)
 	add_child(c)
 	bosses.append(c)
-	var hora := [["gargula", "catedral", 3], ["gargula", "castelo", 3], ["mimico", "castelo", 1], ["mimico", "vila", 1], ["mimico", "torre", 1]]
+	var hora := [["gargula", "catedral", 4], ["gargula", "castelo", 4], ["gargula", "torre", 2], ["gargula", "vila", 2], ["gargula", "cemiterio", 2], ["mimico", "castelo", 1], ["mimico", "vila", 1], ["mimico", "torre", 1]]
 	for q: Array in hora:
 		for i: int in q[2]:
 			var o := w.lugar(q[1])
 			var p := vago_(w, o, 12.0 if q[1] == "vila" else 32.0, 26.0 if q[1] == "vila" else 54.0, 1.5 if q[0] == "mimico" else 2.3)
-			var f := Foe.born(q[0]) as Jurado
-			f.dormindo = true
-			f.posto = true
-			f.setup(q[0], coef(), player, coef())
-			f.position = p
-			arma_(f)
+			posta(q[0], p, player)
 	for x: float in [-9.0, 9.0]:
 		var o := w.lugar("ponte")
 		var f := Foe.born("ogro") as Jurado
@@ -1046,6 +1041,18 @@ func povoa() -> void:
 		f.setup("ogro", coef(), player, coef())
 		f.position = w.on(o.x + x, o.y - 84) + Vector3.UP * 0.3
 		arma_(f)
+
+
+func posta(id: String, p: Vector3, quem: Player) -> Jurado:
+	## Poe um soldado do Reino num lugar. Gargula nasce estatua e Mimico nasce bau.
+	var f := Foe.born(id) as Jurado
+	f.dormindo = id in ["gargula", "mimico"]
+	f.posto = f.dormindo
+	f.setup(id, coef(), quem, coef())
+	f.position = p
+	f.yaw = randf() * TAU
+	arma_(f)
+	return f
 
 
 func vago_(w: Reino, o: Vector2, de: float, ate: float, folga: float) -> Vector3:
@@ -1084,6 +1091,9 @@ func arma_(f: Foe) -> void:
 func fase_alvorn(n: int) -> void:
 	## Virada de fase: uma cena curta, igual em todos os PCs.
 	var b: Alvorn = (temple as Juramento).dragao() if temple is Juramento else null
+	for q in bosses if not b else []:
+		if is_instance_valid(q) and q is Alvorn:
+			b = q
 	if not b:
 		return
 	tell("Ele sobe" if n == 2 else "A espada fala por ele", "Derrube Alvorn com o próprio raio" if n == 2 else "As veias da Jura acenderam")
@@ -1480,7 +1490,7 @@ func count_pods() -> void:
 	if calm():
 		return
 	for o: Interact in get_tree().get_nodes_in_group("use"):
-		if o.type in ["pod", "bigpod"] and not o.used:
+		if o.type in ["pod", "bigpod"] and not o.used and not o is Disfarce:
 			return
 	Feats.win("scanner")
 
