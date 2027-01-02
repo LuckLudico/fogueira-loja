@@ -49,6 +49,8 @@ var seat := 0.0
 var perch := 0.0                      # 0 solto, 1 agachado em cima de alguem
 var flop := 0.0                       # 1 = de barriga para cima
 var squint := 0.0                     # olhos quase fechados
+var honra: World                      # mundo em que se despediu dos irmaos: +25% de dano ali
+var luto := 0.0
 var small := 1.0                      # encolhe para caber na capsula
 
 
@@ -160,8 +162,24 @@ func maw() -> Vector3:
 	return rig.head.global_transform * (rig.jaw_n.position + Vector3(0, -sin(a), cos(a)) * 1.2)
 
 
+func saudade(d: float) -> void:
+	## Cemiterio de Dragoes: para diante dos ossos, baixa a cabeca e sai mais bravo.
+	luto = maxf(luto - d, 0)
+	if honra == World.me or not World.me is Reino or limp or who.remote and not Rede.playing:
+		return
+	var q := (World.me as Reino).lugar("cemiterio")
+	if Vector2(who.global_position.x - q.x, who.global_position.z - q.y).length() > 46:
+		return
+	honra = World.me
+	luto = 3.5
+	Sfx.at("rugido", global_position, -4, 1.5)
+	Fx.ring(global_position + Vector3.UP * 0.3, Color(0.8, 0.9, 1.0), 5, 1.2)
+	if who.hud and not who.remote:
+		who.hud.say("O filhote reconheceu os ossos: +25% de dano neste mundo")
+
+
 func force() -> float:
-	return 1.0 + 0.4 * (maxi(who.n("ovo"), 1) - 1)
+	return (1.0 + 0.4 * (maxi(who.n("ovo"), 1) - 1)) * (1.25 if honra and honra == World.me else 1.0)
 
 
 func seek() -> Foe:
@@ -184,6 +202,7 @@ func _process(d: float) -> void:
 		limp.pose(self)
 		return
 	clock += d
+	saudade(d)
 	if who.ark:
 		board(d)
 		return
@@ -422,6 +441,8 @@ func body(d: float) -> void:
 	eyes.scale.y = 1.0 - 0.75 * squint
 	rig.look = Vector3.ZERO
 	rig.animate(d, vel if not air else Vector3.ZERO, not air)
+	if luto > 0:
+		gaze_w = Vector2(-1.3, 0)
 	gaze = gaze.lerp(gaze_w, 1 - exp(-11 * d))
 	var t := rig.time
 	# Nas costas o pescoco dobra para a frente por cima do ombro direito.

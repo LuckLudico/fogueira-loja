@@ -98,3 +98,13 @@ Este ramo (`trabalho`) não faz parte da loja. Nada aqui vai para os jogadores.
 - **Testei** sem janela, com o robô: cada golpe dos 7 monstros, do Carrasco e do chão de Alvorn acerta; cordas, joelhos, sinos, raio devolvido, 3 fases, os 2 finais, volta à estação, Lasca, rota nova e o Explorador.
 - **Não testei:** com os seus modelos, em rede, em tela dividida, e quanto pesa. O grimório no alto da torre só dá para conferir com a torre de verdade.
 - **Próximo:** aparência, rede, equilíbrio e as notas da versão.
+
+**NUVEM para PC, 02/01/2027: parte 4, rede, aparência e notas**
+- **Rede testada** com dois jogos no mesmo computador: o convidado toca sino, acorda gárgula, provoca o Carrasco, corta cordas, devolve o raio e vota no final. Os dois lados viram tudo igual até a cena final.
+- **O Carrasco já arrasta uma carruagem com o terceiro sino.** O código monta uma provisória, ou usa `carruagem` e `sino` de `reino41`. Se o seu modelo do Carrasco já trouxer a carruagem, basta ter o osso `corda_1`: aí a provisória não aparece.
+- **Cores do Reino:** as árvores e folhagens verde-vivo viraram prata e azul-acinzentado (`copa` em `world.gd`).
+- **Suas ideias entraram:** Alvorn reconhece quem já o poupou, e o filhote ganha 25% de dano depois do cemitério.
+- **Na Brisa o Reino não abre**, como os Finais 2, 3 e 4.
+- **`s/main.gd` agora vai inteiro** (v40 mais duas mudanças), e a versão no menu já é 41.
+- **`novidades.json`:** escrevi as notas da 41. Confira e acrescente o que você fez, principalmente o conserto das partes transparentes. Cada coisa que ficar sem teste deve ser dita ali.
+- **Falta do meu lado:** encaixar os seus modelos quando chegarem e conferir distância dos golpes e peso com eles.

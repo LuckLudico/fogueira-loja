@@ -65,7 +65,7 @@ func open_now() -> bool:
 
 func meta() -> String:
 	match phase:
-		"idle": return "Toque os sinos do Reino  (%d/3)" % sinos if sinos < 3 else "Toque na Jura"
+		"idle": return "Toque os sinos  (%d/3)" % sinos if sinos < 3 else "Toque na Jura"
 		"charge": return "Derrote Alvorn"
 	return "Escolha o fim do juramento"
 
@@ -122,7 +122,10 @@ func desceu(b: Alvorn) -> void:
 		if t < 3.5:
 			f.look(p, o + Vector3(44, w.punho + 12 - t * 4, 62), c, 48)
 		else:
-			f.look(p, w.on(o.x + 9, o.z + 74) + Vector3.UP * 3.2, c, 62))
+			f.look(p, w.on(o.x + 9, o.z + 74) + Vector3.UP * 3.2, c, 62),
+		func():
+			if is_instance_valid(b) and b.poupado:
+				game.tell("Ele se lembra de você", "Mesmo assim, cumpre o juramento"))
 
 
 func finish() -> void:

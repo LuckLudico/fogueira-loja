@@ -81,9 +81,9 @@ func earn(x: float) -> void:
 	changed.emit()
 
 
-func mundos() -> Array:
-	## Os mundos que da para escolher no comeco, pelo numero do seletor.
-	return range(7) + ([7] if paz else []) + ([8] if reino else [])
+func mundos(diff := 1) -> Array:
+	## Os mundos que da para escolher no comeco, pelo numero do seletor. Na Brisa o Reino nao abre.
+	return range(7) + ([7] if paz else []) + ([8] if reino and diff != 0 else [])
 
 
 func done() -> bool:

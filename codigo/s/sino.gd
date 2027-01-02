@@ -4,7 +4,7 @@ extends Interact
 
 const BRONZE := Color(0.85, 0.58, 0.28)
 var n := 0
-var corpo := Node3D.new()
+var corpo: Node3D
 var balanca := 0.0
 
 
@@ -18,27 +18,35 @@ static func novo(g: Game, qual: int, em: Vector3) -> Sino:
 	return s
 
 
+static func casca() -> Node3D:
+	## So o bronze, pendurado pela origem.
+	var no := Node3D.new()
+	if Titas.tem("sino"):
+		Lib.piece(no, Titas.arquivo("sino"), "sino", World.me.ruin())
+		return no
+	var m := StandardMaterial3D.new()
+	m.albedo_color = BRONZE.darkened(0.35)
+	m.metallic = 0.85
+	m.roughness = 0.38
+	for q: Array in [[1.35, 1.0, 1.5, -1.75], [1.0, 0.55, 0.9, -0.6], [1.5, 1.38, 0.25, -2.55]]:
+		var b := MeshInstance3D.new()
+		var c := CylinderMesh.new()
+		c.bottom_radius = q[0]
+		c.top_radius = q[1]
+		c.height = q[2]
+		b.mesh = c
+		b.material_override = m
+		b.position.y = q[3]
+		no.add_child(b)
+	return no
+
+
 func _ready() -> void:
 	add_to_group("use")
+	corpo = casca()
 	corpo.position.y = 4.6
 	add_child(corpo)
-	if Titas.tem("sino"):
-		Lib.piece(corpo, Titas.arquivo("sino"), "sino", World.me.ruin())
-	else:
-		var m := StandardMaterial3D.new()
-		m.albedo_color = BRONZE.darkened(0.35)
-		m.metallic = 0.85
-		m.roughness = 0.38
-		for q: Array in [[1.35, 1.0, 1.5, -1.75], [1.0, 0.55, 0.9, -0.6], [1.5, 1.38, 0.25, -2.55]]:
-			var b := MeshInstance3D.new()
-			var c := CylinderMesh.new()
-			c.bottom_radius = q[0]
-			c.top_radius = q[1]
-			c.height = q[2]
-			b.mesh = c
-			b.material_override = m
-			b.position.y = q[3]
-			corpo.add_child(b)
+	if not Titas.tem("sino"):
 		var pau := StandardMaterial3D.new()
 		pau.albedo_color = Color(0.27, 0.19, 0.13)
 		for q: Array in [[Vector3(0.4, 5.2, 0.4), Vector3(-2.2, 2.6, 0)], [Vector3(0.4, 5.2, 0.4), Vector3(2.2, 2.6, 0)], [Vector3(5.2, 0.45, 0.5), Vector3(0, 5.0, 0)]]:

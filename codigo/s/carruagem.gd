@@ -35,38 +35,46 @@ static func place(g: Game, seed_: int) -> Carruagem:
 	return null
 
 
-func caixa(tam: Vector3, p: Vector3, c: Color, metal := 0.0) -> MeshInstance3D:
+static func caixa(em: Node3D, tam: Vector3, p: Vector3, c: Color) -> MeshInstance3D:
 	var m := MeshInstance3D.new()
 	m.mesh = BoxMesh.new()
 	m.mesh.size = tam
 	var s := StandardMaterial3D.new()
 	s.albedo_color = c
-	s.metallic = metal
 	s.roughness = 0.6
 	m.material_override = s
 	m.position = p
-	add_child(m)
+	em.add_child(m)
 	return m
+
+
+static func monta(em: Node3D, solida: bool) -> void:
+	## A mesma carruagem serve para a perdida e, maior, para a que o Carrasco arrasta.
+	if Titas.tem("carruagem"):
+		var m := Lib.piece(em, Titas.arquivo("carruagem"), "carruagem", World.me.ruin())
+		if solida:
+			m.create_convex_collision()
+		return
+	var pau := Color(0.13, 0.09, 0.08)
+	var corpo := caixa(em, Vector3(2.4, 2.3, 4.2), Vector3(0, 2.0, 0), pau)
+	if solida:
+		corpo.create_convex_collision()
+	caixa(em, Vector3(2.8, 0.25, 4.7), Vector3(0, 3.25, 0), pau.darkened(0.3))
+	for x: float in [-1.22, 1.22]:
+		caixa(em, Vector3(0.06, 0.8, 1.5), Vector3(x, 2.35, 0.3), Color(0.55, 0.06, 0.05))
+		for z: float in [-1.4, 1.5]:
+			var t := TorusMesh.new()
+			t.inner_radius = 0.72
+			t.outer_radius = 0.92
+			var m := caixa(em, Vector3.ONE, Vector3(x * 1.15, 0.85, z), pau)
+			m.mesh = t
+			m.rotation.z = PI / 2
 
 
 func _ready() -> void:
 	add_to_group("use")
-	if Titas.tem("carruagem"):
-		var m := Lib.piece(self, Titas.arquivo("carruagem"), "carruagem", World.me.ruin())
-		m.create_convex_collision()
-	else:
-		var pau := Color(0.13, 0.09, 0.08)
-		caixa(Vector3(2.4, 2.3, 4.2), Vector3(0, 2.0, 0), pau).create_convex_collision()
-		caixa(Vector3(2.8, 0.25, 4.7), Vector3(0, 3.25, 0), pau.darkened(0.3))
-		for x: float in [-1.22, 1.22]:
-			caixa(Vector3(0.06, 0.8, 1.5), Vector3(x, 2.35, 0.3), Color(0.55, 0.06, 0.05))
-			for z: float in [-1.4, 1.5]:
-				var t := TorusMesh.new()
-				t.inner_radius = 0.72
-				t.outer_radius = 0.92
-				var m := caixa(Vector3.ONE, Vector3(x * 1.15, 0.85, z), pau)
-				m.mesh = t
-				m.rotation.z = PI / 2
+	monta(self, true)
+	if not Titas.tem("carruagem"):
 		rotation.z = 0.06
 	lamp = OmniLight3D.new()
 	lamp.light_color = Jurado.NEVOA

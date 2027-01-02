@@ -340,7 +340,7 @@ func worlds() -> Array:
 	## A Terra, so para quem ja consertou o Protetor da Paz.
 	var l := range(7) if game.main.pick_any or Game.DIFF[game.main.diff].has("free") else range(6)
 	# O Reino, para quem juntou as tres Lascas.
-	return l + ([7] if Conta.paz and l.size() == 7 else []) + ([8] if Conta.reino else [])
+	return l + ([7] if Conta.paz and l.size() == 7 else []) + ([8] if Conta.reino and game.main.diff != 0 else [])
 
 
 func note() -> String:

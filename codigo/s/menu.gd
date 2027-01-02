@@ -15,7 +15,7 @@ var meter := Label.new()
 var slot := 0            # de quem e a escolha de personagem
 var first_pad := -1      # aparelho do jogador 1 ao chamar o segundo
 var plea: Label
-const VERSION := "40"
+const VERSION := "41"
 const PAPER := Color(0.95, 0.95, 0.91)
 
 
@@ -534,7 +534,7 @@ func p_prep() -> void:
 	r.add_child(where_)
 	label(where_, "Primeiro planeta", 30, PAPER, bold)
 	var g2 := ButtonGroup.new()
-	for i: int in Conta.mundos():
+	for i: int in Conta.mundos(main.diff):
 		var b := button(where_, World.named(i), func(): main.planet = i, 370)
 		b.custom_minimum_size.y = 40
 		b.add_theme_font_size_override("font_size", 21)
@@ -670,8 +670,8 @@ func lobby() -> void:
 			main.diff = Game.ORDER[i]
 			open("sala", false))
 		if Game.DIFF[main.diff].has("free"):
-			choice(v, "Primeiro planeta", Conta.mundos().map(World.named), maxi(Conta.mundos().find(main.planet), 0), func(i: int):
-				main.planet = Conta.mundos()[i]
+			choice(v, "Primeiro planeta", Conta.mundos(main.diff).map(World.named), maxi(Conta.mundos(main.diff).find(main.planet), 0), func(i: int):
+				main.planet = Conta.mundos(main.diff)[i]
 				open("sala", false))
 		button(v, "Começar", main.play, 420)
 	button(v, "Sair da sala", func():

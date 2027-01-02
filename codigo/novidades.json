@@ -1,0 +1,352 @@
+[
+ {
+  "versao": 41,
+  "data": "02/01/2027",
+  "titulo": "Reino do Juramento",
+  "itens": [
+   "Mundo novo: Reino do Juramento. Castelo, catedral, vila, ponte, torre do mago, cemitério de dragões e a Jura, uma espada maior que uma montanha.",
+   "Como abrir: depois de ver qualquer final, procure a Carruagem Perdida nos outros mundos. Ela vem com névoa vermelha, um sino ao longe e escolta. Junte três Lascas da Jura e volte à estação. Não aparece na Brisa.",
+   "Objetivo diferente: toque três sinos. Cada um arrebenta uma corrente da espada. O terceiro está com o Carrasco de Alvorada, um gigante de 24 metros que puxa uma carruagem. Corte as quatro cordas para derrubá-lo.",
+   "Chefe final novo: Alvorn, o dragão branco que guarda a Jura. Luta em três fases, no chão, no ar e com a espada falando por ele. Devolva o raio dele para derrubá-lo.",
+   "Dois finais novos: Final 5 e Final 6. Quem decide é você. Em grupo, há cinco segundos para alguém cancelar.",
+   "Sete monstros novos: Cavaleiro Vazio, Padre do Turíbulo, Gárgula, Baú Mímico, Ginete sem Cabeça, Ogro do Pedágio e o Cavaleiro das Mil Espadas, que arranca lâminas das próprias costas.",
+   "Mutagênicos até o nível 100: 36 novos, 9 para cada personagem, com uma forma final no nível 100.",
+   "35 itens novos e 35 conquistas novas, 17 delas no Reino. Cada conquista libera um item.",
+   "Cenas novas: chegada ao Reino, sinos, encontro com o Carrasco, descida de Alvorn, viradas da luta e a abertura da rota na estação. Todas podem ser puladas.",
+   "Com o filhote de dragão ao lado, vale visitar o cemitério.",
+   "O Bruto e a pancada dos chefes agora também machucam os monstros pequenos que estiverem no caminho.",
+   "Planeta novo no teleporte e no LOG: Jura-210.",
+   "Não testado: o Reino jogado por uma pessoa do começo ao fim, a dificuldade dos chefes novos, tela dividida e uma partida online com amigos de verdade.",
+   "Para jogar junto, todos precisam estar na 41."
+  ]
+ },
+ {
+  "versao": 40,
+  "data": "02/01/2027",
+  "titulo": "Mundos refeitos",
+  "itens": [
+   "Conserto importante: o jogo podia fechar sozinho, sem aviso, ao entrar no primeiro planeta. A causa foi encontrada e corrigida.",
+   "Conserto importante: o jogo podia congelar quando o Domínio da Criança da Lua acabava, se muitos monstros tivessem morrido lá dentro. Corrigido. O mesmo defeito foi corrigido no fim da tormenta que dobra o dano dos monstros.",
+   "Construções gigantes refeitas em todos os planetas: fortaleza com janelas de verdade e salas dentro, relógio de sol de tijolos que anda, rosto soterrado, anfiteatro, anéis, tronco-mãe, tridente, zigurate, torres, ponte rubra e redoma da Atlas.",
+   "Lava que corre e queima no aqueduto, na forja e na dragoneira. As chamas do órgão de basalto se mexem e também queimam.",
+   "Templo do Olho: o olho pisca e segue você. A Espada do Rei agora é de metal, numa cratera nova.",
+   "Base militar da Terra com modelo novo, sem partes transparentes vista de cima e sem mudar o zoom quando você entra. Casas da Terra com teto sólido.",
+   "A Terra vista da estação foi virada: a cápsula cai em terra firme e a destruição continua à vista.",
+   "Animações: freada ao parar de correr, tronco que vira junto com a direção, e brincadeiras de cada personagem com os pets quando você fica parado.",
+   "Convites: chame um amigo pela Fogueira e ele entra direto na sua sala.",
+   "Quem morre com outros jogadores vivos passa a assistir o jogo deles.",
+   "Modo Exploração: o painel F1 mostra o modelo 3D e a descrição de cada item, toca as animações do jogo, e a nave pode ser chamada em qualquer mapa, menos no Topo do Mundo.",
+   "Rex: as cores das chamas valem para o Vulcão Vivo, o Coração de Sol e a Supernova. Vulcão Vivo: +100% de dano de explosão. Chamas brancas: +120% de dano, +100% de dano recebido e pulo 20% mais longe. Carapaça de Obsidiana: escudo de 150 e 10% menos dano.",
+   "Protetor: Blindagem Reativa dá mais 25% de escudo. Bombas de voo: +70% de dano e +30% de área.",
+   "Hipopótamo 40% maior. Cuspidor, o sapo, 20% menor.",
+   "Pó de Cometa só aparece depois de você ver uma chuva de meteoros. O disco de cada chefe só abre depois de você encontrar o chefe.",
+   "Conquista nova: Céu caindo.",
+   "Consertos: chão entre as salas da estação, subida na máquina de mutagênicos pelos lados, Rex flutuando no elevador, queda do Rex, rolagem no painel de itens e itens flutuando em volta do Rex.",
+   "As construções novas deixam o Deserto de Sangue cerca de 12% mais pesado para a placa de vídeo. Nos outros planetas testados ficou quase igual.",
+   "Não testado: uma partida inteira jogada do começo ao fim, a câmera de quem assiste com amigos de verdade e as brincadeiras com pets vistas online.",
+   "Para jogar junto, todos precisam estar na 40."
+  ]
+ },
+ {
+  "versao": 39,
+  "data": "01/01/2027",
+  "titulo": "Oficina e vitrola",
+  "itens": [
+   "Item épico novo: Elixir dos Deuses. +75 de vida e +5% de vida máxima. Conquista Sangue divino: chegue a 1000 de vida máxima a mais do que tinha no começo da partida.",
+   "Galeria: aba Músicas, com um toca-discos de madeira. Escolha a música, o disco é colocado, o braço desce e ela começa. Cada disco tem um desenho próprio, feito a partir do jogo.",
+   "Depois de derrotar o chefe, o portal carrega 25% mais rápido em todas as dificuldades.",
+   "Na Brisa agora só existe o Final 1. Os Finais 2, 3 e 4 aparecem da Tempestade para cima.",
+   "Sentinela: o K-9 ganha 50% mais vida e um jetpack. Arsenal K-9: a cápsula do K-9 cai ao seu lado em todo mundo e ele não tem mais tempo para acabar. O K-9 sem equipamento perdeu 35% da vida.",
+   "No loop, os pets entram na cápsula com você.",
+   "Estação de escotilhas: braços robóticos no teto, escotilhas quebradas em conserto e ferramentas.",
+   "Protetor da Paz: sai reto da cápsula, tem os dedos separados e, no Final 1, quase não se abaixa e segura a pedra na mão.",
+   "Base militar da Terra: chão em todo o mapa, câmera que não entra mais na parede, e o braço amarelo mais alto e com colisão.",
+   "O jogo fica mudo quando você troca de janela.",
+   "Não testado: jogo online, duas pessoas na mesma tela, e uma partida inteira jogada do começo ao fim.",
+   "Nos testes o jogo fechou sozinho uma vez ao entrar num planeta, sem causa encontrada. Se acontecer com você, avise.",
+   "Para jogar junto, todos precisam estar na 39."
+  ]
+ },
+ {
+  "versao": 38,
+  "data": "01/01/2027",
+  "titulo": "Obelisco da Penitência",
+  "itens": [
+   "Item épico novo: Obelisco da Penitência. Nascem 15% menos monstros, e cada cópia reduz mais um pouco, até no máximo 60%. Os obeliscos do grupo todo somam.",
+   "Conquista nova: Dívida quitada. Chegue a qualquer final em menos de 30 minutos para liberar o obelisco. Não vale no modo Explorador.",
+   "Não testado: uma partida inteira com o obelisco, jogo online e duas pessoas na mesma tela.",
+   "Para jogar junto, todos precisam estar na 38."
+  ]
+ },
+ {
+  "versao": 37,
+  "data": "01/01/2027",
+  "titulo": "A volta à Terra",
+  "itens": [
+   "Depois de liberar o Protetor da Paz, um registro da Atlas fala de um mundo novo: o planeta Terra.",
+   "Vença o Deserto de Sangue com o Protetor liberado e uma nave da Atlas desce, abre as portas de trás e leva você de volta à estação, com o relógio parado. Dá para trocar equipamento e mutagênico.",
+   "Um monitor na estação decide o rumo: encerrar a missão ali ou saltar para a Terra.",
+   "Terra: uma base militar inteira no lugar do portal, com corredores, salas, cápsulas e monstros que acham o caminho por dentro. No reator, inicie a extração de dados e derrote o Apex.",
+   "Dois finais novos, com cena própria e registros no LOG.",
+   "No fim da partida dá para dar um loop: volta à estação com todos os itens, monstros 50% mais fáceis e o relógio 5 degraus atrás.",
+   "Dois chefes ao mesmo tempo só nas dificuldades altas ou depois de um loop.",
+   "Pesadelo: ficar fora da cúpula enquanto o portal abre causa dano.",
+   "Item novo: Relógio de Bolso. Libera vencendo um mundo em até 3 minutos.",
+   "Itens de fogo, gelo, área, escudo e cura com números novos, e a Flauta mudou.",
+   "O item que sai do baú não cai mais dentro de parede, cristal ou construção gigante.",
+   "Esc: a ficha do item mostra a descrição inteira.",
+   "Mutante Apex com as pernas ligadas ao corpo e golpes refeitos. Animação de andar refeita nos outros mutantes.",
+   "Verme da Neve não atravessa mais o próprio corpo. O Goblin da Neve tem 200 de vida.",
+   "Protetor da Paz: o jetpack não devolve mais os pulos. Som novo de pulo para ele e de equipamento para a 2B.",
+   "Entrada na cápsula fluida, chegada do K-9 sem corte, cachoeiras de água de verdade e pedras como eram antes.",
+   "Não testado: jogo online, duas pessoas na mesma tela, e uma partida inteira jogada do começo ao fim.",
+   "Para jogar junto, todos precisam estar na 37."
+  ]
+ },
+ {
+  "versao": 36,
+  "data": "01/01/2027",
+  "titulo": "Pedras rachadas, carros novos e o Machado (35.1)",
+  "itens": [
+   "Pedras do mapa refeitas em todos os mundos: fendas fundas de verdade, contorno quebrado e rachas finas.",
+   "Terra: sedãs, picape, furgão e ônibus remodelados, com bancos, volante, vidros quebrados, pneus murchos e ferrugem.",
+   "Terra: casas e prédios com tijolo, reboco caído e concreto rachado. As construções gigantes dos outros mundos também ganharam pedra rachada.",
+   "Item épico novo: Machado de Lenhador, +25% de dano. Libera derrubando 100 árvores em um só mundo.",
+   "Versão de teste das texturas novas. Não testado: chefes, dupla na mesma tela e jogo online, nem cada construção gigante uma por uma.",
+   "Para jogar junto, todos precisam estar na 36."
+  ]
+ },
+ {
+  "versao": 35,
+  "data": "01/01/2027",
+  "titulo": "Terra: os mutantes renasceram",
+  "itens": [
+   "Mutante Apex refeito do zero nas duas formas: corpo contínuo de verdade, rosto liso sem olho nem boca e garras pretas.",
+   "Na segunda forma do Apex, veias vermelhas acesas correm em relevo pelo corpo inteiro.",
+   "Carniceiro refeito nas quatro variações: cara descarnada, costelas à mostra e braços extras que nascem do tronco.",
+   "Mutante Beta refeito: magro, de costelas saltadas, com as patas de aranha saindo do rosto.",
+   "Farejador refeito: músculos, costelas e espinhos contínuos do focinho à cauda.",
+   "Animações novas para todos os mutantes: o corpo prepara o golpe, acerta com peso e demora a se recompor.",
+   "A cintura agora dobra separada do tronco, e o Carniceiro manca quando anda.",
+   "O Farejador curva a espinha no galope, balança o traseiro antes do bote e estala a cauda na rabada.",
+   "Para jogar junto, todos precisam estar na 35."
+  ]
+ },
+ {
+  "versao": 34,
+  "data": "01/01/2027",
+  "titulo": "Atualização dos Pets",
+  "itens": [
+   "Pet novo: Criatura do Céu, uma miniatura da antiga Soberana do Véu. Plana ao seu lado, solta leques de esporos que procuram o alvo e mergulha nos inimigos. Libera vencendo a Seiva Carniceira 10 vezes.",
+   "O Coração do Sol do Rex e a Torreta de Ombro do Protetor agora são pets. Drone, Cão de Fogo e Corvos de Sangue também.",
+   "R34: quaisquer 2 pets diferentes ao mesmo tempo já liberam ele.",
+   "R34: quando sua vida chega a 10% e a barreira está pronta, nada mata você até ele fechar. Nem um golpe fatal. A barreira volta a cada 5 minutos.",
+   "Todo pet agora soma uma parte do seu dano ao dele. Munição, dano, crítico e equipamentos seus deixam os pets mais fortes.",
+   "O Coração do Sol agora queima quem chega perto.",
+   "Item novo, raro: Chave de Fenda, +20% de dano dos pets robóticos.",
+   "Item novo, raro: Manual de Animais, +10% de dano de todos os pets.",
+   "Item novo, épico: Ração de Passarinho, +33% de dano dos pets vivos.",
+   "Os três itens só aparecem para quem já tem um pet que aproveita.",
+   "Para jogar junto, todos precisam estar na 34."
+  ]
+ },
+ {
+  "versao": 33,
+  "data": "01/01/2027",
+  "titulo": "A Terra reconstruída em ruínas",
+  "itens": [
+   "Terra sem cavernas: agora são 6 casas destruídas para entrar: sobrado, casa de madeira, mercado, oficina, casa moderna e capela. Cada uma tem móveis e uma cápsula dourada no fundo, com o mesmo preço e os mesmos itens do baú de caverna.",
+   "Estátua da Liberdade e Cristo Redentor refeitos, com rosto, mãos, cabelo e pregas no pano.",
+   "Torre Eiffel refeita: arcos de renda, plataformas com arcada, sapatas de pedra e a ponta caída ao lado.",
+   "Prédios, viaduto e torre do relógio refeitos com janelas fundas, sacadas, lojas, escada de incêndio, cômodos à mostra e ferro retorcido.",
+   "Carros, postes, semáforos, placas e muros com muito mais detalhe. Novos nas ruas: ponto de ônibus, outdoor e hidrante.",
+   "A ponte do horizonte agora tem começo e fim: nasce num penhasco, e o vão do meio caiu.",
+   "Estação: uma parede atravessava a porta da sala de armamento, e as molduras cortavam os painéis ao lado. Corrigido em todas as portas de correr.",
+   "Corrigida uma mancha preta que podia aparecer na porta dos mutagênicos.",
+   "Ainda vem: Apex, Carniceiro, Farejador e Beta refeitos, com animações novas.",
+   "Para jogar junto, todos precisam estar na 33."
+  ]
+ },
+ {
+  "versao": 32,
+  "data": "01/01/2027",
+  "titulo": "Cápsulas novas, a queda do Rex e a Terra refeita",
+  "itens": [
+   "Cápsula nova do K-9: ela é o próprio mecha dobrado. As 152 peças da casca se soltam, sobem em volta do Protetor e viram o K-9, sem nada surgir do ar.",
+   "O Protetor saiu da cápsula de criogenia. Ele acorda na cápsula dele, que abre em pétalas, e o visor acende antes do primeiro passo. A mesma cápsula leva ele até o planeta.",
+   "Queda nova do Rex: ele se solta da estação, vira devagar até encarar o planeta, desce com os braços para trás, dá uma volta no ar e cai de punho no chão.",
+   "O pouso do Rex agora é uma explosão grande e deixa uma cratera com placas de chão levantadas e brasas.",
+   "Terra vista do espaço refeita em alta resolução: continentes de verdade, mares, desertos, gelo e nuvens. A maior parte do planeta está inteira, com rachaduras de lava por toda parte.",
+   "Ainda vem: construções da Terra, Apex e mutantes refeitos.",
+   "Para jogar junto, todos precisam estar na 32."
+  ]
+ },
+ {
+  "versao": 31,
+  "data": "01/01/2027",
+  "titulo": "Saco do Goblin, vila inteira e nave fechada",
+  "itens": [
+   "Item épico novo: Saco de Moedas do Goblin, com +25% de fragmentos e +25% de experiência dos monstros. Libera ao derrotar 10 Goblins da Neve, somando todas as partidas.",
+   "Goblin da Neve: saco de moedas novo e corrida refeita. Com o roubo nas costas ele segura o saco com as duas mãos e foge olhando para trás.",
+   "Cúpula do templo refeita: células hexagonais que acendem em ondas, energia subindo e um anel vivo onde ela toca o chão.",
+   "Mapa final: as bandeirolas e os panos voltaram para as cordas. Antes eles apareciam soltos no ar.",
+   "Mapa final: a montanha do rio de sangue agora é inteira, sem os cantos cortados.",
+   "Estação espacial: não dá mais para atravessar o teto nem as paredes voando.",
+   "Ainda vem: cápsulas novas, Terra, Apex e mutantes refeitos.",
+   "Para jogar junto, todos precisam estar na 31."
+  ]
+ },
+ {
+  "versao": 30,
+  "data": "01/01/2027",
+  "titulo": "O novo corpo do Protetor da Paz",
+  "itens": [
+   "Modelo novo do Protetor da Paz, com o símbolo da Atlas no ombro direito e PEACE KEEPER nas costas.",
+   "Voo refeito: ele fica em pé quando paira, deita na direção em que voa, as pernas vão juntas e os propulsores giram para baixo.",
+   "Penitência com o Protetor tem cena própria: ele analisa a cratera, pula dentro, é jogado para fora, cai de cara e levanta. O visor fica roxo e um ômega aceso toma o lugar do símbolo.",
+   "Torreta de Ombro refeita: presa no ombro, gira, mira e atira pela boca do cano.",
+   "Nanorreparo: nove chips de perninhas andam pela armadura o tempo todo e correm quando estão curando.",
+   "Carapaça de Obsidiana do Rex: duas placas por ombro, com o símbolo da Atlas.",
+   "Punhos Sísmicos do Rex: manoplas novas, presas no pulso.",
+   "Ainda vem: cápsulas novas, Terra, Apex e mutantes refeitos.",
+   "Para jogar junto, todos precisam estar na 30."
+  ]
+ },
+ {
+  "versao": 29,
+  "data": "01/01/2027",
+  "titulo": "Protetor da Paz e Mutagênicos rebalanceados",
+  "itens": [
+   "Protetor da Paz: +100% de dano elétrico, +25% em todo escudo, voo 30% mais rápido que a corrida. A água tira 1 de vida por segundo.",
+   "Jetpack: espera 0,5 s para começar a encher. No chão enche em 4 s, no ar em 6 s. Religar no ar gasta combustível, então não dá mais para voar sem parar só com toques.",
+   "Penitência no Protetor: jetpack infinito com gás roxo, tiro roxo com +20% de dano e soco com +30%.",
+   "Defensor K-9: metade da vida e 33% menos dano no canhão e no sniper. Chefe derrubado por ele dá 2 itens de chefe.",
+   "Protetor: morte nova (trava em pé, leva choque e cai duro), sons de robô no lugar da voz, neve queimada onde ele decola e aviso de insetos no sistema fora da borda.",
+   "Nanorreparo: 8% da vida por segundo fora de combate.",
+   "Fio de Seiva no Rex e no Protetor: uma explosão de 150% do dano base no ponto de partida, no lugar do rastro.",
+   "Estação de Mutagênicos: o dobro de níveis em quase todo atributo, com passos menores. No Protetor, cada ponto de especial tira 12 s da cápsula.",
+   "Estação espacial: salas sempre carregadas, sem ver o espaço por trás da porta trancada. Todos viram de costas ao entrar na cápsula, sem pulo. Os pés não afundam mais na máquina de mutagênicos.",
+   "Terra sem bichinhos mansos. No mapa final, o rio de sangue agora desce.",
+   "Ainda vem: modelo novo do Protetor, cápsulas novas, Terra, Apex e mutantes refeitos.",
+   "Para jogar junto, todos precisam estar na 29."
+  ]
+ },
+ {
+  "versao": 28,
+  "data": "31/12/2026",
+  "titulo": "Terra, Mutante Apex e o Protetor da Paz",
+  "itens": [
+   "Mundo novo: Terra. O planeta onde os humanos viviam há 30 mil anos, partido ao meio, com lava indo para o espaço e voltando. Aparece inteiro na janela da estação.",
+   "Na Terra: céu vermelho com meteoros no fundo, trovões, grama queimada, árvores mortas, ruas rachadas, carros destruídos, prédios caídos e 7 construções gigantes (a torre de ferro, a mulher da tocha, a torre do relógio e outras).",
+   "Monstro novo: Carniceiro. Vem com um braço, dois, quatro ou três olhos, só ataca de perto e explode em sangue: a explosão machuca e a poça fica 10 segundos.",
+   "Monstro novo: Farejador. Sem olhos, anda em paz pelo mundo. Só ataca se apanhar ou se outros monstros já estiverem brigando com você.",
+   "Monstro novo: Mutante Beta. Invisível: dá para achar pelas pegadas e pelo grunhido. Só o Protetor da Paz enxerga o calor dele.",
+   "Chefe novo: Mutante Apex, com três fases. Ele se regenera, desvia de tiro forte olhando para quem atirou, dobra de tamanho e, no fim, se divide em dois. Dica: no meio de um golpe ele não consegue desviar.",
+   "Item novo: Mutagênico X. +30% de vida, dano, escudo e regeneração. Vem do Apex, junto com a conquista dele.",
+   "Personagem novo: Protetor da Paz. Canhão de 1 tiro por segundo muito forte, soco-foguete em área, voo de até 10 segundos que enche em 4, e a cápsula do Defensor K-9.",
+   "Defensor K-9: a cápsula cai do céu, você entra e ela se transforma peça por peça num mecha do tamanho de um chefe. Tem canhão e um sniper de 400% do dano. Dura 1 minuto, tem metade da vida de um chefe e, no fim, explode e devolve você com a vida cheia. Recarga de 5 minutos.",
+   "Como liberar: em cada mundo (menos no último) há 10% de chance de achar um Protetor quebrado. Só o pet Satélite ou o R34 conserta, em 2 minutos, com os monstros vindo. Consertar libera o personagem e o mundo Terra.",
+   "Depois do conserto, o robô vira seu aliado até o fim da partida: luta, reanima você e pode ser reanimado. O que ele mata conta para o grupo todo.",
+   "11 equipamentos do Protetor na Estação de Mutagênicos, do nível 5 ao 55: Tanque Duplo, Canhão Perfurante, Torreta de Ombro, Punho Sísmico, Rajada Tripla, Nanorreparo, Blindagem Reativa, Soco Magnético, Bombas de Voo, Sentinela e Arsenal K-9.",
+   "LOG: registros novos da Terra e do Protetor da Paz, com notas de cada personagem. A lista agora rola.",
+   "Galeria: Protetor, Defensor K-9, os mutantes, o robô quebrado, a cápsula e as construções da Terra.",
+   "Para jogar junto, os dois precisam estar na 28."
+  ]
+ },
+ {
+  "versao": 27,
+  "data": "31/12/2026",
+  "titulo": "Corredor da estação arrumado",
+  "itens": [
+   "Corredor em T: as plantas ficam todas atrás do vidro, sem folha atravessando.",
+   "Corredor em T: fechada uma fenda no chão e no teto onde os corredores se encontram.",
+   "Quem está na 26 e na 27 pode jogar junto normalmente."
+  ]
+ },
+ {
+  "versao": 26,
+  "data": "31/12/2026",
+  "titulo": "Estação de Mutagênicos",
+  "itens": [
+   "Estação nova: a porta leste da sala criogênica abre para um corredor em T cheio de plantas. De um lado fica o cofre da espada da Criança da Lua, do outro a Estação de Mutagênicos.",
+   "Estrutura molecular: cada nível da conta vale 1 ponto para gastar em vida, dano, escudo, velocidade, recarga e mais. Tudo em número direto, sem porcentagem, e dá para zerar quando quiser.",
+   "Equipamentos: 33 mudanças, 11 para cada personagem, do nível 5 ao 55 da conta. São três quadrados: mudança aditiva, mudança prática e equipamento extra. Tudo aparece no corpo.",
+   "2B: jetpack atualizado, botas de propulsão, canhão de plasma, scanner neural, canhão de fogo, dash ômega, drone, arpão em cadeia, mísseis, campo de força e estrela gêmea.",
+   "Rex: coração do sol, tapa estelar, chama azul, chamas verdes, punhos sísmicos, carapaça de obsidiana, chuva de magma, salto meteoro, chamas brancas, vulcão vivo e supernova gêmea.",
+   "Criança da Lua: lamparina de sangue, armadura dourada, cão de fogo, espada sangrenta, passos de névoa, armadura da lua cheia, corvos de sangue, lua crescente, armadura do carrasco, eclipse e domínio eterno.",
+   "Balanceamento: Rex recebe 20% menos dano e ganha 20% mais vida dos itens. A pedra dele ficou bem maior e acerta mais fácil quem voa. A 2B ganha 20% mais dos itens de velocidade de ataque e anda 20% mais rápido que os outros.",
+   "Todos os mundos: nascem 60% menos monstros enquanto o chefe do portal está vivo. Na neve, os monstros têm 30% mais vida.",
+   "Goblin da Neve: rouba 10% das suas moedas e sai correndo. Derrube ele antes que fuja para receber tudo de volta.",
+   "Verme da Neve: quatro vezes mais comprido que o do deserto. Não atira, mas corre, morde e salta sem parar.",
+   "Seiva Carniceira agora aparece no primeiro mapa, sorteada com o Colosso Oco.",
+   "Chuva, neve e poças não entram mais em cavernas, casas e construções. Não chove mais no mapa do urso de fogo.",
+   "Topo do Mundo: vila com panos, bandeiras e cordas ao vento, nuvens em um tom só e nuvens com volume que não giram mais quando você chega perto.",
+   "Final com a 2B: ela vira a palma para cima para quebrar a pedra, com som novo.",
+   "Para jogar junto, os dois precisam estar na 26."
+  ]
+ },
+ {
+  "versao": 25,
+  "data": "31/12/2026",
+  "titulo": "Elites de caveira e hipopótamo novo",
+  "itens": [
+   "Elites: a barra laranja agora só aparece em monstro de elite, com uma pequena caveira em cima. São raros no começo e ficam comuns do meio para o fim. A cor da barra não muda mais a vida do monstro.",
+   "Hipopótamo: ataca mais rápido e só de perto. Golpe novo: ele se joga em uma área e fica 2,5 segundos deitado, sem reagir. Só a versão elite atira de longe, junto com os golpes de perto.",
+   "As fases demoram 60% mais para passar.",
+   "2B: a Estrela Cadente (R) termina em 2,4 segundos, reduz 85% do dano recebido e, se ela estiver sem escudo, enche o escudo inteiro.",
+   "Cuspidores atacam mais devagar e se revezam, sem cobrir a área toda quando são vários.",
+   "Baús e cápsulas apagam a luz depois de abertos.",
+   "Itens que melhoram um tipo de dano, como sangramento, só aparecem se o seu personagem tiver esse dano ou já tiver pegado algo que dá ele.",
+   "Seiva Carniceira sem a parte de trás transparente.",
+   "Para jogar junto, os dois precisam estar na 25."
+  ]
+ },
+ {
+  "versao": 24,
+  "data": "30/12/2026",
+  "titulo": "O jogo agora se chama Atlas",
+  "itens": [
+   "Nome novo, símbolo novo e tela inicial nova. O seu progresso continua o mesmo.",
+   "Deserto de Sangue sem protetor: depois de vencer o Rei de Sangue e pegar esse final, o céu fica vermelho para sempre, com trovões e símbolos gigantes lançando raios de sangue no chão. Os queimados rezam em volta e os monstros de lá ficam mais fortes.",
+   "Rex sem as bolas brancas nas correntes, e avisos de golpe sem o clarão branco.",
+   "Chegada na estação com a câmera mais longe, sem atravessar o personagem.",
+   "Dentro da estação a câmera não sai mais pela parede.",
+   "A sala da Criança da Lua fica trancada até ela ser desbloqueada, e só ela vê o botão da espada.",
+   "PC que abria o jogo sem personagens nem itens: agora ele confere os arquivos sozinho e prepara de novo o que faltar.",
+   "F12 tira uma captura, e a Fogueira mostra seus troféus com data, o tempo jogado e onde você está.",
+   "Quem está na 23 e quem está na 24 não consegue jogar junto: atualizem os dois."
+  ]
+ },
+ {
+  "versao": 23,
+  "data": "",
+  "titulo": "Montanhas em teia e o teleporte",
+  "itens": [
+   "Mar das Mil Ilhas e Mata do Sussurro com montanhas enormes em arco por cima do mapa.",
+   "Desafio novo: conserte o satélite da Atlas enquanto as hordas tentam destruí-lo.",
+   "Teleporte na estação, liberado com 5 finais: escolha para qual planeta viajar.",
+   "Cada viagem soma 7 milhões de nanites na sua dívida com a Atlas."
+  ]
+ },
+ {
+  "versao": 22,
+  "data": "",
+  "titulo": "Seiva Carniceira",
+  "itens": [
+   "A Soberana do Véu virou uma flor gigante: anda com cipós, chicoteia e, na segunda fase, abre e mostra os dentes.",
+   "Sala da espada na estação: a Criança da Lua acorda sem ela e precisa ir buscar.",
+   "Criaturas antigas refeitas, com corpo inteiriço e escama, couro ou pelo.",
+   "O soco melhorado do Rex ganhou nome: Chamas do Vazio."
+  ]
+ },
+ {
+  "versao": 21,
+  "data": "",
+  "titulo": "A Dívida Divina",
+  "itens": [
+   "Depois de zerar uma vez, uma cratera roxa pode aparecer no mundo. Vença o chefe dela e ganhe um poder novo.",
+   "Cada personagem tem a própria cena e o próprio poder da dívida.",
+   "Vila do Topo do Mundo refeita, com tempestade de neve até acima das nuvens."
+  ]
+ }
+]

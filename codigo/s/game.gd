@@ -294,15 +294,20 @@ func adopt(f: Foe) -> void:
 			b.killed.connect(crowned)
 		else:
 			b.killed.connect(boss_down)
-			Sfx.music("b_" + b.kind)
+			if not b.spared():
+				tema(b.kind)
 		if b is Draco:
 			(b as Draco).gone_home.connect(mourned)
 			(b as Draco).gone_home.connect(func():
 				if b.from_pit and is_instance_valid(pit_):
 					pit_.fell(pit_.global_position))
 		add_child(b)
+		if b.spared():
+			return
 		tell(b.title, b.sub)
 		Fx.boom(b.global_position, b.k.glow, 9)
+		if b is Alvorn and b.state == "desce" and temple is Juramento:
+			(temple as Juramento).desceu(b as Alvorn)
 		return
 	f.killed.connect(func(x: Foe):
 		kills += 1
@@ -321,7 +326,7 @@ func echo(what: String, a: Array) -> void:
 				phase = "boss"
 				king = a[0]
 				temple.kindle()
-				Sfx.music("b_" + king)
+				tema(king)
 		"clear":
 			if temple and temple.phase != "done":
 				temple.charge = 1
@@ -356,6 +361,9 @@ func echo(what: String, a: Array) -> void:
 					(o as Carruagem).abre()
 		"alvorn": fase_alvorn(a[0])
 		"carrasco_visto": ve_carrasco()
+		"carrasco_acorda":
+			tell("Carrasco de Alvorada", "Corte as quatro cordas da carruagem")
+			tema("carrasco")
 		"jura_voto" when temple is Juramento:
 			(temple as Juramento).anuncia(a[0], a[1])
 		"jura_fim" when temple is Juramento:

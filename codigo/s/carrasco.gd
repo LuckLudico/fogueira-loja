@@ -11,6 +11,8 @@ var cortadas := 0
 var joelho := false             # ja ajoelhou com pouca vida
 var roda: Array[Dictionary] = []
 var visto := false
+var carro: Node3D               # a carruagem que ele arrasta, quando o modelo dele nao traz uma
+const CARRO := 2.6
 
 
 func tamanho() -> Array:
@@ -22,6 +24,17 @@ func spared() -> bool:
 
 
 func nasce() -> void:
+	if not corpo.tem_osso("corda_1"):
+		carro = Node3D.new()
+		carro.top_level = true
+		add_child(carro)
+		Carruagem.monta(carro, false)
+		carro.scale = Vector3.ONE * CARRO
+		var s := Sino.casca()
+		s.position = Vector3(0, 5.4, 0)
+		s.scale = Vector3.ONE * 0.8
+		carro.add_child(s)
+		puxa(1.0)
 	go("marcha" if manso else "chase")
 	var w := World.me as Reino
 	if w and not ghost and not demo:
@@ -40,6 +53,24 @@ func weak(at: Vector3) -> bool:
 
 func soft(_at: Vector3) -> float:
 	return 3.0
+
+
+func puxa(k_: float) -> void:
+	## A carruagem vem atras, presa ao chao, e vira devagar com ele.
+	if not carro:
+		return
+	var v := rumo() * -17.0
+	var p := World.me.on(global_position.x + v.x, global_position.z + v.z)
+	var q := carro.global_position.lerp(p, k_) if k_ < 1 else p
+	q.y = World.me.h(q.x, q.z)
+	var f := (global_position - q) * Vector3(1, 0, 1)
+	carro.global_transform = Transform3D(Basis(Vector3.UP, atan2(f.x, f.z)).scaled(Vector3.ONE * CARRO), q)
+
+
+func _process(d: float) -> void:
+	super(d)
+	if carro and not dead:
+		puxa(1 - exp(-3.0 * d))
 
 
 func corda(n: int) -> Vector3:
@@ -75,6 +106,7 @@ func acorda() -> void:
 		return                  # o PC que comanda acorda ele quando o dano chegar la
 	manso = false
 	var g: Game = target.game
+	Rede.news("carrasco_acorda")
 	act = "ruge"
 	go("ruge")
 	corpo.play("ruge" if corpo.real("ruge") else "parado", 0.3, 1.0, 0.0, true)
@@ -310,5 +342,8 @@ func die() -> void:
 		Fx.jolt(1.0)
 		Sfx.at("boom", p, 8, 0.6))
 	t.tween_interval(4.0)
+	if carro:
+		t.tween_callback(func(): Vfx.burst("madeira", carro.global_position + Vector3.UP * 5, 5, 40, 18))
+		t.tween_callback(carro.queue_free)
 	t.tween_method(corpo.melt, 0.0, 1.0, 2.0)
 	t.tween_callback(queue_free)
