@@ -375,7 +375,7 @@ func use(p: Player) -> void:
 	if type == "destino":
 		(get_meta("lar") as Destino).use(p)
 		return
-	if type == "capsula" and game.recall and not game.terra and not game.routed:
+	if type == "capsula" and game.recall and not game.terra and not game.reino and not game.routed:
 		p.hud.say("Escolha o destino no monitor")
 		Sfx.ui("deny", -6)
 		return

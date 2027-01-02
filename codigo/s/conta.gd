@@ -10,6 +10,8 @@ var finals := {}          # finais ja vistos
 var ends := 0               # quantas vezes ja viu um final: cinco liberam o teleporte da Atlas
 var orbit := 0              # planeta em volta do qual a estacao ficou
 var paz := false            # Protetor da Paz consertado: libera ele e a Terra
+var lascas := 0             # Lascas da Jura: tres liberam o Reino do Juramento
+var reino := false          # a rota do Reino ja foi aberta
 var debt := 0               # nanites devidos a Atlas
 var told_ := false          # ja avisou que o teleporte abriu
 var met := {}             # chefes secretos ja enfrentados: so entao entram na galeria
@@ -39,6 +41,8 @@ func _ready() -> void:
 		orbit = f.get_value("conta", "orbita", 0)
 		debt = f.get_value("conta", "debito", 0)
 		paz = f.get_value("conta", "paz", false)
+		lascas = clampi(f.get_value("conta", "lascas", 0), 0, 3)
+		reino = f.get_value("conta", "reino", false)
 		told_ = f.get_value("conta", "avisado", false)
 		mol = f.get_value("conta", "molecula", {})
 		eqp = f.get_value("conta", "equipamentos", {})
@@ -56,6 +60,8 @@ func save() -> void:
 	f.set_value("conta", "orbita", orbit)
 	f.set_value("conta", "debito", debt)
 	f.set_value("conta", "paz", paz)
+	f.set_value("conta", "lascas", lascas)
+	f.set_value("conta", "reino", reino)
 	f.set_value("conta", "avisado", told_)
 	f.set_value("conta", "molecula", mol)
 	f.set_value("conta", "equipamentos", eqp)
@@ -75,6 +81,11 @@ func earn(x: float) -> void:
 	changed.emit()
 
 
+func mundos() -> Array:
+	## Os mundos que da para escolher no comeco, pelo numero do seletor.
+	return range(7) + ([7] if paz else []) + ([8] if reino else [])
+
+
 func done() -> bool:
 	## Ja zerou alguma vez, em qualquer dificuldade.
 	return not finals.is_empty() or ["galinha", "cubo", "calice", "noite"].any(func(i): return i in Feats.have)
@@ -83,7 +94,7 @@ func done() -> bool:
 func seen(id: String) -> void:
 	first = not done()
 	finals[id] = true
-	if id in ["topo", "rei", "abandono", "terra"]:
+	if id in ["topo", "rei", "abandono", "terra", "jura", "guardiao"]:
 		ends += 1
 	save()
 

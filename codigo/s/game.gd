@@ -38,7 +38,10 @@ var recall := false        # voltou para a estacao no cargueiro, no meio da miss
 var plot := false          # a nave veio sozinha, depois do Deserto de Sangue: a escolha e entre encerrar e a Terra
 var left_ := 0             # mundo de onde a nave saiu
 var left_terra := false
+var left_reino := false
 var routed := false        # ja escolheu para onde ir, no monitor da estacao
+var reino := false         # o destino escolhido la foi o Reino do Juramento
+var carros := [randi_range(1, 2), randi_range(3, 4)]     # em que fases vem uma Carruagem Perdida
 var terra := false         # o destino escolhido la foi a Terra
 var ending := 3         # qual final a tela de vitoria mostra
 var boss_id := ""
@@ -89,6 +92,7 @@ func again() -> void:
 	recall = false
 	routed = false
 	terra = false
+	reino = false
 	Feats.begin()
 	if views:
 		views.visible = true
@@ -342,6 +346,20 @@ func echo(what: String, a: Array) -> void:
 			Paz.pal.heed_(a)
 		"paz_diz" when is_instance_valid(Paz.pal) and a.size() == 2 and a[0] is String:
 			Paz.pal.mirror(a[0], a[1])
+		"sino":
+			for o: Interact in get_tree().get_nodes_in_group("use"):
+				if o is Sino and (o as Sino).n == a[0]:
+					(o as Sino).toca()
+		"lasca":
+			for o: Interact in get_tree().get_nodes_in_group("use"):
+				if o is Carruagem:
+					(o as Carruagem).abre()
+		"alvorn": fase_alvorn(a[0])
+		"carrasco_visto": ve_carrasco()
+		"jura_voto" when temple is Juramento:
+			(temple as Juramento).anuncia(a[0], a[1])
+		"jura_fim" when temple is Juramento:
+			(temple as Juramento).encerra(a[0])
 		"cargueiro": cargo_in(a[0], a[1], a[2] if a.size() > 2 else true)
 		"embarque": embark()
 		"destino" when World.me is Estacao and is_instance_valid((World.me as Estacao).desk):
@@ -371,6 +389,23 @@ func echo(what: String, a: Array) -> void:
 				if o.type == "saida" and not o.used:
 					o.finale()
 					return
+
+
+func ve_carrasco() -> void:
+	## Primeiro encontro com o gigante da estrada.
+	var c: Carrasco = null
+	for f: Foe in get_tree().get_nodes_in_group("foe"):
+		if f is Carrasco:
+			c = f
+	if not c or c.dead:
+		return
+	c.visto = true
+	Cena.passa(self, 4.0, func(f: Filme, p: Player, t: float):
+		if is_instance_valid(c):
+			var v := c.rumo()
+			var o := c.global_position + v * (30 - t * 2.5) + v.cross(Vector3.UP) * 9
+			f.look(p, world.on(o.x, o.z) + Vector3.UP * 1.6, c.global_position + Vector3.UP * (7 + t * 2.4), 58),
+		func(): tell("Carrasco de Alvorada", "Ele só levanta a mão para quem atrapalha"))
 
 
 func split() -> void:
@@ -497,7 +532,7 @@ func enter_station() -> void:
 
 func at_top() -> bool:
 	## O ultimo mundo: depois dos seis planetas, ou escolhido no Explorador.
-	return not terra and (first == 6 or stage >= trip)
+	return not terra and not reino and (first == 6 or stage >= trip)
 
 
 func land() -> int:
@@ -505,6 +540,10 @@ func land() -> int:
 	# Fora do Explorador, a Terra so abre pelo monitor da estacao, depois do Deserto de Sangue.
 	if terra:
 		return 6
+	if reino:
+		return 7
+	if first == 8:
+		return 7 if stage == 0 else (stage - 1) % 6
 	if first == 7:
 		return 6 if stage == 0 else (stage - 1) % 6
 	return (first + stage) % 6
@@ -512,7 +551,7 @@ func land() -> int:
 
 func enter() -> void:
 	if not Rede.client():
-		trip = 7 if first == 7 else 6
+		trip = 7 if first in [7, 8] else 6
 	if at_top():
 		await enter_top()
 		return
@@ -525,10 +564,11 @@ func enter() -> void:
 		if not is_inside_tree():
 			return
 	else:
-		deck = {n = land(), terra = terra, trip = trip, seed = randi(), hour = randf(), pity = Conta.done(), fell = "rei" in Conta.finals or fallen_}
+		deck = {n = land(), terra = terra, reino = reino, carro = Carruagem.cabe(self), trip = trip, seed = randi(), hour = randf(), pity = Conta.done(), fell = "rei" in Conta.finals or fallen_}
 	trip = deck.get("trip", 6)
 	terra = deck.get("terra", false)
-	world = World.new(deck.n, deck.seed)
+	reino = deck.get("reino", false)
+	world = World.novo(deck.n, deck.seed)
 	World.hour = deck.hour
 	world.fallen = deck.get("fell", false) and world.biome.name == "Deserto de Sangue"
 	var odds: float = {"Mar de Areia": 0.1, "Deserto de Sangue": 0.25, "Mar das Mil Ilhas": 0.5}.get(world.biome.name, 0.0)
@@ -545,8 +585,8 @@ func enter() -> void:
 		world.web = web_ == 1 and Teia.fits(world.biome.name)
 		world.wall = world.wall and not world.web
 	# O Protetor quebrado aparece em qualquer mundo, menos no ultimo.
-	var scrap := not calm() and not world.rare and not pal_ok and land() != 6 and (randf() < Sucata.CHANCE or "paz" in force_)
-	world.probe = scrap or not calm() and not world.rare and (randf() < Antena.ODDS or "antena" in force_)
+	var scrap := not calm() and not world.rare and not pal_ok and land() < 6 and (randf() < Sucata.CHANCE or "paz" in force_)
+	world.probe = scrap or not calm() and not world.rare and not world is Reino and (randf() < Antena.ODDS or "antena" in force_)
 	if Rede.client():
 		world.probe = deck.get("probe", false)
 		scrap = deck.get("scrap", false)
@@ -569,6 +609,8 @@ func enter() -> void:
 	near = null
 	if world.fort and not calm():
 		temple = Reator.born(self, world)
+	elif world is Reino and not calm():
+		temple = Juramento.born(self, world as Reino)
 	else:
 		temple = Interact.new()
 		temple.type = "temple"
@@ -578,6 +620,9 @@ func enter() -> void:
 			# No Explorador o portal fica no patio: a base e so para visitar.
 			var yard := world.fort.at(Vector3(0, 0, 24))
 			temple.position = world.on(yard.x, yard.z)
+		if world is Reino:
+			# No Explorador o portal fica perto da chegada, e a arena livre para passear.
+			temple.position = world.on(world.start.x + 34, world.start.y - 6)
 		temple.rotation.y = randf() * TAU
 	add_child(temple)
 	if calm():
@@ -600,6 +645,10 @@ func enter() -> void:
 		o.basis = Basis(Quaternion(Vector3.UP, world.up(p.x, p.z))) * Basis(Vector3.UP, randf() * TAU)
 		add_child(o)
 	totems(deck.seed)
+	if deck.get("carro", false):
+		var car := Carruagem.place(self, deck.seed)
+		if car:
+			add_child(car)
 	if world.probe and world.dish.z > 0:
 		var o: Antena = Sucata.new() if scrap else Antena.new()
 		o.game = self
@@ -608,7 +657,7 @@ func enter() -> void:
 		add_child(o)
 	pit_ = null
 	hush = 0
-	if not calm():
+	if not calm() and not world is Reino:
 		pit_ = Cratera.place(self, deck.seed, deck.get("pity", false))
 		if pit_:
 			add_child(pit_)
@@ -692,7 +741,7 @@ func enter() -> void:
 		fl.build()
 		fl.position = player.global_position + Vector3(0, 8, -40)
 		dolls.append(fl)
-	for id in [king] if king != "soberana" else []:
+	for id in [king] if king not in ["soberana", "alvorn"] else []:
 		for part in Lib.parts("alien/" + id):
 			var m := Lib.piece(self, "alien/" + id, part, Lib.toon(3.5, 0.45, 1.9, 8.0) if id == "soberana" else Lib.toon(4.5, 0.4))
 			m.position = player.global_position + Vector3(0, 8, -40)
@@ -894,7 +943,7 @@ func pick_boss() -> String:
 
 func boss_alive() -> bool:
 	for b in bosses:
-		if is_instance_valid(b) and not b.dead and not (b is Draco and b.state == "adeus" and not b.rig.visible):
+		if is_instance_valid(b) and not b.dead and not (b is Draco and b.state == "adeus" and not b.rig.visible) and not b.spared():
 			return true
 	return false
 
@@ -909,7 +958,7 @@ func wake() -> void:
 		pick_boss()
 	Rede.news("kindle", [king])
 	var ids := [king if king else pick_boss(), Boss.stock().pick_random()]
-	Sfx.music("b_" + String(ids[0]))
+	tema(ids[0])
 	credits = minf(credits, 25 * coef())
 	await get_tree().create_timer(1.8, false).timeout
 	# Dois chefes: so no Pesadelo, no fim do Cataclismo ou depois de um loop.
@@ -922,7 +971,10 @@ func wake() -> void:
 		# Na Terra so existe ele. E ele ja vira dois sozinho.
 		ids[1] = "apex"
 		count = 1
-	if dared:
+	if king == "alvorn":
+		ids[1] = "alvorn"
+		count = 1
+	if dared and king != "alvorn":
 		# O mesmo chefe, duas vezes.
 		ids.append(ids[1])
 		ids[1] = ids[0]
@@ -934,7 +986,7 @@ func wake() -> void:
 		var a := randf() * TAU
 		var p := temple.global_position + Vector3(cos(a), 0, sin(a)) * 24
 		b.position = world.on(p.x, p.z)
-		b.twin = hard() and i < 2
+		b.twin = hard() and i < 2 and count > 1
 		b.killed.connect(boss_down)
 		b.call_help.connect(func(n: int):
 			if not doom():
@@ -947,7 +999,78 @@ func wake() -> void:
 		bosses.append(b)
 		tell(b.title, b.sub)
 		Fx.boom(b.global_position, b.k.glow, 9)
+		if b is Alvorn and temple is Juramento:
+			(temple as Juramento).desceu(b as Alvorn)
 	waking = false
+
+
+func tema(id: String) -> void:
+	## Musica da luta. Quem ainda nao tem a sua usa a de um parente.
+	if "m_b_" + id in Sfx.bank:
+		Sfx.music("b_" + id)
+		return
+	if not calm():
+		Conta.meet(id)
+	Sfx.song = ""
+	Sfx.music({"alvorn": "b_draco", "carrasco": "b_colosso"}.get(id, "b_colosso"))
+
+
+func povoa() -> void:
+	## O Reino ja tem quem o guarde antes do diretor mandar monstros.
+	if Rede.client() or calm() or not world is Reino:
+		return
+	var w := world as Reino
+	var c := Boss.born("carrasco") as Carrasco
+	c.rise("carrasco", pow(coef(), 1.1) * crowd(), player, Vector3.ZERO, coef())
+	c.position = w.estrada[(w.estrada.size() * 3) / 8]
+	c.killed.connect(boss_down)
+	add_child(c)
+	bosses.append(c)
+	var hora := [["gargula", "catedral", 3], ["gargula", "castelo", 3], ["mimico", "castelo", 1], ["mimico", "vila", 1], ["mimico", "torre", 1]]
+	for q: Array in hora:
+		for i: int in q[2]:
+			var o := w.lugar(q[1])
+			var a := randf() * TAU
+			var r := 14.0 if q[1] == "vila" else 34.0 + randf() * 14.0
+			var p := w.on(o.x + cos(a) * r, o.y + sin(a) * r)
+			var f := Foe.born(q[0]) as Jurado
+			f.dormindo = true
+			f.posto = true
+			f.setup(q[0], coef(), player, coef())
+			f.position = p
+			arma_(f)
+	for x: float in [-9.0, 9.0]:
+		var o := w.lugar("ponte")
+		var f := Foe.born("ogro") as Jurado
+		f.posto = true
+		f.setup("ogro", coef(), player, coef())
+		f.position = w.on(o.x + x, o.y - 84) + Vector3.UP * 0.3
+		arma_(f)
+
+
+func arma_(f: Foe) -> void:
+	f.killed.connect(func(x: Foe):
+		kills += 1
+		for q: Player in squad:
+			if q.alive:
+				q.kill_reward(x)
+			elif not q.remote:
+				q.pay(x))
+	add_child(f)
+
+
+func fase_alvorn(n: int) -> void:
+	## Virada de fase: uma cena curta, igual em todos os PCs.
+	var b: Alvorn = (temple as Juramento).dragao() if temple is Juramento else null
+	if not b:
+		return
+	tell("Ele sobe" if n == 2 else "A espada fala por ele", "Derrube Alvorn com o próprio raio" if n == 2 else "As veias da Jura acenderam")
+	if n == 3:
+		b.sangra()
+	Cena.passa(self, 2.6, func(f: Filme, p: Player, t: float):
+		if is_instance_valid(b):
+			var v := b.rumo()
+			f.look(p, b.head_at() + v * (19 - t * 2) + v.cross(Vector3.UP) * 7 + Vector3.UP * 1.5, b.head_at(), 50))
 
 
 func twin_of(a: Apex, b: Apex) -> void:
@@ -1011,6 +1134,9 @@ func mourned() -> void:
 
 
 func boss_down(f: Foe) -> void:
+	if f is Alvorn or f is Carrasco:
+		reino_down(f)
+		return
 	for p: Player in squad:
 		if p.alive:
 			p.kill_reward(f)
@@ -1054,6 +1180,36 @@ func boss_down(f: Foe) -> void:
 		get_tree().create_timer(3.0, false).timeout.connect(omen)
 	if not boss_alive() and temple.charge < 1:
 		shout("Fique na cúpula até o templo despertar" if temple is not Reator else "Espere a extração terminar")
+
+
+func reino_down(f: Foe) -> void:
+	## Os dois grandes do Reino: um solta o terceiro sino, o outro se rende.
+	kills += 1
+	for p: Player in squad:
+		if p.alive:
+			p.kill_reward(f)
+		elif not p.remote:
+			p.pay(f)
+	if f is Carrasco:
+		if (f as Carrasco).cortadas >= 4 and not calm():
+			Feats.win("guizo")
+		if not boss_alive() and Sfx.song.begins_with("b_"):
+			Sfx.music("explore")
+		for q: Foe in get_tree().get_nodes_in_group("foe"):
+			if q is Ponto and q.kind == "corda":
+				(q as Ponto).some()
+		var v := (f as Carrasco).rumo()
+		var at := world.on(f.global_position.x - v.x * 9, f.global_position.z - v.z * 9)
+		add_child(Sino.novo(self, 2, at))
+		tell("O Carrasco caiu", "O terceiro sino estava na carruagem")
+		for p: Player in squad:
+			if not p.remote:
+				drop(Items.roll(true, false, true, p), at + Vector3(3, 2, 3))
+		return
+	Sfx.music("explore")
+	get_tree().create_timer(4.5, false).timeout.connect(func():
+		if is_inside_tree() and temple is Juramento:
+			(temple as Juramento).finish())
 
 
 # ------------------------------------------------------------------ Boss secreto
@@ -1317,7 +1473,7 @@ var cargo: Cargueiro            # a nave que veio buscar
 
 func cargo_call() -> void:
 	## Deserto de Sangue vencido e o Protetor da Paz ja liberado: a Atlas quer conversar.
-	if Rede.client() or calm() or easy() or terra or not Conta.paz or world.biome.name != "Deserto de Sangue":
+	if Rede.client() or calm() or easy() or terra or reino or not (Conta.paz or Conta.reino) or world.biome.name != "Deserto de Sangue":
 		return
 	get_tree().create_timer(5.0, false).timeout.connect(func():
 		if is_inside_tree() and phase == "clear" and not cargo:
@@ -1359,12 +1515,14 @@ func embark() -> void:
 	if Registro.open(world.biome.name, squad.map(func(p: Player): return Elenco.who(p))):
 		shout("Novo registro no LOG")
 	plot = cargo.story
-	left_ = land()
+	left_ = World.slot(world.biome.name)
 	left_terra = terra
+	left_reino = reino
 	routed = false
 	stage += 1
 	recall = true
 	terra = false
+	reino = false
 	thieves = 0
 	thief_t = randf_range(35.0, 70.0)
 	for h in huds:

@@ -33,11 +33,20 @@ const KINDS := {
 	carniceiro = {nome = "Carniceiro", hp = 84.0, speed = 6.9, dmg = 12.0, size = 1.15, reach = 6.5, cost = 11.0, xp = 14.0, gold = 9.0, glow = Color(0.75, 0.06, 0.04), rad = 0.42, tall = 0.95, moves = [["garras", 0.0, 3.4, "Garras"], ["bote", 2.6, 6.6, "Bote"]]},
 	farejador = {nome = "Farejador", hp = 170.0, speed = 11.5, dmg = 17.0, size = 1.5, reach = 11.0, cost = 24.0, xp = 27.0, gold = 18.0, glow = Color(0.7, 0.12, 0.10), rad = 0.55, tall = 0.7, moves = [["mordida", 0.0, 4.2, "Mordidas"], ["bote", 3.5, 11.0, "Bote"], ["rabada", 0.0, 3.8, "Rabada"]]},
 	beta = {nome = "Mutante Beta", hp = 300.0, speed = 6.2, dmg = 27.0, size = 1.45, reach = 5.0, cost = 46.0, xp = 60.0, gold = 38.0, glow = Color(0.6, 0.10, 0.08), rad = 0.42, tall = 1.0, moves = [["talho", 0.0, 3.6, "Talho duplo"], ["esmaga", 0.0, 4.2, "Esmagar"]]},
+	vazio = {nome = "Cavaleiro Vazio", hp = 120.0, speed = 5.6, dmg = 15.0, size = 1.1, reach = 3.2, cost = 13.0, xp = 17.0, gold = 11.0, glow = Color(1, 0.2, 0.12), rad = 0.5, tall = 2.1, moves = [["golpe_corte", 0.0, 3.4, "Corte"], ["golpe_estocada", 2.4, 6.0, "Estocada"], ["golpe_trombada", 4.0, 9.5, "Trombada"]]},
+	padre = {nome = "Padre do Turíbulo", hp = 165.0, speed = 3.9, dmg = 15.0, size = 1.2, reach = 16.0, cost = 24.0, xp = 28.0, gold = 19.0, glow = Color(1, 0.3, 0.15), rad = 0.55, tall = 2.6, moves = [["golpe_gira", 0.0, 4.6, "Girar o turíbulo"], ["golpe_fumaca", 0.0, 30.0, "Fumaça que cura"]]},
+	gargula = {nome = "Gárgula", hp = 130.0, speed = 10.5, dmg = 17.0, size = 1.15, reach = 22.0, cost = 22.0, xp = 24.0, gold = 16.0, glow = Color(1, 0.35, 0.15), rad = 0.6, tall = 2.0, fly = 6.5, moves = [["golpe_garra", 0.0, 3.6, "Garras"], ["golpe_mergulho", 3.0, 26.0, "Cair como pedra"]]},
+	mimico = {nome = "Baú Mímico", hp = 230.0, speed = 7.8, dmg = 21.0, size = 1.15, reach = 4.0, cost = 30.0, xp = 36.0, gold = 40.0, glow = Color(1, 0.3, 0.15), rad = 0.65, tall = 1.3, moves = [["golpe_morde", 0.0, 3.0, "Mordida"], ["golpe_salto", 3.0, 9.0, "Bote"]]},
+	ginete = {nome = "Ginete sem Cabeça", hp = 260.0, speed = 9.5, dmg = 21.0, size = 1.45, reach = 9.0, cost = 38.0, xp = 44.0, gold = 28.0, glow = Color(0.95, 0.2, 0.12), rad = 0.85, tall = 2.9, moves = [["golpe_lanca", 0.0, 5.5, "Lança"], ["golpe_investida", 7.0, 34.0, "Investida"]]},
+	ogro = {nome = "Ogro do Pedágio", hp = 620.0, speed = 4.4, dmg = 29.0, size = 2.2, reach = 7.0, cost = 62.0, xp = 78.0, gold = 48.0, glow = Color(1, 0.35, 0.12), rad = 1.25, tall = 4.4, moves = [["golpe_varre", 0.0, 7.0, "Varrida"], ["golpe_pilar", 0.0, 8.5, "Pilar no chão"], ["golpe_porta", 5.0, 13.0, "Empurrão com a porta"]]},
+	corda = {nome = "Corda da carruagem", hp = 100.0, speed = 0.0, dmg = 0.0, size = 1.0, reach = 1.0, cost = 9999.0, xp = 0.0, gold = 0.0, glow = Color(1, 0.6, 0.3), rad = 0.9, tall = 2.6, moves = []},
+	para_raio = {nome = "Espada acesa", hp = 40.0, speed = 0.0, dmg = 0.0, size = 1.0, reach = 1.0, cost = 9999.0, xp = 0.0, gold = 0.0, glow = Color(0.7, 0.85, 1), rad = 1.1, tall = 4.2, moves = []},
+	espadachim = {nome = "Cavaleiro das Mil Espadas", hp = 760.0, speed = 5.8, dmg = 27.0, size = 1.7, reach = 6.0, cost = 74.0, xp = 95.0, gold = 58.0, glow = Color(1, 0.22, 0.12), rad = 0.85, tall = 3.2, moves = [["golpe_garra", 0.0, 4.4, "Garra de lâminas"], ["golpe_soco", 0.0, 4.0, "Soco de ferro"], ["golpe_arremessa", 6.0, 38.0, "Arremessar espada"], ["golpe_chuva", 0.0, 60.0, "Chamar as espadas"]]},
 }
 
 static func born(id: String) -> Foe:
 	## Cria o tipo certo de inimigo.
-	return load("res://s/%s.gd" % (id if id in ["larva", "goblin", "verme_neve"] else "mutante" if id in ["carniceiro", "farejador", "beta"] else "sangue" if id in ["queimado", "vespa", "sorriso"] else ("bicho" if "moves" in KINDS[id] else "foe"))).new()
+	return load("res://s/%s.gd" % ("jurado" if id in Reino.POVO else "ponto" if id in ["corda", "para_raio"] else id if id in ["larva", "goblin", "verme_neve"] else "mutante" if id in ["carniceiro", "farejador", "beta"] else "sangue" if id in ["queimado", "vespa", "sorriso"] else ("bicho" if "moves" in KINDS[id] else "foe"))).new()
 
 
 func spared() -> bool:

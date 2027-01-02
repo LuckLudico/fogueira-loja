@@ -28,11 +28,13 @@ const INFO := {
 	rei = {hp = 5200.0, dmg = 32.0, glow = Color(1, 0.10, 0.07), gold = 400.0, xp = 900.0, t = "Rei de Sangue", s = "O dono da coroa que nunca caiu", r = "ovo"},
 	apex = {hp = 3300.0, dmg = 23.0, glow = Color(0.95, 0.10, 0.08), gold = 230.0, xp = 380.0, t = "Mutante Apex", s = "Trinta mil anos aprendendo a não morrer", r = "mutagenico_x"},
 	draco = {hp = 3100.0, dmg = 23.0, glow = Color(1, 0.12, 0.08), gold = 210.0, xp = 340.0, t = "Dragão de Sangue", s = "O que a Luz de Sangue fez com o último guardião", r = "ovo"},
+	carrasco = {hp = 3900.0, dmg = 25.0, glow = Color(1, 0.35, 0.18), gold = 220.0, xp = 420.0, t = "Carrasco de Alvorada", s = "Ele carrega quem ninguém quis julgar", r = "guizo"},
+	alvorn = {hp = 5600.0, dmg = 27.0, glow = Color(0.9, 0.95, 1), gold = 420.0, xp = 950.0, t = "Alvorn, o Último Juramento", s = "O guardião da Jura", r = "ovo"},
 }
 
 static func stock() -> Array:
 	## Chefes que podem aparecer sorteados em qualquer mundo.
-	return INFO.keys().filter(func(q): return q not in ["rei", "apex"])
+	return INFO.keys().filter(func(q): return q not in ["rei", "apex", "carrasco", "alvorn"])
 
 
 static func born(id: String) -> Boss:
@@ -42,6 +44,8 @@ static func born(id: String) -> Boss:
 		return load("res://s/seiva.gd").new()
 	if id == "apex":
 		return load("res://s/apex.gd").new()
+	if id in ["carrasco", "alvorn"]:
+		return load("res://s/%s.gd" % id).new()
 	if id == "draco":
 		return load("res://s/draco.gd").new()
 	return load("res://s/feras.gd").new() if id in ["tubarao", "urso"] else Boss.new()

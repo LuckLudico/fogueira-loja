@@ -389,12 +389,12 @@ func ask(what: String) -> void:
 
 @rpc("any_peer", "reliable")
 func asked(what: String) -> void:
-	if not lead() or not main.game or what not in ["temple", "monolito", "saida", "pedra", "desafio", "ganancia", "cratera", "antena", "cargueiro"]:
+	if not lead() or not main.game or what not in ["temple", "monolito", "saida", "pedra", "desafio", "ganancia", "cratera", "antena", "cargueiro", "sino", "carruagem", "jura_leva", "jura_poupa"]:
 		return
 	var q: Dictionary = folk.get(multiplayer.get_remote_sender_id(), {})
 	for o: Interact in get_tree().get_nodes_in_group("use"):
 		if o.type == what and o.open_now() and is_instance_valid(q.get("p")) and q.p.global_position.distance_to(o.spot()) < o.reach + 8:
-			o.use(main.game.player)
+			o.use(q.p if o is Escolha else main.game.player)
 			return
 
 

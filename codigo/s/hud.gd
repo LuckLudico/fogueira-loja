@@ -602,6 +602,8 @@ func status() -> void:
 		"clear": goal = "Atravesse o portal" if game.temple is not Reator else "Use o monitor do reator"
 		"court": goal = "O Rei de Sangue" if is_instance_valid(game.lord) and game.lord.fase > 0 else "Espere"
 		"crown": goal = "Entre no portal"
+	if is_instance_valid(game.temple) and game.temple is Juramento and not game.calm():
+		goal = (game.temple as Juramento).meta()
 	text(o + Vector2(18, 112), goal, 19, Fx.GOLD, HORIZONTAL_ALIGNMENT_LEFT, -1, bold)
 	if game.phase == "boss" and player.alive and game.up().all(func(p: Player): return not game.temple.holds(p)) and game.temple.charge < 1:
 		text(Vector2(0, 176 if big_t <= 0 else 330), "Volte para a cúpula" if game.temple is not Reator else "Volte para a sala do reator", 24, Color(1, 0.4, 0.25), HORIZONTAL_ALIGNMENT_CENTER, size.x, bold)
@@ -617,7 +619,7 @@ func base_goal() -> String:
 func bosses() -> void:
 	var i := 0
 	for b in game.bosses:
-		if not is_instance_valid(b) or b.dead:
+		if not is_instance_valid(b) or b.dead or b.spared():
 			continue
 		var w := 620.0
 		var o := Vector2(size.x / 2 - w / 2, 64 + i * 66)

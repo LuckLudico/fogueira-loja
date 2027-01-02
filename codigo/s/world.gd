@@ -23,6 +23,7 @@ const BIOMES := [
 	{name = "Mar das Mil Ilhas", boss = "tubarao", peril = "veneno", soil = "areia", step = "dirt", deep = 0.55, under = Color(0.7, 0.62, 0.52), relief = "ilhas", lake = "agua", sea = 0.4, cap = 0.25, weather = {n = 500, fall = Vector3(1.6, 0.05, 0.6), color = Color(0.85, 1, 1), glow = 1.1, size = 0.028, wave = 0.9}, zenith = Color(0.05, 0.28, 0.56), mid = Color(0.26, 0.64, 0.8), horizon = Color(0.78, 0.93, 0.92), cloud = Color(1.0, 0.99, 0.96), sun = Color(1, 0.94, 0.8), sun_rot = Vector3(-46, 60, 0), ambient = Color(0.5, 0.66, 0.76), fog = Color(0.62, 0.83, 0.88), grass_a = Color(0.3, 0.44, 0.22), grass_b = Color(0.56, 0.62, 0.3), dirt = Color(0.88, 0.78, 0.56), rock_a = Color(0.3, 0.36, 0.4), rock_b = Color(0.6, 0.6, 0.54), leaf_a = Color(0.14, 0.46, 0.3), leaf_b = Color(0.5, 0.66, 0.26), air = [Color(0.42, 0.62, 0.26), Color(0.95, 0.6, 0.62), 90], trees = ["tree_i", "tree_i", "tree_n", "tree_n", "tree_o", "tree_o", "tree_i"], forest = 300, cover = {grass = 0.8, tall = 0.07, fern = 0.03, taioba = 0.016, flower = 0.018, pebbles = 0.03, coral = 0.02, anemona = 0.02, alga = 0.09, estrela = 0.006}, logs = 22, stumps = 6},
 	{name = "Deserto de Sangue", boss = "draco", peril = "calor", soil = "sangue", step = "dirt", deep = 0.6, under = Color(0.5, 0.36, 0.36), relief = "rubro", lake = "", cap = 0.35, weather = {n = 900, fall = Vector3(5.5, -0.5, 2.4), color = Color(1, 0.28, 0.2), glow = 1.4, size = 0.024, wave = 0.6, streak = 5.0}, zenith = Color(0.17, 0.09, 0.14), mid = Color(0.46, 0.24, 0.25), horizon = Color(0.88, 0.52, 0.4), cloud = Color(0.74, 0.46, 0.43), sun = Color(1, 0.74, 0.62), sun_rot = Vector3(-34, 200, 0), ambient = Color(0.52, 0.46, 0.56), fog = Color(0.58, 0.36, 0.33), grass_a = Color(0.23, 0.07, 0.075), grass_b = Color(0.40, 0.125, 0.115), dirt = Color(0.44, 0.2, 0.16), rock_a = Color(0.2, 0.13, 0.16), rock_b = Color(0.42, 0.24, 0.25), leaf_a = Color(0.5, 0.06, 0.08), leaf_b = Color(0.8, 0.16, 0.12), trees = [], forest = 0, cover = {grass = 1.15, tall = 0.3, pebbles = 0.05}, logs = 0, stumps = 0},
 	{name = "Terra", boss = "apex", soil = "terra", peril = "calor", step = "step", deep = 0.4, under = Color(0.46, 0.42, 0.42), relief = "ruina", lake = "magma", cap = 0.3, weather = {n = 1100, fall = Vector3(1.6, 0.5, 0.8), color = Color(1, 0.42, 0.14), glow = 2.6, size = 0.026, wave = 1.0}, zenith = Color(0.22, 0.03, 0.03), mid = Color(0.5, 0.07, 0.04), horizon = Color(0.95, 0.30, 0.10), cloud = Color(0.62, 0.12, 0.08), sun = Color(1, 0.62, 0.46), sun_rot = Vector3(-34, 160, 0), ambient = Color(0.56, 0.44, 0.46), fog = Color(0.36, 0.09, 0.06), grass_a = Color(0.135, 0.105, 0.085), grass_b = Color(0.30, 0.225, 0.14), dirt = Color(0.25, 0.185, 0.15), rock_a = Color(0.17, 0.15, 0.16), rock_b = Color(0.36, 0.30, 0.28), leaf_a = Color(0.2, 0.15, 0.1), leaf_b = Color(0.34, 0.24, 0.14), trees = ["tree_t", "tree_t", "tree_u", "tree_v"], forest = 520, cover = {grass = 0.55, drygrass = 0.34, tall = 0.12, twigs = 0.05, pebbles = 0.06}, logs = 14, stumps = 10},
+	{name = "Reino do Juramento", boss = "alvorn", peril = "frio", relief = "platos", cap = 0.0, soil = "terra", step = "step", deep = 0.35, under = Color(0.50, 0.50, 0.54), lake = "agua", weather = {n = 420, fall = Vector3(0.9, 0.55, 0.4), color = Color(0.96, 0.95, 0.93), glow = 0.25, size = 0.05, wave = 1.0}, air = [Color(0.95, 0.94, 0.92), Color(0.80, 0.80, 0.84), 260], zenith = Color(0.30, 0.38, 0.52), mid = Color(0.62, 0.66, 0.74), horizon = Color(0.96, 0.80, 0.66), cloud = Color(0.90, 0.88, 0.88), sun = Color(1, 0.86, 0.70), sun_rot = Vector3(-24, 205, 0), ambient = Color(0.56, 0.60, 0.70), fog = Color(0.64, 0.64, 0.68), grass_a = Color(0.30, 0.34, 0.30), grass_b = Color(0.66, 0.68, 0.60), dirt = Color(0.34, 0.29, 0.25), rock_a = Color(0.34, 0.34, 0.37), rock_b = Color(0.62, 0.61, 0.60), leaf_a = Color(0.72, 0.72, 0.70), leaf_b = Color(0.95, 0.94, 0.90), trees = ["tree_a", "tree_b", "tree_b", "tree_e", "tree_c"], forest = 430, cover = {grass = 1.3, tall = 0.42, fern = 0.02, bush = 0.014, flower = 0.02, twigs = 0.04, pebbles = 0.05}, logs = 26, stumps = 24},
 ]
 
 ## Porte de cada arvore: espaco entre elas, folga, ocupacao, raio do tronco, altura e resistencia.
@@ -140,13 +141,18 @@ var jobs: Array[Dictionary] = []
 
 static func index(planet: int) -> int:
 	## Mundo do seletor -> lugar em BIOMES. O 6 do seletor e o Topo do Mundo; a Terra e o 7.
-	return 6 if planet == 7 else planet % 6
+	return 7 if planet == 8 else 6 if planet == 7 else planet % 6
+
+
+static func novo(n: int, seed_: int) -> World:
+	## n e o lugar em BIOMES.
+	return Reino.new(7, seed_) if n == 7 else World.new(n, seed_)
 
 
 static func slot(title: String) -> int:
 	## Nome do bioma -> lugar no seletor e nos planetas vistos do espaco.
 	var i := BIOMES.map(func(q): return q.name).find(title)
-	return 7 if i == 6 else maxi(i, 0)
+	return 7 if i == 6 else 8 if i == 7 else maxi(i, 0)
 
 
 static func named(planet: int) -> String:
@@ -160,7 +166,7 @@ static func deal(planet: int) -> Dictionary:
 static func worn(title: String) -> int:
 	## De que mundo sao os baus e o templo: os da Terra sao os mesmos do Planalto.
 	var i := BIOMES.map(func(q): return q.name).find(title)
-	return 3 if i == 6 else maxi(i, 0)
+	return 3 if i == 6 else 0 if i == 7 else maxi(i, 0)
 
 
 func red() -> bool:
@@ -476,7 +482,7 @@ func sky() -> void:
 	roof.set_shader_parameter("puffs", puffs())
 	roof.set_shader_parameter("aurora", 1.0 if biome.soil == "neve" else 0.0)
 	roof.set_shader_parameter("clouds", {neve = 0.8, areia = 0.1, sangue = 1.0 if fallen else 0.75}.get(biome.soil, 0.55 if biome.name != "Terra" else 0.9) if "sea" not in biome else 0.6)
-	var look_: Array = {"Mata do Sussurro": [Color(1, 0.98, 0.9), Color(0.55, 0.72, 0.66), 0.0], "Ermo Branco": [Color(0.86, 0.94, 1.05), Color(0.42, 0.6, 0.85), 1.0], "Mar de Areia": [Color(1.05, 0.94, 0.8), Color(0.95, 0.6, 0.42), 1.0], "Planalto Rubro": [Color(1.05, 0.82, 0.76), Color(0.62, 0.42, 0.72), 0.0], "Mar das Mil Ilhas": [Color(0.9, 1, 1), Color(0.95, 0.72, 0.55), 1.0], "Deserto de Sangue": [Color(1.15, 0.42, 0.36), Color(0.5, 0.2, 0.22), 1.0], "Terra": [Color(1.1, 0.55, 0.42), Color(0.45, 0.2, 0.18), 0.0]}[biome.name]
+	var look_: Array = {"Mata do Sussurro": [Color(1, 0.98, 0.9), Color(0.55, 0.72, 0.66), 0.0], "Ermo Branco": [Color(0.86, 0.94, 1.05), Color(0.42, 0.6, 0.85), 1.0], "Mar de Areia": [Color(1.05, 0.94, 0.8), Color(0.95, 0.6, 0.42), 1.0], "Planalto Rubro": [Color(1.05, 0.82, 0.76), Color(0.62, 0.42, 0.72), 0.0], "Mar das Mil Ilhas": [Color(0.9, 1, 1), Color(0.95, 0.72, 0.55), 1.0], "Deserto de Sangue": [Color(1.15, 0.42, 0.36), Color(0.5, 0.2, 0.22), 1.0], "Terra": [Color(1.1, 0.55, 0.42), Color(0.45, 0.2, 0.18), 0.0], "Reino do Juramento": [Color(1, 0.97, 0.94), Color(0.8, 0.45, 0.42), 1.0]}[biome.name]
 	roof.set_shader_parameter("moon_tint", Vector3(look_[0].r, look_[0].g, look_[0].b))
 	roof.set_shader_parameter("orb_tint", Vector3(look_[1].r, look_[1].g, look_[1].b))
 	roof.set_shader_parameter("orb_ring", look_[2])
@@ -1683,10 +1689,11 @@ const VOICE := [
 	[["mare0", 5, -7, 0, 0], ["mare1", 5, -8, 0, 0], ["gaivota0", 3, -10, 16, 1], ["gaivota1", 3, -10, 16, 1], ["vela", 2, -9, 5, 0], ["baleia", 1.6, -3, 0, 0], ["grilo0", 1, -16, 0, 2]],
 	[["areal", 3, -7, 2, 0], ["areal1", 3, -7, 2, 0], ["sopro", 3, -5, 2, 0], ["lamento", 2, -9, 2, 0], ["dragao", 0.8, -8, 40, 0]],
 	[["sopro", 4, -4, 2, 0], ["areal", 2, -8, 2, 0], ["crepita", 2, -12, 0, 0], ["lamento", 2, -10, 2, 0], ["rumble", 1.4, -12, 0, 0]],
+	[["folhas", 3, -7, 5, 0], ["sopro", 3, -6, 2, 0], ["coruja", 2, -7, 9, 2], ["lamento", 1.6, -11, 2, 0], ["dragao", 0.9, -6, 60, 0], ["ave2", 1.5, -12, 8, 1], ["lobo", 1, -8, 2, 2]],
 ]
 
 
-const BEDS := [["amb0d", "amb0n"], ["amb1d", "amb1n"], ["amb2d", "amb2n"], ["amb3d", "amb3d"], ["amb4d", "amb4n"], ["amb5d", "amb5d"], ["amb3d", "amb3d"]]
+const BEDS := [["amb0d", "amb0n"], ["amb1d", "amb1n"], ["amb2d", "amb2n"], ["amb3d", "amb3d"], ["amb4d", "amb4n"], ["amb5d", "amb5d"], ["amb3d", "amb3d"], ["amb0d", "amb0n"]]
 
 
 func beds() -> void:
@@ -2934,8 +2941,9 @@ const TITANS := {
 	"Mar das Mil Ilhas": ["raizes", "tridente", "ancora", "agulhas", "mao_vila"],
 	"Deserto de Sangue": ["zigurate", "torreira", "ponte_rubra", "lascas", "redoma"],
 	"Terra": ["eiffel", "liberdade", "quarteirao", "cristo", "viaduto", "torre_relogio", "tombado"],
+	"Reino do Juramento": [],
 }
-const FARS := ["mata", "ermo", "areia", "planalto", "ilhas", "sangue", "terra"]
+const FARS := ["mata", "ermo", "areia", "planalto", "ilhas", "sangue", "terra", "ermo"]
 const GROW := {toco_mae = 1.8, ossada = 2.0, espada = 2.0, rosto = 2.0, piramide = 1.6, portal = 2.0, aqueduto = 1.8, ancora = 2.0, elmo = 1.15, forja = 1.1, tridente = 1.1, redoma = 1.15, olho = 1.0, zigurate = 1.05}
 
 

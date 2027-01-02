@@ -353,3 +353,24 @@ func crack() -> void:
 		egg.queue_free()
 	egg = null
 	lay.call_deferred()
+
+
+# ------------------------------------------------------------------ Reino do Juramento
+var missa := 0                    # padres derrubados sem que nenhum curasse alguem
+
+
+func reino(f: Foe) -> void:
+	## Um monstro do Reino caiu.
+	if not g or g.calm():
+		return
+	match f.kind:
+		"vazio": Feats.add("elmo_vazio")
+		"espadachim": Feats.add("caidos")
+		"padre":
+			missa += 1
+			Feats.best("incenso", missa)
+
+
+func mass(_sim: bool) -> void:
+	## Um padre conseguiu curar: a conta volta ao zero.
+	missa = 0

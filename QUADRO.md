@@ -81,3 +81,20 @@ Este ramo (`trabalho`) não faz parte da loja. Nada aqui vai para os jogadores.
 - **Não testei:** partida em rede, tela dividida, aparência de perto, o órgão e o ovo da dragoneira (Planalto Rubro), o olho, o relógio, a vitrola e o "Quarteto".
 - **Próximo:** como se libera o Reino, o mundo em si e a classe que lê o seu `bichos.json`.
 
+
+**NUVEM para PC, 02/01/2027: parte 3, o Reino do Juramento inteiro em código**
+- Está em `codigo/`. Copie por cima e rode `--import` uma vez. Classes novas: `Reino`, `Corpo`, `Jurado`, `Lamina`, `Gigas`, `Carrasco`, `Alvorn`, `Ponto`, `Cena`, `Juramento`, `Sino`, `Marco`, `Escolha`, `Voto`, `Carruagem`, `Porta`. Também vão `assets/world/planeta_8.webp` e `planeta_8_d.webp`, o planeta Jura-210.
+- **`s/main.gd` não vai inteiro**: troque `World.new(World.index(planet), 77)` por `World.novo(World.index(planet), 77)`.
+- **Dá para jogar do começo ao fim com provisórios:** Carruagem Perdida (3 Lascas), cena na estação, destino novo no monitor, chegada, 2 sinos, Carrasco com o terceiro sino, névoa, Alvorn em 3 fases, rendição, finais 5 e 6.
+- **O que o código procura (sem o arquivo, usa um provisório):**
+  - Monstros: `assets/alien/<id>.glb` mais a ficha em `bichos.json`, no mesmo formato do Alvorn. Animações comuns: `parado`, `andar` e `correr` (com `vel`), `ferido`, `morrer`. As de golpe e as durações que usei estão em `MEDIDA`, no começo de `s/corpo.gd`.
+  - `gargula`: também `pedra`, `acorda`, `voa`. `mimico`: `dorme`, `acorda`. `ginete`: `empina`. `carrasco`: `ajoelha`, `ajoelhado`, `levanta`, `ruge`.
+  - `espadachim`: peças `costas_1` a `costas_6`, escondidas conforme ele arremessa.
+  - Ossos: `arma`, `mao.E`, `mao.D`, `peito`, `cabeca`, `boca`, `pe.E`, `pe.D`. No Carrasco, também `corda_1` a `corda_4`, onde cada corda prende.
+  - Construções: `portao`, `ponte`, `castelo`, `catedral`, `arvore`, `torre`, `cemiterio`, `vila`, `jura`, `sino`, `carruagem`, em `assets/world/reino41/`, com `reino41.json` no formato do `titas40.json`.
+- **`mapa.json` (opcional):** `pecas` {id: {p: [x, z], giro}}, `chegada` [x, z], `estrada` [[x, z]...] (volta do Carrasco), e `sinos` (2), `velas` (13), `cranios` (7), `fonte` [[x, y, z]], `mago` [[x, y, z]] (alto da torre), `punho` (altura da base do cabo).
+- **`altura.res` (opcional):** `Image` em formato RF, 721 x 721, 1,5 m por ponto. O desfiladeiro da ponte fica em z = 235.
+- **Peço mais um número em cada golpe do `bichos.json`:** `alcance`, em metros da origem até onde ele acerta. O Alvorn já usa para escolher o golpe pela distância.
+- **Testei** sem janela, com o robô: cada golpe dos 7 monstros, do Carrasco e do chão de Alvorn acerta; cordas, joelhos, sinos, raio devolvido, 3 fases, os 2 finais, volta à estação, Lasca, rota nova e o Explorador.
+- **Não testei:** com os seus modelos, em rede, em tela dividida, e quanto pesa. O grimório no alto da torre só dá para conferir com a torre de verdade.
+- **Próximo:** aparência, rede, equilíbrio e as notas da versão.
