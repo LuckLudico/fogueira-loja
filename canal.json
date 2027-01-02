@@ -3,8 +3,24 @@
   "4c9b815885ab46f3850d7959ba42820bac1059d9b0b35f0741295565d00f0c37"
  ],
  "fogueira": {
-  "notas": "Caixa de entrada consertada",
+  "notas": "Chame os amigos e veja trailers",
   "novidades": [
+   {
+    "versao": "2.9",
+    "data": "02/01/2027",
+    "titulo": "Chame os amigos e veja trailers",
+    "itens": [
+     "Convidar: chame um amigo para jogar direto pela Fogueira. No Perfil, ao lado de quem está online, ou na página do jogo, em Amigos que jogam.",
+     "Quem recebe vê o convite na tela e, se estiver em outro jogo, a Fogueira pisca na barra e toca um aviso. Ao aceitar, o jogo abre nos dois computadores.",
+     "No Atlas 40, a sala já abre com o código combinado e o amigo entra sozinho nela.",
+     "Página do Atlas com 12 fotos novas em alta qualidade e o primeiro trailer do jogo.",
+     "Vídeos na loja: a página do jogo toca trailers, com som, barra de tempo e tela cheia. Começa sem som.",
+     "Trailer na página do jogo na Biblioteca.",
+     "Para quem faz jogos: coloque até 3 vídeos na pasta fogueira/videos. O guia explica como converter de graça.",
+     "Troféu Céu caindo do Atlas.",
+     "Os amigos ainda precisam estar na mesma rede, no mesmo Radmin ou Hamachi, ou com o IP adicionado, como antes. Quem convida e quem recebe precisam da Fogueira 2.9."
+    ]
+   },
    {
     "data": "01/01/2027",
     "itens": [
@@ -114,109 +130,151 @@
   ],
   "partes": [
    {
-    "arquivo": "app/2.8/fogueira.zip.001",
-    "sha256": "84abfde7394b4b0f00d2f7d246ab6a549a037624e87ae26c45bc1ef4d76c21be",
-    "tamanho": 41943040.0
+    "arquivo": "app/2.9/fogueira.zip.001",
+    "sha256": "fb20e2281ee368901bc230145874b4eda352385379171a82a86458d2f65be6ee",
+    "tamanho": 41943040
    },
    {
-    "arquivo": "app/2.8/fogueira.zip.002",
-    "sha256": "7f949d79fc612e6312f8d3344cd938422ff76a63b6eec3507aed5f57b184cef9",
-    "tamanho": 2053078.0
+    "arquivo": "app/2.9/fogueira.zip.002",
+    "sha256": "690bea2d0819521230b810cbe32494d818c01d97cfde04e6100feb8b57ccfa69",
+    "tamanho": 1819605
    }
   ],
-  "versao": "2.8"
+  "versao": "2.9"
  },
  "loja": {
   "atlas": {
    "completo": [
     {
-     "arquivo": "loja/atlas/39/atlas.zip.001",
+     "arquivo": "loja/atlas/40/atlas.zip.001",
      "sha256": "592a04f8165e54c13e507cc59984fc8022f5d75173ad94a0205812a373e8e764",
-     "tamanho": 41943040.0
+     "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/39/atlas.zip.002",
+     "arquivo": "loja/atlas/40/atlas.zip.002",
      "sha256": "493a8ba38ebec965dcc22e4f29c134048d75f9ccdfdadcd2cbfb90d152c5fcab",
-     "tamanho": 41943040.0
+     "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/39/atlas.zip.003",
+     "arquivo": "loja/atlas/40/atlas.zip.003",
      "sha256": "37146e353a2641c81ab810144efc2baf1428ca93b0095007c52319f3bad250f9",
-     "tamanho": 41943040.0
+     "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/39/atlas.zip.004",
+     "arquivo": "loja/atlas/40/atlas.zip.004",
      "sha256": "ad71324328960830a954a7d486accfb0e609bbcb88393091ef599b8e8968dda3",
-     "tamanho": 41943040.0
+     "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/39/atlas.zip.005",
-     "sha256": "8b11d1552c541f7d97c48d0a2c8a02b8ba8c6ba6a7041c18fa6750397c323b5a",
-     "tamanho": 41943040.0
+     "arquivo": "loja/atlas/40/atlas.zip.005",
+     "sha256": "eb0431afe88fc6c1f9621a21826880cac294cf8dfc4b69ff47e2c0faf63571c6",
+     "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/39/atlas.zip.006",
-     "sha256": "4c3ca0fd7669c6d468a08b56704f451c0a2eb1ca145454c7e3fe1ecee381b7d1",
-     "tamanho": 41943040.0
+     "arquivo": "loja/atlas/40/atlas.zip.006",
+     "sha256": "7b2f006e13bd6cbcdaa07c76263f514c35874c8c24a82ab24a6893b5d5335d00",
+     "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/39/atlas.zip.007",
-     "sha256": "15b700726ad8d30564b1e3a07415567deb00187508eab6b1e76b03d2bb55c297",
-     "tamanho": 41943040.0
+     "arquivo": "loja/atlas/40/atlas.zip.007",
+     "sha256": "cd1604728cf850b883f993ab967c3b5b3fd57d1d53a690f234af0c51540d75fd",
+     "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/39/atlas.zip.008",
-     "sha256": "d5843ff1f2dc8927d01d654adbc9fb3f4cd289eb14c9da6ee22c09db48071f74",
-     "tamanho": 41943040.0
+     "arquivo": "loja/atlas/40/atlas.zip.008",
+     "sha256": "4e3a3619fec82697e7e973dbd6266a986a33b2de45e77a8707179c50529e1ceb",
+     "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/39/atlas.zip.009",
-     "sha256": "3b9ff34a5e13109ab472a9fd90d046aaf787f845a19134cac89eaec999c57f02",
-     "tamanho": 41943040.0
+     "arquivo": "loja/atlas/40/atlas.zip.009",
+     "sha256": "b1324988d134a72f35e11b05a3be765cc55083e84c62663752fa7cc9f2dcc0a7",
+     "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/39/atlas.zip.010",
-     "sha256": "7430dae9d675a7d5a885fd4e8cf1461e4e2bb00b697a641f3e80bf821429e58a",
-     "tamanho": 41943040.0
+     "arquivo": "loja/atlas/40/atlas.zip.010",
+     "sha256": "99e2da0e17146a6ee0dd09e3f1061fc6b49b789cfddf41f42c3ecb2dd9d8b3d3",
+     "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/39/atlas.zip.011",
-     "sha256": "90aeb15e84e5ecc80144b8fc58b48e19a987ae8858e99d1bf31ea979845a17b2",
-     "tamanho": 41943040.0
+     "arquivo": "loja/atlas/40/atlas.zip.011",
+     "sha256": "d04e2bf6a4da5c4a960f7ca4de81075d5c27c65d18524c535592d6c0b127ae67",
+     "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/39/atlas.zip.012",
-     "sha256": "f1d0d6d0c572968f11034b5795ed707fd159f1275e28ee02aef1e3c113bc4fac",
-     "tamanho": 41943040.0
+     "arquivo": "loja/atlas/40/atlas.zip.012",
+     "sha256": "9a11cb707ce1c5f5f842fa4edb07eebe4a0730910ee34d08737152366e75fbdd",
+     "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/39/atlas.zip.013",
-     "sha256": "c3d17bcec814e260997c075185d1eb80ca849b4a2f50a311cad03342bddf71b9",
-     "tamanho": 41943040.0
+     "arquivo": "loja/atlas/40/atlas.zip.013",
+     "sha256": "08d20d34801edfa8882fca86648db11a2abd8fc9e034d53bfaee1dca8725fe74",
+     "tamanho": 41943040
     },
     {
-     "arquivo": "loja/atlas/39/atlas.zip.014",
-     "sha256": "a5d57e27ac8797e94f59d249742685d5639f4815e45ee36407a7f39c2368e29f",
-     "tamanho": 16376527.0
+     "arquivo": "loja/atlas/40/atlas.zip.014",
+     "sha256": "5b3189c0bee7efcc9c76c4243c49545ca2308ab3444400b1db12e8e581c5aff8",
+     "tamanho": 41943040
+    },
+    {
+     "arquivo": "loja/atlas/40/atlas.zip.015",
+     "sha256": "0d6771db3973677cca17f256fb8f04e8f330697fd20092e161e7b842833c2dda",
+     "tamanho": 23339896
     }
    ],
    "de": {
-    "37": [
-     {
-      "arquivo": "loja/atlas/39/de_37.zip",
-      "sha256": "aeb3bbc809d58e5e1daa0519648c6c3d4323f2cded4c9e737a4315f32a8e4cac",
-      "tamanho": 7767763.0
-     }
-    ],
     "38": [
      {
-      "arquivo": "loja/atlas/39/de_38.zip",
-      "sha256": "7db869538e2e9a77584bafbc2bfb0f7cab2ff2eb0772a1d31798caddbad27213",
-      "tamanho": 7724274.0
+      "arquivo": "loja/atlas/40/de_38.zip.001",
+      "sha256": "84e880987a154c6cb3a07e9a76e6bf3842dd9db916151dff2f41039367ff40c2",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/40/de_38.zip.002",
+      "sha256": "dfac1cf5a77b7ec8f384e5dff058a384afd963f20c96215e6477885877008a3d",
+      "tamanho": 14870016
+     }
+    ],
+    "39": [
+     {
+      "arquivo": "loja/atlas/40/de_39.zip.001",
+      "sha256": "1e4a4ca467738768e1420d3877ad2ccfd8b143705562d5af4699a38c7f843c8b",
+      "tamanho": 41943040
+     },
+     {
+      "arquivo": "loja/atlas/40/de_39.zip.002",
+      "sha256": "83cff8134ec675ac948b46dff3bf9232151aefcce75f3b9d18d61d3a81f8b71c",
+      "tamanho": 7337120
      }
     ]
    },
    "notas": [
+    {
+     "versao": 40,
+     "data": "02/01/2027",
+     "titulo": "Mundos refeitos",
+     "itens": [
+      "Conserto importante: o jogo podia fechar sozinho, sem aviso, ao entrar no primeiro planeta. A causa foi encontrada e corrigida.",
+      "Conserto importante: o jogo podia congelar quando o Domínio da Criança da Lua acabava, se muitos monstros tivessem morrido lá dentro. Corrigido. O mesmo defeito foi corrigido no fim da tormenta que dobra o dano dos monstros.",
+      "Construções gigantes refeitas em todos os planetas: fortaleza com janelas de verdade e salas dentro, relógio de sol de tijolos que anda, rosto soterrado, anfiteatro, anéis, tronco-mãe, tridente, zigurate, torres, ponte rubra e redoma da Atlas.",
+      "Lava que corre e queima no aqueduto, na forja e na dragoneira. As chamas do órgão de basalto se mexem e também queimam.",
+      "Templo do Olho: o olho pisca e segue você. A Espada do Rei agora é de metal, numa cratera nova.",
+      "Base militar da Terra com modelo novo, sem partes transparentes vista de cima e sem mudar o zoom quando você entra. Casas da Terra com teto sólido.",
+      "A Terra vista da estação foi virada: a cápsula cai em terra firme e a destruição continua à vista.",
+      "Animações: freada ao parar de correr, tronco que vira junto com a direção, e brincadeiras de cada personagem com os pets quando você fica parado.",
+      "Convites: chame um amigo pela Fogueira e ele entra direto na sua sala.",
+      "Quem morre com outros jogadores vivos passa a assistir o jogo deles.",
+      "Modo Exploração: o painel F1 mostra o modelo 3D e a descrição de cada item, toca as animações do jogo, e a nave pode ser chamada em qualquer mapa, menos no Topo do Mundo.",
+      "Rex: as cores das chamas valem para o Vulcão Vivo, o Coração de Sol e a Supernova. Vulcão Vivo: +100% de dano de explosão. Chamas brancas: +120% de dano, +100% de dano recebido e pulo 20% mais longe. Carapaça de Obsidiana: escudo de 150 e 10% menos dano.",
+      "Protetor: Blindagem Reativa dá mais 25% de escudo. Bombas de voo: +70% de dano e +30% de área.",
+      "Hipopótamo 40% maior. Cuspidor, o sapo, 20% menor.",
+      "Pó de Cometa só aparece depois de você ver uma chuva de meteoros. O disco de cada chefe só abre depois de você encontrar o chefe.",
+      "Conquista nova: Céu caindo.",
+      "Consertos: chão entre as salas da estação, subida na máquina de mutagênicos pelos lados, Rex flutuando no elevador, queda do Rex, rolagem no painel de itens e itens flutuando em volta do Rex.",
+      "As construções novas deixam o Deserto de Sangue cerca de 12% mais pesado para a placa de vídeo. Nos outros planetas testados ficou quase igual.",
+      "Não testado: uma partida inteira jogada do começo ao fim, a câmera de quem assiste com amigos de verdade e as brincadeiras com pets vistas online.",
+      "Para jogar junto, todos precisam estar na 40."
+     ]
+    },
     {
      "data": "01/01/2027",
      "itens": [
@@ -520,8 +578,32 @@
      "versao": 21.0
     }
    ],
-   "resumo": "Oficina e vitrola",
-   "versao": 39.0
+   "resumo": "Mundos refeitos",
+   "versao": 40,
+   "texto": "Um roguelite de ação em 3D. Desça da estação da Atlas em mundos desconhecidos, enfrente criaturas e chefes gigantes, junte itens que mudam cada partida e descubra o que restou das civilizações que vieram antes.\n\nQuatro personagens com jeitos bem diferentes de lutar: a 2B e o canhão, o Rex em chamas, a Criança da Lua com a espada e o Protetor da Paz com o mecha K-9. Jogue só, com tela dividida ou chame um amigo pela Fogueira.",
+   "fotos": [
+    "loja/atlas/40/foto_00.webp",
+    "loja/atlas/40/foto_01.webp",
+    "loja/atlas/40/foto_02.webp",
+    "loja/atlas/40/foto_03.webp",
+    "loja/atlas/40/foto_04.webp",
+    "loja/atlas/40/foto_05.webp",
+    "loja/atlas/40/foto_06.webp",
+    "loja/atlas/40/foto_07.webp",
+    "loja/atlas/40/foto_08.webp",
+    "loja/atlas/40/foto_09.webp",
+    "loja/atlas/40/foto_10.webp",
+    "loja/atlas/40/foto_11.webp"
+   ],
+   "videos": [
+    {
+     "arquivo": "loja/atlas/40/trailer.ogv",
+     "sha256": "374170894a0fee5d09e661ef3fcfa581965cc66a995784eca03d5f8b54b0f5fd",
+     "tamanho": 51805916,
+     "nome": "Trailer do Atlas",
+     "capa": "loja/atlas/40/trailer.webp"
+    }
+   ]
   },
   "the-broken-heart": {
    "autor": "eclipse group",
