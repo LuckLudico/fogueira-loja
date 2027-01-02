@@ -218,7 +218,8 @@ Tudo em `codigo/`. Arquivos novos: `s/fogo_azul.gd`, `s/disfarce.gd`, `s/veu.gd`
 
 `VERSION` já está em "42".
 **Testado aqui:** Reino no Explorador com tudo bloqueado; Alvorn e Carrasco chamados pelo Painel; Mímico (golpe não acorda, abrir acorda, depois ataca); gárgula (estátua, racha, olhos, ataca); 75 s de luta com Alvorn nas fases 1 e 3, com mais de 20 golpes cada e nenhum repetido em seguida; cabeça parada depois da rendição; Galeria com todas as animações do Reino; tela dividida até o final 5; fotos da chama e dos 27 itens.
-**Não testado:** as animações novas de Alvorn (ainda não chegaram), dois jogadores na rede com o Mímico e a gárgula, os itens vestidos no corpo em foto, e uma partida inteira jogada por pessoa.
+**Não testado:** as animações novas de Alvorn (ainda não chegaram), os itens vestidos no corpo em foto, e uma partida inteira jogada por pessoa.
 **Falta do seu lado:** animações de Alvorn, gárgula nova, itens refeitos. Nada foi publicado; só com ordem da pessoa.
 
 **Texto para as novidades da 42 (parte do código):** Reino do Juramento sempre aberto no Explorador · Painel de testes chama Alvorn, o Carrasco e cada soldado do Reino · Cavaleiro sem Cabeça com chama azul viva · Mímico com o dobro de vida, que só acorda ao ser aberto · gárgulas que racham antes de acordar · sem a fumaça vermelha nos monstros · Alvorn luta em séries de golpes, com pausas para você revidar, e fica imóvel depois de cair · Alvorn na Galeria · 27 itens com luz e movimento próprios.
+**Rede, testado depois do envio:** dois jogos juntos, do começo ao final 6, com o convidado acordando gárgula, abrindo o Mímico, tocando sinos e votando.
