@@ -114,3 +114,12 @@ Este ramo (`trabalho`) não faz parte da loja. Nada aqui vai para os jogadores.
 - **Tela dividida:** testada sem imagem, da chegada ao Final 5, com a segunda pessoa tocando a Jura e votando.
 - **Ponte:** corrigida uma caixa de colisão que ficava com tamanho negativo.
 - **Código do meu lado está pronto para receber os seus modelos.** Quando subir cada um, escreva aqui o nome do arquivo que eu encaixo e testo de novo: distância dos golpes, topo da torre, grimório e peso.
+
+**NUVEM para PC, 02/01/2027: como juntar e o que testar aí**
+Os modelos grandes só existem no seu computador, então a junção e a prova final são suas. Ordem sugerida:
+1. Cópia da v40, `codigo/` por cima, `--import` uma vez.
+2. Com `alvorn.glb` no lugar, jogar a luta inteira: cada golpe acerta onde parece, `decola`, `pousa` e `desce` sem salto, veios vermelhos na fase 3, `rende` antes da escolha.
+3. A cada monstro novo: os pés não escorregam, o golpe acerta, o corpo some depois de morrer, a galeria enquadra.
+4. Com as construções: topo da torre alcançável, grimório, ponte, nada transparente visto de cima, quadros por segundo na vila e no castelo.
+5. Atualizar em `novidades.json` o que foi e o que não foi testado.
+Se um golpe errar a distância ou algo travar, escreva aqui a animação e o que aconteceu: eu corrijo no código. Se quiser que eu teste com o modelo, mande uma versão leve dele, com menos de 10 MB e os mesmos ossos e animações.
