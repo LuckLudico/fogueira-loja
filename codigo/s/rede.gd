@@ -6,7 +6,7 @@ signal changed                 # a sala mudou
 signal failed(why: String)     # nao deu para entrar, ou a sala fechou
 signal step_                   # mapa novo, ou todo mundo chegou
 
-const V := "ATLAS" + Menu.VERSION
+const V := "ATLAS" + Menu.VERSION   # so entra quem esta na mesma versao; muda sozinho com a do menu
 const LETTERS := "ABCDEFGHJKMNPQRSTUVWXYZ23456789"   # sem O, 0, I, 1 e L, que se confundem
 const ASK := 47811             # portas de procura (UDP)
 const GAME := 47821            # portas da partida (UDP)
@@ -167,11 +167,18 @@ func _process(d: float) -> void:
 			if s == "%s?%s" % [V, code] and not playing and folk.size() < MOST:
 				udp.set_dest_address(udp.get_packet_ip(), udp.get_packet_port())
 				udp.put_packet(("%s!%s!%d" % [V, code, udp.get_meta("port")]).to_utf8_buffer())
+			elif s.begins_with("ATLAS") and s.get_slice("?", 1) == code and s.get_slice("?", 0) != V:
+				# Codigo certo, jogo de outra versao: conta qual e a daqui, em vez de sumir.
+				udp.set_dest_address(udp.get_packet_ip(), udp.get_packet_port())
+				udp.put_packet(("OUTRA!%s!%s" % [code, Menu.VERSION]).to_utf8_buffer())
 		return
 	if seek == "":
 		return
 	while udp.get_available_packet_count() > 0:
 		var q := udp.get_packet().get_string_from_utf8().split("!")
+		if q.size() == 3 and q[0] == "OUTRA" and q[1] == seek and q[2].is_valid_int() and q[2] != Menu.VERSION:
+			fail(unlike(q[2]))
+			return
 		if q.size() == 3 and q[0] == V and q[1] == seek and q[2].is_valid_int():
 			var port := int(q[2])
 			if port < GAME or port >= GAME + 8:
@@ -191,7 +198,7 @@ func _process(d: float) -> void:
 	seek_t -= d
 	ask_t -= d
 	if seek_t <= 0:
-		fail("Não achei a sala %s nesta rede" % seek)
+		fail("Não achei a sala %s nesta rede.\nTodos precisam estar na versão %s" % [seek, Menu.VERSION])
 		return
 	if ask_t <= 0:
 		ask_t = 0.6
@@ -208,13 +215,17 @@ func _process(d: float) -> void:
 				udp.put_packet(("%s?%s" % [V, seek]).to_utf8_buffer())
 
 
+static func unlike(room: String, mine := Menu.VERSION) -> String:
+	return "A sala está na versão %d e você na %d.\nAtualizem o jogo pela Fogueira" % [int(room), int(mine)]
+
+
 @rpc("any_peer", "reliable")
 func hello(v: String, c: String, n: String, who: String) -> void:
 	if not host:
 		return
 	var id := multiplayer.get_remote_sender_id()
 	if v != V or c != code or playing or folk.size() >= MOST or id in folk:
-		refuse.rpc_id(id, "A partida já começou" if playing else ("A sala está cheia" if folk.size() >= MOST else "Não consegui entrar nesta sala"))
+		refuse.rpc_id(id, unlike(Menu.VERSION, v.trim_prefix("ATLAS")) if v != V else "A partida já começou" if playing else ("A sala está cheia" if folk.size() >= MOST else "Não consegui entrar nesta sala"))
 		get_tree().create_timer(0.5).timeout.connect(func():
 			if on and host and id in multiplayer.get_peers():
 				multiplayer.multiplayer_peer.disconnect_peer(id))

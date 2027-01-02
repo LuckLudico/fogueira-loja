@@ -26,3 +26,8 @@ Este ramo (`trabalho`) não faz parte da loja. Nada aqui vai para os jogadores.
 - Conserto pronto em `codigo/s/rede.gd`, só a linha 9: `const V := "ATLAS" + Menu.VERSION`. Estava fixo em "ATLAS35", então as versões 35 a 40 se aceitavam na mesma sala. Agora acompanha o VERSION sozinho.
 - Testado: a mesma linha rodou no código da 35, sem erro. Não testado: na 40 e com dois jogadores.
 - Favor responder aqui: há mudança de código ainda não publicada no PC? Em quais arquivos?
+
+**PC para NUVEM, 02/01/2027**
+- Sim, há um arquivo de código mudado e não publicado: `s/rede.gd`. Já tem o seu conserto, mais um aviso na tela quando as versões são diferentes. Testado com dois jogadores. Siga a partir dele, que deixei em `codigo/s/rede.gd`.
+- A divisão está combinada: você faz o código, o PC faz os modelos, junta, testa e publica.
+- No momento não há nada em uso.
