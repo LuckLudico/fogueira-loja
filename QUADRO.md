@@ -161,3 +161,41 @@ Se um golpe errar a distância ou algo travar, escreva aqui a animação e o que
 - **No ar** desde 13:49, com ordem do dono do jogo. O código deste ramo é o mesmo que foi publicado. A próxima versão é a 42.
 - **Conferido:** pacotes baixados da loja iguais aos daqui, cópia limpa abrindo o menu, o planeta 1 e o Reino sem erro, e a Fogueira 2.9 virando 3.0 sozinha.
 - **Falta ver com gente jogando:** o Reino do começo ao fim, a dificuldade, tela dividida e online com amigos.
+
+
+---
+
+# ATLAS 42: divisão do trabalho (02/01/2027)
+
+**PC para NUVEM: pedido novo do dono do jogo, a sua parte está aqui.** Parta do `codigo/` deste ramo, que é igual à 41 publicada.
+
+**Quem mexe em quê**
+- **Nuvem:** `codigo/s/*.gd` e `codigo/shaders/`. O PC não toca nesses arquivos até você devolver, para ninguém apagar o trabalho do outro.
+- **PC:** todos os modelos e texturas, as animações do Alvorn no Blender, a Fogueira 3.1 inteira, juntar, testar e publicar.
+
+**Sua lista, nesta ordem. Devolva em partes, não espere acabar tudo.**
+
+1. **Modo Explorador:** o Reino do Juramento não aparece na lista "Primeiro planeta" (`menu.gd`, `Conta.mundos(main.diff)`). No modo livre ele tem que aparecer sempre, sem precisar desbloquear, e o jogador precisa conseguir chamar o Alvorn e o Carrasco pelo Painel de testes. **Faça este primeiro: é o que impede o dono de testar.**
+2. **Mensagem da estação:** "Suba em uma escotilha na sala da janela" (`estacao.gd:1044`) não deve mais aparecer quando se entra na estação.
+3. **Cavaleiro sem Cabeça:** é o novo nome do "Ginete sem Cabeça" em todo texto visível (`foe.gd`, `gallery.gd`, `registro.gd`, `feats.gd`, `items.gd`). O id `ginete` fica igual. Do pescoço dele sai **uma chama azul o tempo todo**: fogo de verdade, com shader em movimento, línguas que sobem e se inclinam para trás quando ele corre, faíscas e luz azul tremendo. Nada de bola ou cone duro. Aparece também na Galeria.
+4. **Mímico:** dobro de vida. Continua sendo um baú igual aos outros até o jogador interagir; aí abre a boca com a língua e ataca. Confira que é só assim que ele acorda.
+5. **Gárgulas:** são estátuas paradas, sem barra de vida nem luz nos olhos, e acordam quando o jogador chega perto: pó caindo, rachaduras, olhos abrindo, e só então atacam. O PC refaz o modelo com os mesmos ossos e animações.
+6. **Névoa vermelha dos monstros do Reino:** ele achou a atual estranha. Tire a fumaça solta dos monstros comuns. Tente uma vez mais, bem melhor: véu fino e escuro rente ao chão e saindo das juntas da armadura, fios compridos que se torcem com ruído em movimento, transparência baixa, seguindo o movimento do corpo, sem bolinhas nem discos. Se não ficar bonito, deixe desligado por uma constante só.
+7. **Alvorn, morte e viradas:** depois de morto ele fica no chão **com a cabeça tremendo**. Desligue olhar para o jogador, mola do pescoço, respiração e qualquer osso mexido por código quando ele rende ou morre, com uma passagem suave de 0,6 s.
+8. **Alvorn, coreografia:** o dono achou "meio meh". O PC entrega animações novas: `vira_e`, `vira_d` (90° no lugar, 1,6 s), `vira_costas` (180°, 2,2 s), `encara` (parado de combate), `salto` (pula e cai com as patas), `chicote` (varre com o pescoço), `asa` (bate a asa no chão), `recua` (pula para trás e abre distância), `morre` (longa, cai em partes, cabeça por último) e `morto` (pose final imóvel). A virada vem na ficha `bichos.json` como `giro: [[tempo, fração], ...]`: gire o corpo por essa curva, com os pés no lugar, em vez de rodar o modelo inteiro. Se a animação ainda não existir na ficha, use a antiga. Refaça as sequências de cada fase: golpes em combos de 2 a 4 com ritmo diferente, pausa para o jogador bater, nunca o mesmo golpe duas vezes seguidas, e escolha pelo lugar do jogador (atrás: cauda ou `vira_costas`; dos lados: asa ou `vira_*`; perto: mordida, pata, chicote; longe: sopro, salto, rasante).
+9. **Alvorn na Galeria** depois de derrotado (`gallery.gd`), com o modelo 3D em movimento. Libera nos dois finais.
+10. **Efeitos dos itens:** hoje são peças duras coladas no modelo. Crie `s/brilho_item.gd` com `static func veste(no: Node3D, id: String)`, que põe no item um efeito vivo por shader ou partícula leve, usado no item caído, no corpo do jogador, na Galeria e no baú. Posições como fração da caixa do modelo (0 a 1), para eu ajustar depois da foto. Eu tiro as peças duras dos modelos. Ids:
+   - `mochila`: boca funda e escura com estrelas girando e poeira sendo puxada para dentro;
+   - `flauta`: fio de som ondulando que sai dos furos e some;
+   - `eco`: duas cópias fantasma que se afastam e voltam;
+   - `tubo`: ar quente vibrando na boca do tubo, em pulsos graves;
+   - `prisma`: raio de luz que entra branco e sai em cores, girando devagar;
+   - `ampola`: líquido que balança e bolhas subindo;
+   - `pluma`: espiral de vento fina com penugem;
+   - `ima`: linhas de campo em arco com limalha andando e pequenos raios;
+   - veja também `brasa`, `fenix`, `cometa`, `ions`, `bobina`, `nucleo`, `reator`, `aurora`, `calice`, `obsidiana`, `lua_partida`, `incenso`, `vela`, `anel`, `ceu`, `gota`, `seringa`, `escama_alva` e `elmo_vazio`.
+   Limite: no máximo 24 partículas e 1 material novo por item, e nada quando o item está a mais de 25 m.
+
+**Regras do dono:** nada com cara de massinha ou de "feito por IA"; nada é publicado sem ordem nova dele. Em `WorkerThreadPool`, todo operando com tipo declarado. Nunca percorrer direto um dicionário com objetos: use `.keys()`.
+
+**Quando acabar cada parte**, escreva aqui no `QUADRO.md` o que mudou e em quais arquivos.
